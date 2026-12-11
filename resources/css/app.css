@@ -1,0 +1,155 @@
+@import 'tailwindcss';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/poppins/700.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../../app/**/*.php';
+@source '../../config/*.php';
+@source inline('lg:grid-cols-5');
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   Sistema de diseño · Centro Médico PG
+   Colores de marca (fijos) + tokens semánticos que cambian con el tema.
+   Cambie aquí la paleta: todo el sitio y el panel la consumen.
+------------------------------------------------------------------- */
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Poppins', 'Inter', ui-sans-serif, sans-serif;
+
+    --color-brand-50: #eefbfc;
+    --color-brand-100: #ddf4f6;   /* Celeste suave */
+    --color-brand-200: #b5e8ee;
+    --color-brand-300: #7dd6e0;
+    --color-brand-400: #33bccc;
+    --color-brand-500: #009caf;   /* Turquesa principal */
+    --color-brand-600: #007c91;   /* Turquesa oscuro */
+    --color-brand-700: #0a6577;
+    --color-brand-800: #0e4f60;
+    --color-navy: #103c50;        /* Azul institucional */
+    --color-navy-900: #0a2836;
+    --color-navy-950: #061a24;
+    --color-clinic: #f5f9fc;      /* Gris clínico */
+
+    --ease-soft: cubic-bezier(.22, .8, .24, 1);
+    --animate-marquee: marquee 40s linear infinite;
+    --animate-float: float 7s ease-in-out infinite;
+
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    @keyframes float { 50% { transform: translateY(-10px); } }
+}
+
+@theme inline {
+    --color-page: var(--page);
+    --color-surface: var(--surface);
+    --color-surface-2: var(--surface-2);
+    --color-ink: var(--ink);
+    --color-muted: var(--muted);
+    --color-line: var(--line);
+    --color-accent: var(--accent);
+    --color-accent-ink: var(--accent-ink);
+}
+
+:root {
+    --page: #f5f9fc;
+    --surface: #ffffff;
+    --surface-2: #eaf6f8;
+    --ink: #103c50;
+    --muted: #4f6b78;
+    --line: #dbe7ec;
+    --accent: #007c91;      /* AA sobre blanco para texto */
+    --accent-ink: #ffffff;
+    color-scheme: light;
+}
+
+.dark {
+    --page: #061a24;
+    --surface: #0b2533;
+    --surface-2: #0f3041;
+    --ink: #e6f3f6;
+    --muted: #9cb6c1;
+    --line: #1a4155;
+    --accent: #33bccc;
+    --accent-ink: #061a24;
+    color-scheme: dark;
+}
+
+@layer base {
+    html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+    body { @apply bg-page text-ink font-sans antialiased; text-rendering: optimizeLegibility; }
+    h1, h2, h3, h4 { @apply font-display text-ink; letter-spacing: -0.02em; }
+    ::selection { @apply bg-brand-500 text-white; }
+    :focus-visible { @apply outline-2 outline-offset-2 outline-brand-500 rounded-md; }
+    [x-cloak] { display: none !important; }
+    svg.lucide { stroke-width: 1.75; flex-shrink: 0; }
+}
+
+@layer components {
+    .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+
+    .eyebrow {
+        @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent;
+    }
+    .eyebrow::before { content: ''; @apply h-px w-6 bg-current; }
+
+    .h-section { @apply text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.1]; }
+    .lead { @apply text-base sm:text-lg text-muted leading-relaxed; }
+
+    .btn, .btn-primary, .btn-navy, .btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold
+               transition duration-300 ease-soft select-none disabled:opacity-50 disabled:pointer-events-none;
+    }
+    .btn-primary { @apply bg-brand-600 text-white shadow-[0_10px_30px_-12px_rgba(0,124,145,.7)] hover:bg-brand-700 hover:-translate-y-0.5; }
+    .dark .btn-primary { @apply bg-brand-500 text-navy-950 hover:bg-brand-400; }
+    .btn-navy { @apply bg-navy text-white hover:bg-navy-900 hover:-translate-y-0.5; }
+    .dark .btn-navy { @apply bg-white text-navy hover:bg-brand-100; }
+    .btn-ghost { @apply border border-line bg-surface/70 text-ink backdrop-blur hover:border-brand-500 hover:text-accent; }
+    .btn-sm { @apply px-4 py-2 text-[13px]; }
+
+    .card { @apply rounded-3xl border border-line bg-surface shadow-[0_1px_2px_rgba(16,60,80,.04),0_12px_32px_-18px_rgba(16,60,80,.18)]; }
+    .card-hover { @apply transition duration-500 ease-soft hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_rgba(16,60,80,.35)] hover:border-brand-300; }
+    .dark .card-hover:hover { @apply border-brand-700; }
+
+    .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-muted; }
+
+    /* Etiqueta de contenido demostrativo: visible y consistente en todo el sitio */
+    .demo-tag {
+        @apply inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold
+               uppercase tracking-wider text-amber-900;
+    }
+    .dark .demo-tag { @apply bg-amber-400/15 text-amber-300; }
+    .pending { @apply italic text-muted; }
+
+    .field-label { @apply mb-1.5 block text-sm font-medium text-ink; }
+    .field {
+        @apply w-full rounded-2xl border border-line bg-surface px-4 py-3 text-sm text-ink placeholder:text-muted/70
+               transition focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 focus:outline-none;
+    }
+    .field-error { @apply mt-1.5 text-xs font-medium text-rose-600; }
+    .dark .field-error { @apply text-rose-400; }
+
+    .photo-credit { @apply absolute bottom-2 right-2 rounded-full bg-black/45 px-2 py-0.5 text-[10px] text-white/90 backdrop-blur; }
+
+    .ecg-line { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: ecg 3.2s var(--ease-soft) .4s forwards; }
+    @keyframes ecg { to { stroke-dashoffset: 0; } }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease-soft), transform .8s var(--ease-soft); }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    .scrollbar-none { scrollbar-width: none; }
+    .scrollbar-none::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    .reveal { opacity: 1; transform: none; }
+    .ecg-line { stroke-dashoffset: 0; }
+}

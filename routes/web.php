@@ -1,0 +1,46 @@
+<?php
+
+use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\ModuleController;
+use App\Http\Controllers\BlogController;
+use App\Http\Controllers\PageController;
+use App\Http\Controllers\SpecialtyController;
+use Illuminate\Support\Facades\Route;
+
+/*
+| Sitio público (sin inicio de sesión)
+*/
+Route::controller(PageController::class)->group(function () {
+    Route::get('/', 'home')->name('home');
+    Route::get('/nosotros', 'about')->name('about');
+    Route::get('/equipo-medico', 'team')->name('team');
+    Route::get('/promociones', 'promotions')->name('promotions');
+    Route::get('/instalaciones', 'facilities')->name('facilities');
+    Route::get('/contacto', 'contact')->name('contact');
+    Route::get('/agendar-cita', 'appointment')->name('appointment');
+    Route::get('/privacidad', 'privacy')->name('privacy');
+});
+
+Route::get('/especialidades', [SpecialtyController::class, 'index'])->name('specialties.index');
+Route::get('/especialidades/{specialty}', [SpecialtyController::class, 'show'])->name('specialties.show');
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{post}', [BlogController::class, 'show'])->name('blog.show');
+
+/*
+| Panel administrativo (separado y protegido)
+*/
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::middleware('guest')->group(function () {
+        Route::get('/login', [AuthController::class, 'create'])->name('login');
+        Route::post('/login', [AuthController::class, 'store'])->middleware('throttle:5,1')->name('login.store');
+    });
+
+    Route::middleware('auth')->group(function () {
+        Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
+        Route::get('/', DashboardController::class)->name('dashboard');
+        Route::get('/{module}', ModuleController::class)
+            ->whereIn('module', array_keys(config('admin.modules')))
+            ->name('module');
+    });
+});
