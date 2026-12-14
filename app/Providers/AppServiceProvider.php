@@ -2,23 +2,25 @@
 
 namespace App\Providers;
 
+use App\Http\Middleware\EnsureUserIsActive;
+use App\Models\User;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
+use Livewire\Livewire;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         //
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        //
+        // Acceso a módulos del panel según el rol del usuario.
+        Gate::define('module', fn (User $user, string $module) => $user->canAccessModule($module));
+
+        // Las peticiones de Livewire también verifican que la cuenta siga activa.
+        Livewire::addPersistentMiddleware([EnsureUserIsActive::class]);
     }
 }

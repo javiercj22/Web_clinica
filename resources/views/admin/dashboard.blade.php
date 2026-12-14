@@ -4,14 +4,14 @@
         <a href="{{ route('admin.module', 'especialidades') }}" class="btn-primary btn-sm"><x-icon name="plus" :size="15" /> Nueva especialidad</a>
     </x-slot:actions>
 
-    <div class="mb-6 flex items-start gap-3 rounded-2xl border border-amber-300/60 bg-amber-50 px-5 py-4 text-sm text-amber-950 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-100">
-        <x-icon name="flask-round" :size="18" class="mt-0.5" />
-        <p><strong>Indicadores demostrativos.</strong> Las métricas de citas, visitas y mensajes son datos de ejemplo que ilustran cómo se verán en producción. La sección "Contenido publicado" sí refleja la base de datos real.</p>
+    <div class="mb-6 flex items-start gap-3 rounded-2xl border border-line bg-surface-2/60 px-5 py-4 text-sm">
+        <x-icon name="database" :size="18" class="mt-0.5 text-accent" />
+        <p><strong>Indicadores reales.</strong> Citas y mensajes provienen de los formularios del sitio. Las visitas requieren integrar una herramienta de analítica.</p>
     </div>
 
     <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        @foreach($demo['kpis'] as $k)
-            <div class="card p-5">
+        @foreach($stats['kpis'] as $k)
+            <a @isset($k['href']) href="{{ $k['href'] }}" @endisset @class(['card block p-5', 'transition hover:-translate-y-0.5 hover:shadow-lg' => isset($k['href'])])>
                 <div class="flex items-start justify-between">
                     <span class="grid size-11 place-items-center rounded-2xl bg-surface-2 text-accent"><x-icon :name="$k['icon']" :size="20" /></span>
                     @isset($k['trend'])<span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-300"><x-icon name="trending-up" :size="12" /> {{ $k['trend'] }}</span>@endisset
@@ -19,22 +19,22 @@
                 <p class="mt-5 font-display text-3xl font-semibold">{{ $k['value'] }}</p>
                 <p class="mt-1 text-sm font-medium">{{ $k['label'] }}</p>
                 <p class="text-xs text-muted">{{ $k['hint'] }}</p>
-            </div>
+            </a>
         @endforeach
     </div>
 
     <div class="mt-6 grid gap-6 xl:grid-cols-3">
         <div class="card p-6 xl:col-span-2">
-            <div class="flex items-center justify-between"><div><h2 class="font-display font-semibold">Solicitudes de cita</h2><p class="text-xs text-muted">Últimas 8 semanas · datos de ejemplo</p></div><x-demo-tag /></div>
-            <div class="mt-6 h-72"><canvas id="chart-weekly" aria-label="Gráfico de solicitudes semanales (demo)" role="img"></canvas></div>
+            <div class="flex items-center justify-between"><div><h2 class="font-display font-semibold">Solicitudes de cita</h2><p class="text-xs text-muted">Últimas 8 semanas · por fecha de recepción</p></div></div>
+            <div class="mt-6 h-72"><canvas id="chart-weekly" aria-label="Gráfico de solicitudes recibidas y confirmadas por semana" role="img"></canvas></div>
         </div>
         <div class="card p-6">
-            <div class="flex items-center justify-between"><div><h2 class="font-display font-semibold">Estado de solicitudes</h2><p class="text-xs text-muted">Distribución · ejemplo</p></div></div>
-            <div class="relative mx-auto mt-4 h-52 w-52"><canvas id="chart-status" role="img" aria-label="Distribución por estado (demo)"></canvas>
-                <div class="pointer-events-none absolute inset-0 grid place-items-center text-center"><div><p class="font-display text-3xl font-semibold">{{ array_sum($demo['status']) }}</p><p class="text-[11px] text-muted">solicitudes</p></div></div></div>
+            <div class="flex items-center justify-between"><div><h2 class="font-display font-semibold">Estado de solicitudes</h2><p class="text-xs text-muted">Distribución total</p></div></div>
+            <div class="relative mx-auto mt-4 h-52 w-52"><canvas id="chart-status" role="img" aria-label="Distribución de solicitudes por estado"></canvas>
+                <div class="pointer-events-none absolute inset-0 grid place-items-center text-center"><div><p class="font-display text-3xl font-semibold">{{ array_sum($stats['status']) }}</p><p class="text-[11px] text-muted">solicitudes</p></div></div></div>
             <ul class="mt-6 space-y-2 text-sm">
-                @foreach($demo['status'] as $label => $v)
-                    <li class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="size-2.5 rounded-full" style="background: {{ ['#007C91', '#F59E0B', '#38BDF8', '#F43F5E'][$loop->index] }}"></span>{{ $label }}</span><span class="font-semibold">{{ $v }}</span></li>
+                @foreach($stats['status'] as $label => $v)
+                    <li class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="size-2.5 rounded-full" style="background: {{ ['#F59E0B', '#007C91', '#38BDF8', '#F43F5E'][$loop->index] }}"></span>{{ $label }}</span><span class="font-semibold">{{ $v }}</span></li>
                 @endforeach
             </ul>
         </div>
@@ -42,14 +42,16 @@
 
     <div class="mt-6 grid gap-6 xl:grid-cols-3">
         <div class="card overflow-hidden xl:col-span-2">
-            <div class="flex items-center justify-between p-6 pb-4"><h2 class="font-display font-semibold">Solicitudes recientes</h2><a href="{{ route('admin.module', 'citas') }}" class="text-sm font-medium text-accent">Ver todas</a></div>
+            <div class="flex items-center justify-between p-6 pb-4"><h2 class="font-display font-semibold">Solicitudes recientes</h2>@if($canAppointments)<a href="{{ route('admin.module', 'citas') }}" class="text-sm font-medium text-accent">Ver todas</a>@endif</div>
             <div class="overflow-x-auto">
                 <table class="w-full min-w-[620px] text-sm">
                     <thead class="border-y border-line bg-page text-left text-xs uppercase tracking-wider text-muted"><tr><th class="px-6 py-3 font-medium">Paciente</th><th class="px-6 py-3 font-medium">Especialidad</th><th class="px-6 py-3 font-medium">Fecha</th><th class="px-6 py-3 font-medium">Estado</th></tr></thead>
                     <tbody class="divide-y divide-line">
-                        @foreach($requests as $r)
-                            <tr class="transition hover:bg-page/60"><td class="px-6 py-3.5"><p class="font-medium">{{ $r['patient'] }}</p><p class="text-xs text-muted">{{ $r['code'] }}</p></td><td class="px-6 py-3.5 text-muted">{{ $r['specialty'] }}</td><td class="px-6 py-3.5 text-muted">{{ $r['date'] }} · {{ $r['time'] }}</td><td class="px-6 py-3.5">@include('admin.partials.status', ['status' => $r['status']])</td></tr>
-                        @endforeach
+                        @forelse($requests as $r)
+                            <tr class="transition hover:bg-page/60"><td class="px-6 py-3.5"><p class="font-medium">{{ $r->patient_name }}</p><p class="font-mono text-xs text-muted">{{ $r->reference }}</p></td><td class="px-6 py-3.5 text-muted">{{ $r->specialty?->name ?? '—' }}</td><td class="px-6 py-3.5 text-muted">{{ $r->preferred_date->isoFormat('D MMM') }} · {{ $r->preferred_time }}</td><td class="px-6 py-3.5">@include('admin.partials.status', ['status' => $r->status])</td></tr>
+                        @empty
+                            <tr><td colspan="4" class="px-6 py-12 text-center text-muted">{{ $canAppointments ? 'Aún no se han recibido solicitudes desde el sitio.' : 'Tu rol no tiene acceso a las solicitudes de cita.' }}</td></tr>
+                        @endforelse
                     </tbody>
                 </table>
             </div>
@@ -62,12 +64,14 @@
                 </ul>
             </div>
             <div class="card p-6">
-                <h2 class="font-display font-semibold">Especialidades más solicitadas</h2><p class="text-xs text-muted">Ejemplo</p>
+                <h2 class="font-display font-semibold">Especialidades más solicitadas</h2><p class="text-xs text-muted">Últimos 90 días</p>
                 <ul class="mt-4 space-y-3">
-                    @php($max = max($demo['top']))
-                    @foreach($demo['top'] as $label => $v)
+                    @php($max = max($stats['top'] ?: [1]))
+                    @forelse($stats['top'] as $label => $v)
                         <li><div class="flex justify-between text-sm"><span>{{ $label }}</span><span class="font-semibold">{{ $v }}</span></div><div class="mt-1.5 h-2 overflow-hidden rounded-full bg-page"><div class="h-full rounded-full bg-gradient-to-r from-brand-500 to-brand-700" style="width: {{ round($v / $max * 100) }}%"></div></div></li>
-                    @endforeach
+                    @empty
+                        <li class="text-sm text-muted">Sin solicitudes en este periodo.</li>
+                    @endforelse
                 </ul>
             </div>
         </div>
@@ -76,8 +80,8 @@
     @push('scripts')
     <script type="module">
         const Chart = await window.loadCharts();
-        const weekly = @js($demo['weekly']);
-        const status = @js($demo['status']);
+        const weekly = @js($stats['weekly']);
+        const status = @js($stats['status']);
         const charts = [];
         const palette = () => {
             const dark = document.documentElement.classList.contains('dark');
@@ -93,7 +97,7 @@
                 { label: 'Solicitudes', data: weekly.requests, borderColor: p.a, backgroundColor: grad, fill: true, tension: .4, borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 5 },
                 { label: 'Confirmadas', data: weekly.confirmed, borderColor: p.b, borderDash: [5, 5], tension: .4, borderWidth: 2, pointRadius: 0, pointHoverRadius: 5 },
             ] }, options: { maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } } }, scales: { x: { grid: { display: false } }, y: { grid: { color: p.grid }, border: { display: false }, beginAtZero: true } } } }));
-            charts.push(new Chart(document.getElementById('chart-status'), { type: 'doughnut', data: { labels: Object.keys(status), datasets: [{ data: Object.values(status), backgroundColor: ['#007C91', '#F59E0B', '#38BDF8', '#F43F5E'], borderColor: p.surface, borderWidth: 4, hoverOffset: 6 }] }, options: { cutout: '74%', plugins: { legend: { display: false } } } }));
+            charts.push(new Chart(document.getElementById('chart-status'), { type: 'doughnut', data: { labels: Object.keys(status), datasets: [{ data: Object.values(status), backgroundColor: ['#F59E0B', '#007C91', '#38BDF8', '#F43F5E'], borderColor: p.surface, borderWidth: 4, hoverOffset: 6 }] }, options: { cutout: '74%', plugins: { legend: { display: false } } } }));
         };
         draw();
         window.addEventListener('theme-changed', draw);

@@ -2,19 +2,24 @@
 
 namespace App\Livewire;
 
+use App\Models\AppointmentRequest;
 use App\Models\Professional;
 use App\Models\Specialty;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 /**
- * Asistente de solicitud de cita — MODO DEMOSTRACIÓN.
- * No guarda nada en la base de datos ni envía notificaciones.
- * Los horarios son generados (no reflejan disponibilidad real).
- * Etapa 6: persistir en appointment_requests y validar contra la agenda.
+ * Asistente de solicitud de cita: persiste en appointment_requests con estado "pending".
+ * La disponibilidad excluye horarios ya solicitados al profesional elegido y se vuelve
+ * a comprobar dentro de una transacción al enviar (evita la doble reserva).
+ * No se guardan comentarios libres (minimización de datos de salud).
  */
 class AppointmentWizard extends Component
 {
@@ -35,8 +40,6 @@ class AppointmentWizard extends Component
     public string $phone = '';
 
     public string $email = '';
-
-    public string $notes = '';
 
     public bool $consent = false;
 
@@ -88,11 +91,10 @@ class AppointmentWizard extends Component
         if (! $this->date) {
             return [];
         }
-        // Disponibilidad simulada y determinista por fecha.
-        $seed = crc32($this->date.$this->professionalId);
-        $all = ['08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00'];
+        $taken = AppointmentRequest::takenSlots($this->professionalId ?: null, $this->date);
 
-        return collect($all)->mapWithKeys(fn ($t, $i) => [$t => (($seed >> ($i % 31)) & 3) !== 0])->all();
+        return collect(AppointmentRequest::SLOTS)
+            ->mapWithKeys(fn ($t) => [$t => ! in_array($t, $taken, true)])->all();
     }
 
     public function selectSpecialty(int $id): void
@@ -142,7 +144,6 @@ class AppointmentWizard extends Component
             'name' => ['required', 'string', 'min:3', 'max:120'],
             'phone' => ['required', 'regex:/^[0-9+\s()-]{7,20}$/'],
             'email' => ['nullable', 'email', 'max:160'],
-            'notes' => ['nullable', 'string', 'max:300'],
             'consent' => ['accepted'],
         ], [
             'name.required' => 'Ingresa tu nombre.',
@@ -157,12 +158,61 @@ class AppointmentWizard extends Component
 
     public function submit(): void
     {
-        abort_unless($this->specialtyId && $this->date && $this->time, 422);
+        $key = 'appointment:'.request()->ip();
+        if (RateLimiter::tooManyAttempts($key, 5)) {
+            throw ValidationException::withMessages(['time' => 'Has enviado varias solicitudes seguidas. Intenta nuevamente en unos minutos.']);
+        }
 
-        // DEMOSTRACIÓN: no se almacena ni envía información. Se descartan los datos personales.
-        $this->reference = 'DEMO-'.strtoupper(substr(md5(uniqid('', true)), 0, 6));
+        // Revalidación completa en servidor: el estado del componente llega desde el navegador.
+        $professionalId = (int) $this->professionalId ?: null;
+        $data = $this->validate([
+            'specialtyId' => ['required', 'integer', Rule::exists('specialties', 'id')->where('is_active', true)],
+            'professionalId' => $professionalId
+                ? ['integer', Rule::exists('professionals', 'id')->where('is_active', true)->where('specialty_id', $this->specialtyId)]
+                : ['nullable'],
+            'date' => ['required', Rule::in($this->days->map->toDateString()->all())],
+            'time' => ['required', Rule::in(AppointmentRequest::SLOTS)],
+            'name' => ['required', 'string', 'min:3', 'max:120'],
+            'phone' => ['required', 'regex:/^[0-9+\s()-]{7,20}$/'],
+            'email' => ['nullable', 'email', 'max:160'],
+            'consent' => ['accepted'],
+        ]);
+
+        $appointment = DB::transaction(function () use ($data, $professionalId) {
+            if (AppointmentRequest::isSlotTaken($professionalId, $data['date'], $data['time'])) {
+                return null;
+            }
+
+            $a = AppointmentRequest::create([
+                'reference' => AppointmentRequest::newReference(),
+                'specialty_id' => $data['specialtyId'],
+                'professional_id' => $professionalId,
+                'preferred_date' => $data['date'],
+                'preferred_time' => $data['time'],
+                'patient_name' => trim($data['name']),
+                'patient_phone' => trim($data['phone']),
+                'patient_email' => $data['email'] ?: null,
+                'consent_at' => now(),
+                'status' => 'pending',
+            ]);
+            $a->history()->create(['to_status' => 'pending', 'detail' => 'Solicitud recibida desde el sitio web']);
+
+            return $a;
+        });
+
+        if (! $appointment) {
+            $this->time = null;
+            $this->step = 4;
+            unset($this->slots);
+            $this->addError('time', 'Ese horario acaba de ser solicitado. Elige otro, por favor.');
+
+            return;
+        }
+
+        RateLimiter::hit($key, 600);
+        $this->reference = $appointment->reference;
         $this->submitted = true;
-        $this->reset('name', 'phone', 'email', 'notes');
+        $this->reset('name', 'phone', 'email');
     }
 
     public function restart(): void

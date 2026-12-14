@@ -23,7 +23,7 @@ class Promotion extends Model
         $today = now()->toDateString();
 
         return $q->where('is_active', true)
-            ->where(fn ($w) => $w->whereNull('starts_at')->orWhere('starts_at', '<=', $today))
-            ->where(fn ($w) => $w->whereNull('ends_at')->orWhere('ends_at', '>=', $today));
+            ->where(fn ($w) => $w->whereNull('starts_at')->orWhereDate('starts_at', '<=', $today))
+            ->where(fn ($w) => $w->whereNull('ends_at')->orWhereDate('ends_at', '>=', $today));
     }
 }

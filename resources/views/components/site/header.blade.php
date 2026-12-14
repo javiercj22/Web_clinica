@@ -3,14 +3,14 @@
         class="sticky top-0 z-50">
     <div :class="scrolled ? 'bg-surface/85 shadow-[0_8px_30px_-18px_rgba(16,60,80,.35)] backdrop-blur-xl border-line' : 'bg-surface border-transparent'"
          class="border-b transition-all duration-500">
-        <div class="container-x flex h-[72px] items-center justify-between gap-6">
-            <a href="{{ route('home') }}" class="shrink-0" aria-label="Centro Médico PG, inicio"><x-logo /></a>
+        <div class="container-x flex h-[76px] items-center justify-between gap-6 xl:h-[84px]">
+            <a href="{{ route('home') }}" class="shrink-0" aria-label="Centro Médico Prado Gómez, inicio"><x-logo /></a>
 
-            <nav class="hidden items-center gap-1 xl:flex" aria-label="Principal">
+            <nav class="hidden items-center gap-0.5 xl:flex 2xl:gap-1" aria-label="Principal">
                 @foreach(config('clinic.nav') as $item)
                     @php($active = request()->routeIs($item['route']) || request()->routeIs(str($item['route'])->before('.')->append('.*')))
                     <a href="{{ route($item['route']) }}" @if($active) aria-current="page" @endif
-                       @class(['relative rounded-full px-3 py-2 text-[13.5px] font-medium transition', 'text-accent' => $active, 'text-muted hover:text-ink' => ! $active])>
+                       @class(['relative whitespace-nowrap rounded-full px-2.5 py-2 text-[13.5px] font-medium transition 2xl:px-3', 'text-accent' => $active, 'text-muted hover:text-ink' => ! $active])>
                         {{ $item['label'] }}
                         @if($active)<span class="absolute inset-x-3 -bottom-[1px] h-0.5 rounded-full bg-brand-500"></span>@endif
                     </a>
@@ -30,7 +30,7 @@
     </div>
 
     {{-- Menú móvil: panel a pantalla completa con accesos grandes para el pulgar --}}
-    <div id="mobile-menu" x-show="open" x-cloak x-transition.opacity.duration.300ms class="fixed inset-x-0 top-[72px] bottom-0 z-40 overflow-y-auto bg-page xl:hidden">
+    <div id="mobile-menu" x-show="open" x-cloak x-transition.opacity.duration.300ms class="fixed inset-x-0 top-[76px] bottom-0 z-40 overflow-y-auto bg-page xl:hidden">
         <nav class="container-x py-6" aria-label="Menú móvil">
             <ul class="divide-y divide-line">
                 @foreach(config('clinic.nav') as $item)

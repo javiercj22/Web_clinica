@@ -4,7 +4,7 @@
     <div class="container-x relative py-16">
         <div class="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
             <div>
-                <x-logo light />
+                <x-logo light size="lg" />
                 <p class="mt-5 max-w-xs text-sm leading-relaxed">Atención médica especializada, cercana y profesional para cada etapa de la vida de tu familia.</p>
                 <div class="mt-6 flex gap-2">
                     @foreach(['instagram', 'facebook'] as $net)

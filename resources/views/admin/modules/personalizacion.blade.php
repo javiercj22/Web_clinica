@@ -16,7 +16,7 @@
                 <div class="rounded-2xl bg-page p-5"><p class="text-xs text-muted">Textos e interfaz · Inter</p><p class="mt-1 text-base">Comprometidos con tu bienestar y el de toda tu familia.</p></div>
             </div>
             <h2 class="mt-8 font-display font-semibold">Logotipo</h2>
-            <div class="mt-4 flex items-center gap-4 rounded-2xl border border-dashed border-line p-5"><x-logo /><span class="ml-auto"><x-demo-tag label="Provisional" /></span></div>
+            <div class="mt-4 flex items-center gap-4 rounded-2xl border border-dashed border-line p-5"><x-logo /><span class="ml-auto inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-semibold text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-300"><x-icon name="badge-check" :size="12" /> Oficial</span></div>
             <p class="mt-2 text-xs text-muted">Reemplazar por el logotipo oficial en alta resolución.</p>
         </div>
         <div class="card p-6 xl:col-span-2">

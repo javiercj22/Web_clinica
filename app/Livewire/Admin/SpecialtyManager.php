@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Admin;
 
+use App\Livewire\Admin\Concerns\AuthorizesModule;
 use App\Models\Specialty;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -16,7 +17,12 @@ use Livewire\WithPagination;
  */
 class SpecialtyManager extends Component
 {
-    use WithFileUploads, WithPagination;
+    use AuthorizesModule, WithFileUploads, WithPagination;
+
+    protected function moduleKey(): string
+    {
+        return 'especialidades';
+    }
 
     #[Url(as: 'q')]
     public string $search = '';

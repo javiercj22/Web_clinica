@@ -1,4 +1,4 @@
-<x-layouts.public title="Nosotros" description="Conoce el Centro de Especialidades Médicas PG: nuestra misión, valores y compromiso con la salud de las familias.">
+<x-layouts.public title="Nosotros" description="Conoce el Centro de Especialidades Médicas Prado Gómez: nuestra misión, valores y compromiso con la salud de las familias.">
     <x-page-hero eyebrow="Nosotros" title="Cuidamos de tu salud <span class='text-accent'>con cercanía.</span>" lead="Un centro de especialidades médicas comprometido con una atención humana, coordinada y de calidad para toda la familia." image="images/demo/equipo-medico.jpg" />
 
     <section class="container-x py-20">

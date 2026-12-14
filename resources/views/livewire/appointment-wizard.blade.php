@@ -1,9 +1,9 @@
 @php($steps = \App\Livewire\AppointmentWizard::STEPS)
 <div class="mx-auto mt-8 max-w-6xl">
-    {{-- Aviso de demostración: siempre visible --}}
-    <div class="mb-6 flex items-start gap-3 rounded-2xl border border-amber-300/60 bg-amber-50 px-5 py-4 text-sm text-amber-950 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-100" role="note">
-        <x-icon name="flask-round" :size="18" class="mt-0.5" />
-        <p><strong>Modo demostración.</strong> Este asistente muestra el flujo previsto: no registra citas reales, no guarda tus datos y los horarios son simulados.</p>
+    {{-- Aviso: solicitud, no cita confirmada --}}
+    <div class="mb-6 flex items-start gap-3 rounded-2xl border border-brand-200 bg-brand-50 px-5 py-4 text-sm text-ink dark:border-brand-400/20 dark:bg-brand-400/10" role="note">
+        <x-icon name="info" :size="18" class="mt-0.5 text-accent" />
+        <p><strong>Solicitud de cita.</strong> Tu solicitud queda pendiente hasta que nuestro equipo la confirme por teléfono. Para emergencias, acude directamente al centro.</p>
     </div>
 
     <div class="card grid overflow-hidden lg:grid-cols-[280px_1fr]">
@@ -55,14 +55,14 @@
                     <span class="relative grid size-20 place-items-center rounded-full bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-300">
                         <span class="absolute inset-0 animate-ping rounded-full bg-emerald-400/30"></span><x-icon name="check" :size="36" class="relative" />
                     </span>
-                    <h2 class="mt-6 text-2xl font-semibold">Solicitud de demostración enviada</h2>
-                    <p class="mt-3 text-muted">En la versión final, tu solicitud quedará <strong class="text-ink">pendiente</strong> hasta que el personal del centro verifique la disponibilidad y te contacte para confirmarla.</p>
+                    <h2 class="mt-6 text-2xl font-semibold">Solicitud recibida</h2>
+                    <p class="mt-3 text-muted">Tu solicitud está <strong class="text-ink">pendiente de confirmación</strong>. Nuestro equipo verificará la agenda y te contactará para confirmarla.</p>
                     <div class="mt-6 w-full rounded-2xl border border-dashed border-line bg-page p-4 text-sm">
-                        <p class="text-muted">Referencia de ejemplo</p><p class="font-mono text-lg font-semibold tracking-wider">{{ $reference }}</p>
-                        <p class="mt-2 text-xs text-muted">No se ha creado ninguna cita y no se guardó ningún dato.</p>
+                        <p class="text-muted">Código de solicitud</p><p class="font-mono text-lg font-semibold tracking-wider">{{ $reference }}</p>
+                        <p class="mt-2 text-xs text-muted">Guárdalo para cualquier consulta sobre tu solicitud.</p>
                     </div>
                     <div class="mt-8 flex flex-wrap justify-center gap-3">
-                        <button type="button" wire:click="restart" class="btn-ghost"><x-icon name="rotate-ccw" :size="16" /> Probar de nuevo</button>
+                        <button type="button" wire:click="restart" class="btn-ghost"><x-icon name="rotate-ccw" :size="16" /> Nueva solicitud</button>
                         <a href="{{ route('home') }}" class="btn-primary">Volver al inicio</a>
                     </div>
                 </div>
@@ -117,7 +117,8 @@
 
             @elseif($step === 4)
                 <h2 class="text-2xl font-semibold">Selecciona un horario</h2>
-                <p class="mt-1 text-sm text-muted">{{ \Carbon\Carbon::parse($date)->isoFormat('dddd D [de] MMMM') }} · horarios simulados</p>
+                <p class="mt-1 text-sm text-muted">{{ \Carbon\Carbon::parse($date)->isoFormat('dddd D [de] MMMM') }} · los horarios tachados ya están solicitados</p>
+                @error('time')<p class="field-error mt-3" role="alert">{{ $message }}</p>@enderror
                 @foreach(['Mañana' => fn ($t) => $t < '12:00', 'Tarde' => fn ($t) => $t >= '12:00'] as $label => $filter)
                     <h3 class="mt-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted"><x-icon :name="$label === 'Mañana' ? 'sunrise' : 'sunset'" :size="15" /> {{ $label }}</h3>
                     <div class="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-4 lg:grid-cols-6">
@@ -135,7 +136,6 @@
                     <div class="sm:col-span-2"><label for="w-name" class="field-label">Nombre completo</label><input id="w-name" wire:model.blur="name" class="field" autocomplete="off" placeholder="Ej.: Nombre de prueba">@error('name')<p class="field-error">{{ $message }}</p>@enderror</div>
                     <div><label for="w-phone" class="field-label">Teléfono / WhatsApp</label><input id="w-phone" wire:model.blur="phone" type="tel" inputmode="tel" class="field" autocomplete="off" placeholder="09XXXXXXXX">@error('phone')<p class="field-error">{{ $message }}</p>@enderror</div>
                     <div><label for="w-email" class="field-label">Correo <span class="font-normal text-muted">(opcional)</span></label><input id="w-email" wire:model.blur="email" type="email" class="field" autocomplete="off" placeholder="correo@ejemplo.com">@error('email')<p class="field-error">{{ $message }}</p>@enderror</div>
-                    <div class="sm:col-span-2"><label for="w-notes" class="field-label">Comentario <span class="font-normal text-muted">(opcional)</span></label><textarea id="w-notes" wire:model.blur="notes" rows="3" maxlength="300" class="field resize-none" placeholder="Ej.: prefiero que me llamen por la tarde"></textarea>@error('notes')<p class="field-error">{{ $message }}</p>@enderror</div>
                     <label class="flex items-start gap-3 text-sm text-muted sm:col-span-2"><input type="checkbox" wire:model="consent" class="mt-0.5 size-4 rounded accent-brand-600"> <span>Acepto el <a href="{{ route('privacy') }}" target="_blank" class="font-medium text-accent underline">aviso de privacidad</a> y el uso de mis datos para gestionar la solicitud.</span></label>
                     @error('consent')<p class="field-error -mt-3 sm:col-span-2">{{ $message }}</p>@enderror
                     <div class="flex justify-between gap-3 sm:col-span-2"><button type="button" wire:click="back" class="btn-ghost"><x-icon name="arrow-left" :size="16" /> Atrás</button><button type="submit" class="btn-primary">Revisar solicitud <x-icon name="arrow-right" :size="16" /></button></div>
@@ -159,7 +159,8 @@
                     @endforeach
                 </dl>
                 <p class="mt-4 flex items-start gap-2 rounded-2xl bg-surface-2 p-4 text-xs text-muted"><x-icon name="info" :size="15" class="mt-px text-accent" /> Una solicitud no equivale a una cita confirmada. El centro verificará la disponibilidad y te contactará.</p>
-                <div class="mt-8 flex justify-between gap-3"><button type="button" wire:click="back" class="btn-ghost"><x-icon name="arrow-left" :size="16" /> Atrás</button><button type="button" wire:click="submit" class="btn-primary"><x-icon name="send" :size="16" /> Enviar solicitud (demo)</button></div>
+                @if($errors->any())<p class="field-error mt-4" role="alert">{{ $errors->first() }}</p>@endif
+                <div class="mt-8 flex justify-between gap-3"><button type="button" wire:click="back" class="btn-ghost"><x-icon name="arrow-left" :size="16" /> Atrás</button><button type="button" wire:click="submit" wire:loading.attr="disabled" class="btn-primary"><x-icon name="send" :size="16" /> Enviar solicitud</button></div>
             @endif
 
             @if(! $submitted && in_array($step, [2, 3, 4]))

@@ -7,8 +7,8 @@
             @if($post->is_demo)<x-demo-tag label="Artículo demostrativo" class="mt-6" />@endif
         </header>
         <div class="container-x max-w-5xl"><div class="relative aspect-[16/8] overflow-hidden rounded-[2.5rem]"><img src="{{ asset($post->image) }}" alt="" class="size-full object-cover"><span class="photo-credit">Imagen ilustrativa</span></div></div>
-        <div class="container-x max-w-3xl py-14 text-lg leading-relaxed text-muted [&_h2]:mb-3 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-semibold [&_p]:mb-5">
-            {!! $post->body !!}{{-- Contenido gestionado sólo por administradores; sanitizar al habilitar el editor (Etapa 6). --}}
+        <div class="prose-content container-x max-w-3xl py-14 text-lg leading-relaxed text-muted">
+            {!! \App\Support\HtmlSanitizer::clean($post->body) !!}{{-- Saneado por lista blanca también al mostrar (defensa en profundidad). --}}
             <p class="mt-10 rounded-2xl border border-line bg-surface p-5 text-sm"><x-icon name="info" :size="16" class="mr-1 text-accent" /> La información del blog es orientativa y no reemplaza la consulta con un profesional de la salud.</p>
         </div>
     </article>

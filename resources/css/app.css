@@ -29,7 +29,7 @@
     --color-brand-100: #ddf4f6;   /* Celeste suave */
     --color-brand-200: #b5e8ee;
     --color-brand-300: #7dd6e0;
-    --color-brand-400: #33bccc;
+    --color-brand-400: #22c3dc;   /* Celeste del logotipo oficial */
     --color-brand-500: #009caf;   /* Turquesa principal */
     --color-brand-600: #007c91;   /* Turquesa oscuro */
     --color-brand-700: #0a6577;
@@ -129,6 +129,14 @@
     .pending { @apply italic text-muted; }
 
     .field-label { @apply mb-1.5 block text-sm font-medium text-ink; }
+    .prose-content h2 { @apply mb-3 mt-8 text-xl font-semibold text-ink; }
+    .prose-content h3 { @apply mb-2 mt-6 text-lg font-semibold text-ink; }
+    .prose-content p, .prose-content ul, .prose-content ol, .prose-content blockquote { @apply mb-4; }
+    .prose-content ul { @apply list-disc pl-6; }
+    .prose-content ol { @apply list-decimal pl-6; }
+    .prose-content a { @apply font-medium text-accent underline; }
+    .prose-content blockquote { @apply border-l-4 border-brand-500 pl-4 italic; }
+    .prose-content strong { @apply text-ink; }
     .field {
         @apply w-full rounded-2xl border border-line bg-surface px-4 py-3 text-sm text-ink placeholder:text-muted/70
                transition focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 focus:outline-none;

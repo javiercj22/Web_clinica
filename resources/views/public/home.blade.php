@@ -142,7 +142,7 @@
                 </div>
             </div>
             <div class="order-1 lg:order-2">
-                <x-section-heading eyebrow="Nosotros" title="Un centro médico pensado para las personas." lead="En el Centro de Especialidades Médicas PG reunimos distintas especialidades para que cada paciente reciba una atención coordinada, humana y oportuna." />
+                <x-section-heading eyebrow="Nosotros" title="Un centro médico pensado para las personas." lead="En el Centro de Especialidades Médicas Prado Gómez reunimos distintas especialidades para que cada paciente reciba una atención coordinada, humana y oportuna." />
                 <div class="mt-10 grid gap-6 sm:grid-cols-2">
                     @foreach([
                         ['hand-heart', 'Atención humana', 'Escuchamos y explicamos con claridad cada paso.'],

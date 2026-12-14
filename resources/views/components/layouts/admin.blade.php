@@ -6,13 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title>{{ $title }} · Panel · {{ config('clinic.short_name') }}</title>
-    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ asset('favicon-32.png') }}" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
     <script>(() => { const t = localStorage.getItem('theme'); if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); })();</script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
 <body class="min-h-dvh bg-page" x-data="{ collapsed: $persist(false).as('sidebar-collapsed'), mobile: false }" @keydown.escape.window="mobile = false">
-    @php($groups = collect(config('admin.modules'))->map(fn ($m, $k) => $m + ['key' => $k])->groupBy('group'))
+    @php($groups = collect(config('admin.modules'))->filter(fn ($m, $k) => auth()->user()->canAccessModule($k))->map(fn ($m, $k) => $m + ['key' => $k])->groupBy('group'))
 
     {{-- Sidebar --}}
     <div x-show="mobile" x-cloak x-transition.opacity class="fixed inset-0 z-40 bg-navy-950/60 backdrop-blur-sm lg:hidden" @click="mobile = false"></div>
@@ -21,7 +22,7 @@
         <div class="flex h-[68px] items-center justify-between px-5">
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 overflow-hidden">
                 <x-logo light compact />
-                <span x-show="!collapsed" class="whitespace-nowrap leading-tight"><span class="block font-display text-sm font-semibold text-white">Centro Médico PG</span><span class="block text-[11px] text-white/50">Panel administrativo</span></span>
+                <span x-show="!collapsed" class="whitespace-nowrap leading-tight"><span class="block font-display text-sm font-semibold text-white">Prado Gómez</span><span class="block text-[11px] text-white/50">Panel administrativo</span></span>
             </a>
             <button type="button" class="lg:hidden" @click="mobile = false" aria-label="Cerrar menú"><x-icon name="x" :size="20" /></button>
         </div>
@@ -65,7 +66,7 @@
                 <div x-data="{ open: false }" class="relative">
                     <button type="button" @click="open = !open" @click.outside="open = false" class="flex items-center gap-2 rounded-xl border border-line py-1 pl-1 pr-3">
                         <span class="grid size-8 place-items-center rounded-lg bg-brand-600 text-xs font-bold text-white">{{ Str::of(auth()->user()->name)->substr(0, 1)->upper() }}</span>
-                        <span class="hidden text-left text-xs sm:block"><span class="block font-semibold text-ink">{{ auth()->user()->name }}</span><span class="text-muted">Administrador</span></span>
+                        <span class="hidden text-left text-xs sm:block"><span class="block font-semibold text-ink">{{ auth()->user()->name }}</span><span class="text-muted">{{ auth()->user()->roleLabel() }}</span></span>
                         <x-icon name="chevron-down" :size="14" class="text-muted" />
                     </button>
                     <div x-show="open" x-cloak x-transition class="absolute right-0 mt-2 w-56 rounded-2xl border border-line bg-surface p-2 shadow-xl">

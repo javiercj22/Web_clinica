@@ -1,4 +1,4 @@
-<x-layouts.public title="Instalaciones" description="Galería de instalaciones del Centro de Especialidades Médicas PG.">
+<x-layouts.public title="Instalaciones" description="Galería de instalaciones del Centro de Especialidades Médicas Prado Gómez.">
     <x-page-hero eyebrow="Instalaciones" title="Espacios pensados para <span class='text-accent'>tu comodidad.</span>" lead="Consultorios, áreas de diagnóstico y espacios de atención preparados para recibirte." />
     <section class="container-x py-16" x-data="{ open: false, i: 0, imgs: @js($gallery->map(fn ($g) => ['src' => asset($g->image), 'title' => $g->title, 'area' => $g->area])->values()) }" @keydown.escape.window="open=false" @keydown.arrow-right.window="open && (i = (i+1) % imgs.length)" @keydown.arrow-left.window="open && (i = (i-1+imgs.length) % imgs.length)">
         <div class="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">

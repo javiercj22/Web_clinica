@@ -36,11 +36,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/login', [AuthController::class, 'store'])->middleware('throttle:5,1')->name('login.store');
     });
 
-    Route::middleware('auth')->group(function () {
+    Route::middleware(['auth', \App\Http\Middleware\EnsureUserIsActive::class])->group(function () {
         Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
         Route::get('/', DashboardController::class)->name('dashboard');
         Route::get('/{module}', ModuleController::class)
             ->whereIn('module', array_keys(config('admin.modules')))
+            ->middleware('can:module,module')
             ->name('module');
     });
 });

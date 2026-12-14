@@ -6,9 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">{{-- Prototipo: no indexar hasta su publicación oficial --}}
     <title>{{ $title ? $title.' · ' : '' }}{{ config('clinic.name') }}</title>
-    <meta name="description" content="{{ $description ?? 'Centro de Especialidades Médicas PG: especialidades médicas, equipo profesional y solicitud de citas en línea.' }}">
+    <meta name="description" content="{{ $description ?? 'Centro de Especialidades Médicas Prado Gómez: especialidades médicas, equipo profesional y solicitud de citas en línea.' }}">
     <meta name="theme-color" content="#103C50">
-    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ asset('favicon-32.png') }}" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
     <script>
         (() => { const t = localStorage.getItem('theme'); if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); })();
     </script>

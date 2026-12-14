@@ -1,4 +1,4 @@
-<x-layouts.public title="Contacto" description="Dirección, horarios, teléfonos y canales de contacto del Centro de Especialidades Médicas PG.">
+<x-layouts.public title="Contacto" description="Dirección, horarios, teléfonos y canales de contacto del Centro de Especialidades Médicas Prado Gómez.">
     <x-page-hero eyebrow="Contacto" title="Hablemos. <span class='text-accent'>Estamos para ayudarte.</span>" lead="Escríbenos tus consultas y nuestro equipo te responderá a la brevedad." />
     <section class="container-x grid gap-10 py-16 lg:grid-cols-[1fr_1.2fr]">
         <div class="space-y-4">

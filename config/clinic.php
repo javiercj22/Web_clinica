@@ -2,7 +2,7 @@
 
 /*
 |--------------------------------------------------------------------------
-| Datos institucionales del Centro de Especialidades Médicas PG
+| Datos institucionales del Centro de Especialidades Médicas Prado Gómez
 |--------------------------------------------------------------------------
 | Fuente única de verdad para la información pública del centro.
 | REGLA: un valor null significa "pendiente de confirmación oficial" y la
@@ -13,9 +13,9 @@
 
 return [
 
-    'name' => 'Centro de Especialidades Médicas PG',
-    'short_name' => 'Centro Médico PG',
-    'tagline' => 'Especialidades médicas para toda la familia', // propuesta, no oficial
+    'name' => 'Centro de Especialidades Médicas Prado Gómez',
+    'short_name' => 'Centro Médico Prado Gómez',
+    'tagline' => 'Tu salud en nuestras manos', // eslogan oficial del logotipo
 
     'contact' => [
         'phone' => env('CLINIC_PHONE'),          // p. ej. +593 ...

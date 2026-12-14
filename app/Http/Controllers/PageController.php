@@ -20,14 +20,14 @@ class PageController extends Controller
             'professionals' => Professional::active()->with('specialty')->take(4)->get(),
             'promotions' => Promotion::current()->with('specialty')->latest()->take(3)->get(),
             'posts' => Post::published()->take(3)->get(),
-            'gallery' => GalleryImage::orderBy('sort')->take(5)->get(),
+            'gallery' => GalleryImage::visible()->take(5)->get(),
             'faqs' => Faq::active()->get(),
         ]);
     }
 
     public function about(): View
     {
-        return view('public.about', ['gallery' => GalleryImage::orderBy('sort')->take(3)->get()]);
+        return view('public.about', ['gallery' => GalleryImage::visible()->take(3)->get()]);
     }
 
     public function team(): View
@@ -46,7 +46,7 @@ class PageController extends Controller
 
     public function facilities(): View
     {
-        return view('public.facilities', ['gallery' => GalleryImage::orderBy('sort')->get()]);
+        return view('public.facilities', ['gallery' => GalleryImage::visible()->get()]);
     }
 
     public function contact(): View
