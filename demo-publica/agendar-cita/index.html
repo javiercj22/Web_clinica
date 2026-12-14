@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="es-EC" class="scroll-pt-24">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'"><meta name="robots" content="noindex, nofollow">
+    <title>Agendar cita · Centro de Especialidades Médicas PG</title>
+    <meta name="description" content="Solicita tu cita médica en línea, sin crear una cuenta.">
+    <meta name="theme-color" content="#103C50">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <script>
+        (() => { const t = localStorage.getItem('theme'); if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); })();
+    </script>
+    <link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script>
+    
+</head>
+<body class="min-h-dvh">
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-white">Saltar al contenido</a>
+    <div class="hidden bg-navy text-white/80 md:block dark:bg-navy-950">
+    <div class="container-x flex h-10 items-center justify-between text-xs">
+        <div class="flex items-center gap-6">
+            <span class="inline-flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px" class="inline-block shrink-0 text-brand-300"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
+                <span class="italic text-white/55">Teléfono por confirmar</span>            </span>
+            <span class="inline-flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px" class="inline-block shrink-0 text-brand-300"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                <span class="italic text-white/55">Horarios por confirmar</span>            </span>
+        </div>
+        <div class="flex items-center gap-5">
+                        <div class="flex items-center gap-3">
+                                                            <a href="https://www.instagram.com/centrodespecilidadesmedicas_pg/" target="_blank" rel="noopener" class="transition hover:text-white" aria-label="Instagram del centro"><svg class="shrink-0" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-2.4.1-3.4 1.2-3.5 3.5-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 2.3 1.1 3.4 3.5 3.5 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c2.4-.1 3.4-1.2 3.5-3.5.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-2.3-1.1-3.4-3.5-3.5-1.2-.1-1.6-.1-4.7-.1zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8.1a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zm5.1-9.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/>
+        </svg>
+</a>
+                                                                                    </div>
+        </div>
+    </div>
+</div>
+    <header x-data="{ open: false, scrolled: false }" x-init="scrolled = window.scrollY > 8"
+        @scroll.window="scrolled = window.scrollY > 8" @keydown.escape.window="open = false"
+        class="sticky top-0 z-50">
+    <div :class="scrolled ? 'bg-surface/85 shadow-[0_8px_30px_-18px_rgba(16,60,80,.35)] backdrop-blur-xl border-line' : 'bg-surface border-transparent'"
+         class="border-b transition-all duration-500">
+        <div class="container-x flex h-[72px] items-center justify-between gap-6">
+            <a href="../index.html" class="shrink-0" aria-label="Centro Médico PG, inicio"><span class="inline-flex items-center gap-3">
+    <span class="relative grid size-10 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-[0_8px_20px_-8px_rgba(0,124,145,.8)]">
+        <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+        </svg>
+        <span class="absolute -bottom-1 -right-1 rounded-md bg-navy px-1 text-[9px] font-bold leading-4 tracking-wide text-white ring-2 ring-surface">PG</span>
+    </span>
+            <span class="leading-tight">
+            <span class="block font-display text-[15px] font-semibold tracking-tight text-ink">Centro Médico PG</span>
+            <span class="block text-[11px] font-medium text-muted">Especialidades médicas</span>
+        </span>
+    </span>
+</a>
+
+            <nav class="hidden items-center gap-1 xl:flex" aria-label="Principal">
+                                                        <a href="../index.html"                        class="relative rounded-full px-3 py-2 text-[13.5px] font-medium transition text-muted hover:text-ink">
+                        Inicio
+                                            </a>
+                                                        <a href="../nosotros/index.html"                        class="relative rounded-full px-3 py-2 text-[13.5px] font-medium transition text-muted hover:text-ink">
+                        Nosotros
+                                            </a>
+                                                        <a href="../especialidades/index.html"                        class="relative rounded-full px-3 py-2 text-[13.5px] font-medium transition text-muted hover:text-ink">
+                        Especialidades
+                                            </a>
+                                                        <a href="../equipo-medico/index.html"                        class="relative rounded-full px-3 py-2 text-[13.5px] font-medium transition text-muted hover:text-ink">
+                        Equipo médico
+                                            </a>
+                                                        <a href="../promociones/index.html"                        class="relative rounded-full px-3 py-2 text-[13.5px] font-medium transition text-muted hover:text-ink">
+                        Promociones
+                                            </a>
+                                                        <a href="../instalaciones/index.html"                        class="relative rounded-full px-3 py-2 text-[13.5px] font-medium transition text-muted hover:text-ink">
+                        Instalaciones
+                                            </a>
+                                                        <a href="../blog/index.html"                        class="relative rounded-full px-3 py-2 text-[13.5px] font-medium transition text-muted hover:text-ink">
+                        Blog
+                                            </a>
+                                                        <a href="../contacto/index.html"                        class="relative rounded-full px-3 py-2 text-[13.5px] font-medium transition text-muted hover:text-ink">
+                        Contacto
+                                            </a>
+                            </nav>
+
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleTheme()" class="grid size-10 place-items-center rounded-full border border-line text-muted transition hover:border-brand-500 hover:text-accent" aria-label="Cambiar entre modo claro y oscuro">
+                    <span class="dark:hidden"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px" class="inline-block shrink-0"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+</span><span class="hidden dark:inline"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px" class="inline-block shrink-0"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+</span>
+                </button>
+                <a href="index.html" class="btn-primary hidden sm:inline-flex"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0"><path d="M16 18h6"/><path d="M16 2v3"/><path d="M19 15v6"/><path d="M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3"/><path d="M3 9h18"/><path d="M8 2v3"/></svg>
+ Agendar cita</a>
+                <button type="button" @click="open = !open" class="grid size-10 place-items-center rounded-full bg-navy text-white xl:hidden dark:bg-surface-2" :aria-expanded="open" aria-controls="mobile-menu" aria-label="Abrir menú">
+                    <span x-show="!open" class="grid"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px" class="inline-block shrink-0"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+</span><span x-show="open" x-cloak class="grid"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px" class="inline-block shrink-0"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="mobile-menu" x-show="open" x-cloak x-transition.opacity.duration.300ms class="fixed inset-x-0 top-[72px] bottom-0 z-40 overflow-y-auto bg-page xl:hidden">
+        <nav class="container-x py-6" aria-label="Menú móvil">
+            <ul class="divide-y divide-line">
+                                    <li x-show="open" x-transition:enter="transition duration-500 ease-out" x-transition:enter-start="opacity-0 translate-y-3" style="transition-delay: 0ms">
+                        <a href="../index.html" class="flex items-center justify-between py-4 font-display text-2xl font-medium text-ink">
+                            Inicio <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px" class="inline-block shrink-0 text-muted"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                        </a>
+                    </li>
+                                    <li x-show="open" x-transition:enter="transition duration-500 ease-out" x-transition:enter-start="opacity-0 translate-y-3" style="transition-delay: 35ms">
+                        <a href="../nosotros/index.html" class="flex items-center justify-between py-4 font-display text-2xl font-medium text-ink">
+                            Nosotros <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px" class="inline-block shrink-0 text-muted"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                        </a>
+                    </li>
+                                    <li x-show="open" x-transition:enter="transition duration-500 ease-out" x-transition:enter-start="opacity-0 translate-y-3" style="transition-delay: 70ms">
+                        <a href="../especialidades/index.html" class="flex items-center justify-between py-4 font-display text-2xl font-medium text-ink">
+                            Especialidades <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px" class="inline-block shrink-0 text-muted"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                        </a>
+                    </li>
+                                    <li x-show="open" x-transition:enter="transition duration-500 ease-out" x-transition:enter-start="opacity-0 translate-y-3" style="transition-delay: 105ms">
+                        <a href="../equipo-medico/index.html" class="flex items-center justify-between py-4 font-display text-2xl font-medium text-ink">
+                            Equipo médico <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px" class="inline-block shrink-0 text-muted"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                        </a>
+                    </li>
+                                    <li x-show="open" x-transition:enter="transition duration-500 ease-out" x-transition:enter-start="opacity-0 translate-y-3" style="transition-delay: 140ms">
+                        <a href="../promociones/index.html" class="flex items-center justify-between py-4 font-display text-2xl font-medium text-ink">
+                            Promociones <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px" class="inline-block shrink-0 text-muted"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                        </a>
+                    </li>
+                                    <li x-show="open" x-transition:enter="transition duration-500 ease-out" x-transition:enter-start="opacity-0 translate-y-3" style="transition-delay: 175ms">
+                        <a href="../instalaciones/index.html" class="flex items-center justify-between py-4 font-display text-2xl font-medium text-ink">
+                            Instalaciones <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px" class="inline-block shrink-0 text-muted"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                        </a>
+                    </li>
+                                    <li x-show="open" x-transition:enter="transition duration-500 ease-out" x-transition:enter-start="opacity-0 translate-y-3" style="transition-delay: 210ms">
+                        <a href="../blog/index.html" class="flex items-center justify-between py-4 font-display text-2xl font-medium text-ink">
+                            Blog <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px" class="inline-block shrink-0 text-muted"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                        </a>
+                    </li>
+                                    <li x-show="open" x-transition:enter="transition duration-500 ease-out" x-transition:enter-start="opacity-0 translate-y-3" style="transition-delay: 245ms">
+                        <a href="../contacto/index.html" class="flex items-center justify-between py-4 font-display text-2xl font-medium text-ink">
+                            Contacto <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px" class="inline-block shrink-0 text-muted"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                        </a>
+                    </li>
+                            </ul>
+            <a href="index.html" class="btn-primary mt-8 w-full py-4 text-base"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px" class="inline-block shrink-0"><path d="M16 18h6"/><path d="M16 2v3"/><path d="M19 15v6"/><path d="M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3"/><path d="M3 9h18"/><path d="M8 2v3"/></svg>
+ Agendar cita</a>
+            <p class="mt-6 text-center text-xs text-muted">Centro de Especialidades Médicas PG</p>
+        </nav>
+    </div>
+</header>
+    <main id="contenido"><section class="relative overflow-hidden bg-surface">
+        <div aria-hidden="true" class="absolute -right-40 -top-40 size-[36rem] rounded-full bg-brand-100 blur-3xl dark:bg-brand-500/10"></div>
+        <div class="container-x relative py-12 sm:py-16">
+            <div class="mx-auto max-w-3xl text-center">
+                <p class="eyebrow justify-center">Agenda en línea</p>
+                <h1 class="mt-4 text-4xl font-semibold sm:text-5xl">Solicita tu cita</h1>
+                <p class="lead mt-4">Completa los pasos y el centro te contactará para confirmar la disponibilidad.</p>
+            </div>
+        </div>
+    </section>
+    <section class="container-x pb-24">
+        <div x-data="appointment(JSON.parse('[{\u0022id\u0022:1,\u0022slug\u0022:\u0022medicina-general\u0022,\u0022name\u0022:\u0022Medicina general\u0022},{\u0022id\u0022:2,\u0022slug\u0022:\u0022pediatria\u0022,\u0022name\u0022:\u0022Pediatr\\u00eda\u0022},{\u0022id\u0022:3,\u0022slug\u0022:\u0022emergencias\u0022,\u0022name\u0022:\u0022Emergencias\u0022},{\u0022id\u0022:4,\u0022slug\u0022:\u0022laboratorio-clinico\u0022,\u0022name\u0022:\u0022Laboratorio cl\\u00ednico\u0022},{\u0022id\u0022:5,\u0022slug\u0022:\u0022odontologia\u0022,\u0022name\u0022:\u0022Odontolog\\u00eda\u0022},{\u0022id\u0022:6,\u0022slug\u0022:\u0022ortodoncia\u0022,\u0022name\u0022:\u0022Ortodoncia\u0022},{\u0022id\u0022:7,\u0022slug\u0022:\u0022salud-de-la-mujer\u0022,\u0022name\u0022:\u0022Salud de la mujer\u0022},{\u0022id\u0022:8,\u0022slug\u0022:\u0022salud-mental\u0022,\u0022name\u0022:\u0022Salud mental\u0022},{\u0022id\u0022:9,\u0022slug\u0022:\u0022traumatologia\u0022,\u0022name\u0022:\u0022Traumatolog\\u00eda\u0022},{\u0022id\u0022:10,\u0022slug\u0022:\u0022atencion-a-domicilio\u0022,\u0022name\u0022:\u0022Atenci\\u00f3n a domicilio\u0022},{\u0022id\u0022:11,\u0022slug\u0022:\u0022sueroterapia\u0022,\u0022name\u0022:\u0022Sueroterapia\u0022},{\u0022id\u0022:12,\u0022slug\u0022:\u0022farmacia\u0022,\u0022name\u0022:\u0022Farmacia\u0022},{\u0022id\u0022:13,\u0022slug\u0022:\u0022salud-del-adulto-mayor\u0022,\u0022name\u0022:\u0022Salud del adulto mayor\u0022},{\u0022id\u0022:14,\u0022slug\u0022:\u0022estudios-de-fertilidad\u0022,\u0022name\u0022:\u0022Estudios de fertilidad\u0022},{\u0022id\u0022:15,\u0022slug\u0022:\u0022estetica-dental\u0022,\u0022name\u0022:\u0022Est\\u00e9tica dental\u0022},{\u0022id\u0022:16,\u0022slug\u0022:\u0022enfermeria\u0022,\u0022name\u0022:\u0022Enfermer\\u00eda\u0022}]'), JSON.parse('[{\u0022id\u0022:1,\u0022specialty_id\u0022:1,\u0022name\u0022:\u0022Profesional 01\u0022},{\u0022id\u0022:2,\u0022specialty_id\u0022:2,\u0022name\u0022:\u0022Profesional 02\u0022},{\u0022id\u0022:3,\u0022specialty_id\u0022:9,\u0022name\u0022:\u0022Profesional 03\u0022},{\u0022id\u0022:4,\u0022specialty_id\u0022:7,\u0022name\u0022:\u0022Profesional 04\u0022},{\u0022id\u0022:5,\u0022specialty_id\u0022:5,\u0022name\u0022:\u0022Profesional 05\u0022},{\u0022id\u0022:6,\u0022specialty_id\u0022:16,\u0022name\u0022:\u0022Profesional 06\u0022}]'))">
+<div x-show="stage === 1" >
+<div class="mx-auto mt-8 max-w-6xl">
+    
+    <div class="mb-6 flex items-start gap-3 rounded-2xl border border-amber-300/60 bg-amber-50 px-5 py-4 text-sm text-amber-950 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-100" role="note">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px" class="inline-block shrink-0 mt-0.5"><path d="M10 2v6.292a7 7 0 1 0 4 0V2"/><path d="M5 15h14"/><path d="M8.5 2h7"/></svg>
+        <p><strong>Modo demostración.</strong> Este asistente muestra el flujo previsto: no registra citas reales, no guarda tus datos y los horarios son simulados.</p>
+    </div>
+
+    <div class="card grid overflow-hidden lg:grid-cols-[280px_1fr]">
+        
+        <aside class="border-b border-line bg-surface-2/60 p-5 lg:border-b-0 lg:border-r lg:p-8">
+            <div class="lg:hidden">
+                <div class="flex items-center justify-between text-xs font-medium text-muted"><span>Paso 1 de 6</span><span>Especialidad</span></div>
+                <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-line"><div class="h-full rounded-full bg-brand-500 transition-all duration-500" style="width: 16.666666666667%"></div></div>
+            </div>
+            <ol class="hidden space-y-1 lg:block">
+                                                        <li>
+                        <button type="button" @click="stage=1" disabled                                class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-brand-500 text-accent ring-4 ring-brand-500/15">
+                                1                            </span>
+                            <span class="font-semibold text-ink">Especialidad</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=2" disabled                                class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-line text-muted">
+                                2                            </span>
+                            <span class="text-muted">Profesional</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=3" disabled                                class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-line text-muted">
+                                3                            </span>
+                            <span class="text-muted">Fecha</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=4" disabled                                class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-line text-muted">
+                                4                            </span>
+                            <span class="text-muted">Horario</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=5" disabled                                class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-line text-muted">
+                                5                            </span>
+                            <span class="text-muted">Tus datos</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=6" disabled                                class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-line text-muted">
+                                6                            </span>
+                            <span class="text-muted">Revisión</span>
+                        </button>
+                    </li>
+                            </ol>
+
+                    </aside>
+
+        
+        <div class="relative min-h-[520px] p-5 sm:p-8 lg:p-10">
+            
+
+                            <h2 class="text-2xl font-semibold">¿Qué especialidad necesitas?</h2>
+                <p class="mt-1 text-sm text-muted">Selecciona el servicio para tu consulta.</p>
+                <div x-data="{ q: '' }">
+                    <label class="mt-6 flex items-center gap-2 rounded-2xl border border-line bg-surface px-4 py-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0 text-muted"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+<span class="sr-only">Buscar</span><input x-model="q" type="search" placeholder="Buscar especialidad" class="w-full bg-transparent text-sm focus:outline-none"></label>
+                    <div class="mt-5 grid gap-3 sm:grid-cols-2">
+                                                    <button type="button" @click="chooseService(1)"
+                                    x-show="'medicina general'.includes(q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''))"
+                                    class="group flex items-center gap-4 rounded-2xl border p-4 text-left transition hover:border-brand-500 hover:bg-surface-2 border-line">
+                                <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-accent transition group-hover:bg-brand-600 group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px" class="inline-block shrink-0"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>
+</span>
+                                <span class="min-w-0"><span class="block font-display text-[15px] font-semibold">Medicina general</span><span class="block truncate text-xs text-muted">Consulta de valoración, prevención y seguimiento para todas las edades.</span></span>
+                            </button>
+                                                    <button type="button" @click="chooseService(2)"
+                                    x-show="'pediatria'.includes(q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''))"
+                                    class="group flex items-center gap-4 rounded-2xl border p-4 text-left transition hover:border-brand-500 hover:bg-surface-2 border-line">
+                                <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-accent transition group-hover:bg-brand-600 group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px" class="inline-block shrink-0"><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M15 12h.01"/><path d="M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/><path d="M9 12h.01"/></svg>
+</span>
+                                <span class="min-w-0"><span class="block font-display text-[15px] font-semibold">Pediatría</span><span class="block truncate text-xs text-muted">Acompañamiento del crecimiento y la salud de niñas, niños y adolescentes.</span></span>
+                            </button>
+                                                    <button type="button" @click="chooseService(3)"
+                                    x-show="'emergencias'.includes(q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''))"
+                                    class="group flex items-center gap-4 rounded-2xl border p-4 text-left transition hover:border-brand-500 hover:bg-surface-2 border-line">
+                                <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-accent transition group-hover:bg-brand-600 group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px" class="inline-block shrink-0"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1"/><path d="M18.5 4.5 18 5"/><path d="M2 12h1"/><path d="M12 2v1"/><path d="m4.929 4.929.707.707"/><path d="M12 12v6"/></svg>
+</span>
+                                <span class="min-w-0"><span class="block font-display text-[15px] font-semibold">Emergencias</span><span class="block truncate text-xs text-muted">Atención de urgencias. Horario y cobertura 24 horas pendientes de confirmación.</span></span>
+                            </button>
+                                                    <button type="button" @click="chooseService(4)"
+                                    x-show="'laboratorio clinico'.includes(q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''))"
+                                    class="group flex items-center gap-4 rounded-2xl border p-4 text-left transition hover:border-brand-500 hover:bg-surface-2 border-line">
+                                <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-accent transition group-hover:bg-brand-600 group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px" class="inline-block shrink-0"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg>
+</span>
+                                <span class="min-w-0"><span class="block font-display text-[15px] font-semibold">Laboratorio clínico</span><span class="block truncate text-xs text-muted">Exámenes de laboratorio de apoyo al diagnóstico médico.</span></span>
+                            </button>
+                                                    <button type="button" @click="chooseService(5)"
+                                    x-show="'odontologia'.includes(q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''))"
+                                    class="group flex items-center gap-4 rounded-2xl border p-4 text-left transition hover:border-brand-500 hover:bg-surface-2 border-line">
+                                <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-accent transition group-hover:bg-brand-600 group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px" class="inline-block shrink-0"><path d="M15 10V9"/><path d="M16.472 15a6 6 0 0 1-8.943 0"/><path d="M9 10V9"/><circle cx="12" cy="12" r="10"/></svg>
+</span>
+                                <span class="min-w-0"><span class="block font-display text-[15px] font-semibold">Odontología</span><span class="block truncate text-xs text-muted">Cuidado integral de la salud bucal: prevención, diagnóstico y tratamiento.</span></span>
+                            </button>
+                                                    <button type="button" @click="chooseService(6)"
+                                    x-show="'ortodoncia'.includes(q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''))"
+                                    class="group flex items-center gap-4 rounded-2xl border p-4 text-left transition hover:border-brand-500 hover:bg-surface-2 border-line">
+                                <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-accent transition group-hover:bg-brand-600 group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px" class="inline-block shrink-0"><path d="M13.267 2.08a10 10 0 1 0 8.653 8.653"/><path d="M15 10V9"/><path d="M16 5h6"/><path d="M16.472 15a6 6 0 0 1-8.943 0"/><path d="M19 2v6"/><path d="M9 10V9"/></svg>
+</span>
+                                <span class="min-w-0"><span class="block font-display text-[15px] font-semibold">Ortodoncia</span><span class="block truncate text-xs text-muted">Corrección de la posición dental y de la mordida.</span></span>
+                            </button>
+                                                    <button type="button" @click="chooseService(7)"
+                                    x-show="'salud de la mujer'.includes(q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''))"
+                                    class="group flex items-center gap-4 rounded-2xl border p-4 text-left transition hover:border-brand-500 hover:bg-surface-2 border-line">
+                                <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-accent transition group-hover:bg-brand-600 group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px" class="inline-block shrink-0"><path d="M12 15v7"/><path d="M9 19h6"/><circle cx="12" cy="9" r="6"/></svg>
+</span>
+                                <span class="min-w-0"><span class="block font-display text-[15px] font-semibold">Salud de la mujer</span><span class="block truncate text-xs text-muted">Atención médica orientada a cada etapa de la vida de la mujer.</span></span>
+                            </button>
+                                                    <button type="button" @click="chooseService(8)"
+                                    x-show="'salud mental'.includes(q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''))"
+                                    class="group flex items-center gap-4 rounded-2xl border p-4 text-left transition hover:border-brand-500 hover:bg-surface-2 border-line">
+                                <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-accent transition group-hover:bg-brand-600 group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px" class="inline-block shrink-0"><path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"/><path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294"/><path d="M17.996 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.465"/><path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.465"/><path d="M6.004 5.125a4 4 0 0 0-2.526 5.77"/></svg>
+</span>
+                                <span class="min-w-0"><span class="block font-display text-[15px] font-semibold">Salud mental</span><span class="block truncate text-xs text-muted">Espacio de escucha y orientación profesional para el bienestar emocional.</span></span>
+                            </button>
+                                                    <button type="button" @click="chooseService(9)"
+                                    x-show="'traumatologia'.includes(q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''))"
+                                    class="group flex items-center gap-4 rounded-2xl border p-4 text-left transition hover:border-brand-500 hover:bg-surface-2 border-line">
+                                <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-accent transition group-hover:bg-brand-600 group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px" class="inline-block shrink-0"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></svg>
+</span>
+                                <span class="min-w-0"><span class="block font-display text-[15px] font-semibold">Traumatología</span><span class="block truncate text-xs text-muted">Valoración de lesiones de huesos, articulaciones y músculos.</span></span>
+                            </button>
+                                                    <button type="button" @click="chooseService(10)"
+                                    x-show="'atencion a domicilio'.includes(q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''))"
+                                    class="group flex items-center gap-4 rounded-2xl border p-4 text-left transition hover:border-brand-500 hover:bg-surface-2 border-line">
+                                <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-accent transition group-hover:bg-brand-600 group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px" class="inline-block shrink-0"><path d="M12.35 21H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v2.35"/><path d="M14.8 12.4a1 1 0 0 0-.8-.4h-4a1 1 0 0 0-1 1v8"/><path d="M15 18h6"/><path d="M18 15v6"/></svg>
+</span>
+                                <span class="min-w-0"><span class="block font-display text-[15px] font-semibold">Atención a domicilio</span><span class="block truncate text-xs text-muted">Servicios de salud en la comodidad del hogar, según disponibilidad.</span></span>
+                            </button>
+                                                    <button type="button" @click="chooseService(11)"
+                                    x-show="'sueroterapia'.includes(q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''))"
+                                    class="group flex items-center gap-4 rounded-2xl border p-4 text-left transition hover:border-brand-500 hover:bg-surface-2 border-line">
+                                <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-accent transition group-hover:bg-brand-600 group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px" class="inline-block shrink-0"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05"/><path d="M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg>
+</span>
+                                <span class="min-w-0"><span class="block font-display text-[15px] font-semibold">Sueroterapia</span><span class="block truncate text-xs text-muted">Terapias de hidratación bajo indicación y supervisión médica.</span></span>
+                            </button>
+                                                    <button type="button" @click="chooseService(12)"
+                                    x-show="'farmacia'.includes(q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''))"
+                                    class="group flex items-center gap-4 rounded-2xl border p-4 text-left transition hover:border-brand-500 hover:bg-surface-2 border-line">
+                                <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-accent transition group-hover:bg-brand-600 group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px" class="inline-block shrink-0"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7"/><path d="m8.5 8.5 7 7"/></svg>
+</span>
+                                <span class="min-w-0"><span class="block font-display text-[15px] font-semibold">Farmacia</span><span class="block truncate text-xs text-muted">Dispensación de medicamentos con orientación sobre su uso adecuado.</span></span>
+                            </button>
+                                                    <button type="button" @click="chooseService(13)"
+                                    x-show="'salud del adulto mayor'.includes(q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''))"
+                                    class="group flex items-center gap-4 rounded-2xl border p-4 text-left transition hover:border-brand-500 hover:bg-surface-2 border-line">
+                                <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-accent transition group-hover:bg-brand-600 group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px" class="inline-block shrink-0"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95"/><path d="m2 15 6 6"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91"/></svg>
+</span>
+                                <span class="min-w-0"><span class="block font-display text-[15px] font-semibold">Salud del adulto mayor</span><span class="block truncate text-xs text-muted">Atención integral que promueve autonomía y calidad de vida.</span></span>
+                            </button>
+                                                    <button type="button" @click="chooseService(14)"
+                                    x-show="'estudios de fertilidad'.includes(q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''))"
+                                    class="group flex items-center gap-4 rounded-2xl border p-4 text-left transition hover:border-brand-500 hover:bg-surface-2 border-line">
+                                <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-accent transition group-hover:bg-brand-600 group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px" class="inline-block shrink-0"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>
+</span>
+                                <span class="min-w-0"><span class="block font-display text-[15px] font-semibold">Estudios de fertilidad</span><span class="block truncate text-xs text-muted">Orientación y estudios iniciales para la planificación familiar.</span></span>
+                            </button>
+                                                    <button type="button" @click="chooseService(15)"
+                                    x-show="'estetica dental'.includes(q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''))"
+                                    class="group flex items-center gap-4 rounded-2xl border p-4 text-left transition hover:border-brand-500 hover:bg-surface-2 border-line">
+                                <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-accent transition group-hover:bg-brand-600 group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px" class="inline-block shrink-0"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>
+</span>
+                                <span class="min-w-0"><span class="block font-display text-[15px] font-semibold">Estética dental</span><span class="block truncate text-xs text-muted">Tratamientos para mejorar la armonía y apariencia de la sonrisa.</span></span>
+                            </button>
+                                                    <button type="button" @click="chooseService(16)"
+                                    x-show="'enfermeria'.includes(q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''))"
+                                    class="group flex items-center gap-4 rounded-2xl border p-4 text-left transition hover:border-brand-500 hover:bg-surface-2 border-line">
+                                <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-accent transition group-hover:bg-brand-600 group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px" class="inline-block shrink-0"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg>
+</span>
+                                <span class="min-w-0"><span class="block font-display text-[15px] font-semibold">Enfermería</span><span class="block truncate text-xs text-muted">Procedimientos de enfermería y cuidados con calidez profesional.</span></span>
+                            </button>
+                                            </div>
+                </div>
+
+            
+                    </div>
+    </div>
+</div>
+</div>
+<div x-show="stage === 2"  x-cloak >
+<div class="mx-auto mt-8 max-w-6xl">
+    
+    <div class="mb-6 flex items-start gap-3 rounded-2xl border border-amber-300/60 bg-amber-50 px-5 py-4 text-sm text-amber-950 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-100" role="note">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px" class="inline-block shrink-0 mt-0.5"><path d="M10 2v6.292a7 7 0 1 0 4 0V2"/><path d="M5 15h14"/><path d="M8.5 2h7"/></svg>
+        <p><strong>Modo demostración.</strong> Este asistente muestra el flujo previsto: no registra citas reales, no guarda tus datos y los horarios son simulados.</p>
+    </div>
+
+    <div class="card grid overflow-hidden lg:grid-cols-[280px_1fr]">
+        
+        <aside class="border-b border-line bg-surface-2/60 p-5 lg:border-b-0 lg:border-r lg:p-8">
+            <div class="lg:hidden">
+                <div class="flex items-center justify-between text-xs font-medium text-muted"><span>Paso 2 de 6</span><span>Profesional</span></div>
+                <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-line"><div class="h-full rounded-full bg-brand-500 transition-all duration-500" style="width: 33.333333333333%"></div></div>
+            </div>
+            <ol class="hidden space-y-1 lg:block">
+                                                        <li>
+                        <button type="button" @click="stage=1"                                 class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-brand-600 bg-brand-600 text-white dark:border-brand-500 dark:bg-brand-500 dark:text-navy-950">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px" class="inline-block shrink-0"><path d="M20 6 9 17l-5-5"/></svg>
+                            </span>
+                            <span class="text-muted">Especialidad</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=2" disabled                                class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-brand-500 text-accent ring-4 ring-brand-500/15">
+                                2                            </span>
+                            <span class="font-semibold text-ink">Profesional</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=3" disabled                                class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-line text-muted">
+                                3                            </span>
+                            <span class="text-muted">Fecha</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=4" disabled                                class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-line text-muted">
+                                4                            </span>
+                            <span class="text-muted">Horario</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=5" disabled                                class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-line text-muted">
+                                5                            </span>
+                            <span class="text-muted">Tus datos</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=6" disabled                                class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-line text-muted">
+                                6                            </span>
+                            <span class="text-muted">Revisión</span>
+                        </button>
+                    </li>
+                            </ol>
+
+                            <div class="mt-8 hidden space-y-3 border-t border-line pt-6 text-sm lg:block">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-muted">Tu selección</p>
+                    <p class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0 text-accent"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>
+ <span x-text="service.name"></span></p>
+                                                                            </div>
+                    </aside>
+
+        
+        <div class="relative min-h-[520px] p-5 sm:p-8 lg:p-10">
+            
+
+                            <h2 class="text-2xl font-semibold">Elige a tu profesional</h2>
+                <p class="mt-1 text-sm text-muted">Puedes escoger un profesional o dejar que el centro te asigne uno.</p>
+                <div class="mt-6 grid gap-3 sm:grid-cols-2">
+                                            <button type="button" x-show="service.id === 1" @click="choosePerson(1)" class="flex items-center gap-4 rounded-2xl border border-line p-4 text-left transition hover:border-brand-500 hover:bg-surface-2">
+                            <img src="../images/demo/profesional-01.jpg" alt="" class="size-16 rounded-2xl object-cover">
+                            <span><span class="block font-display font-semibold">Profesional 01</span><span class="block text-xs text-muted">Nombre y credenciales por confirmar</span><span class="demo-tag mt-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:11px;height:11px" class="inline-block shrink-0"><path d="M10 2v6.292a7 7 0 1 0 4 0V2"/><path d="M5 15h14"/><path d="M8.5 2h7"/></svg>
+ Demo</span>
+</span>
+                        </button>
+                                            <button type="button" x-show="service.id === 2" @click="choosePerson(2)" class="flex items-center gap-4 rounded-2xl border border-line p-4 text-left transition hover:border-brand-500 hover:bg-surface-2">
+                            <img src="../images/demo/profesional-02.jpg" alt="" class="size-16 rounded-2xl object-cover">
+                            <span><span class="block font-display font-semibold">Profesional 02</span><span class="block text-xs text-muted">Nombre y credenciales por confirmar</span><span class="demo-tag mt-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:11px;height:11px" class="inline-block shrink-0"><path d="M10 2v6.292a7 7 0 1 0 4 0V2"/><path d="M5 15h14"/><path d="M8.5 2h7"/></svg>
+ Demo</span>
+</span>
+                        </button>
+                                            <button type="button" x-show="service.id === 9" @click="choosePerson(3)" class="flex items-center gap-4 rounded-2xl border border-line p-4 text-left transition hover:border-brand-500 hover:bg-surface-2">
+                            <img src="../images/demo/profesional-03.jpg" alt="" class="size-16 rounded-2xl object-cover">
+                            <span><span class="block font-display font-semibold">Profesional 03</span><span class="block text-xs text-muted">Nombre y credenciales por confirmar</span><span class="demo-tag mt-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:11px;height:11px" class="inline-block shrink-0"><path d="M10 2v6.292a7 7 0 1 0 4 0V2"/><path d="M5 15h14"/><path d="M8.5 2h7"/></svg>
+ Demo</span>
+</span>
+                        </button>
+                                            <button type="button" x-show="service.id === 7" @click="choosePerson(4)" class="flex items-center gap-4 rounded-2xl border border-line p-4 text-left transition hover:border-brand-500 hover:bg-surface-2">
+                            <img src="../images/demo/profesional-04.jpg" alt="" class="size-16 rounded-2xl object-cover">
+                            <span><span class="block font-display font-semibold">Profesional 04</span><span class="block text-xs text-muted">Nombre y credenciales por confirmar</span><span class="demo-tag mt-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:11px;height:11px" class="inline-block shrink-0"><path d="M10 2v6.292a7 7 0 1 0 4 0V2"/><path d="M5 15h14"/><path d="M8.5 2h7"/></svg>
+ Demo</span>
+</span>
+                        </button>
+                                            <button type="button" x-show="service.id === 5" @click="choosePerson(5)" class="flex items-center gap-4 rounded-2xl border border-line p-4 text-left transition hover:border-brand-500 hover:bg-surface-2">
+                            <img src="../images/demo/equipo-medico.jpg" alt="" class="size-16 rounded-2xl object-cover">
+                            <span><span class="block font-display font-semibold">Profesional 05</span><span class="block text-xs text-muted">Nombre y credenciales por confirmar</span><span class="demo-tag mt-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:11px;height:11px" class="inline-block shrink-0"><path d="M10 2v6.292a7 7 0 1 0 4 0V2"/><path d="M5 15h14"/><path d="M8.5 2h7"/></svg>
+ Demo</span>
+</span>
+                        </button>
+                                            <button type="button" x-show="service.id === 16" @click="choosePerson(6)" class="flex items-center gap-4 rounded-2xl border border-line p-4 text-left transition hover:border-brand-500 hover:bg-surface-2">
+                            <img src="../images/demo/enfermeria.jpg" alt="" class="size-16 rounded-2xl object-cover">
+                            <span><span class="block font-display font-semibold">Profesional 06</span><span class="block text-xs text-muted">Nombre y credenciales por confirmar</span><span class="demo-tag mt-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:11px;height:11px" class="inline-block shrink-0"><path d="M10 2v6.292a7 7 0 1 0 4 0V2"/><path d="M5 15h14"/><path d="M8.5 2h7"/></svg>
+ Demo</span>
+</span>
+                        </button>
+                                        <button type="button" @click="choosePerson(0)" class="flex items-center gap-4 rounded-2xl border border-dashed border-line p-4 text-left transition hover:border-brand-500 hover:bg-surface-2">
+                        <span class="grid size-16 place-items-center rounded-2xl bg-surface-2 text-accent"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:22px;height:22px" class="inline-block shrink-0"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg>
+</span>
+                        <span><span class="block font-display font-semibold">Sin preferencia</span><span class="block text-xs text-muted">El centro asignará el profesional disponible</span></span>
+                    </button>
+                </div>
+
+            
+                            <div class="mt-8 border-t border-line pt-6"><button type="button" @click="stage--" class="btn-ghost"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+ Atrás</button></div>
+                    </div>
+    </div>
+</div>
+</div>
+<div x-show="stage === 3"  x-cloak >
+<div class="mx-auto mt-8 max-w-6xl">
+    
+    <div class="mb-6 flex items-start gap-3 rounded-2xl border border-amber-300/60 bg-amber-50 px-5 py-4 text-sm text-amber-950 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-100" role="note">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px" class="inline-block shrink-0 mt-0.5"><path d="M10 2v6.292a7 7 0 1 0 4 0V2"/><path d="M5 15h14"/><path d="M8.5 2h7"/></svg>
+        <p><strong>Modo demostración.</strong> Este asistente muestra el flujo previsto: no registra citas reales, no guarda tus datos y los horarios son simulados.</p>
+    </div>
+
+    <div class="card grid overflow-hidden lg:grid-cols-[280px_1fr]">
+        
+        <aside class="border-b border-line bg-surface-2/60 p-5 lg:border-b-0 lg:border-r lg:p-8">
+            <div class="lg:hidden">
+                <div class="flex items-center justify-between text-xs font-medium text-muted"><span>Paso 3 de 6</span><span>Fecha</span></div>
+                <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-line"><div class="h-full rounded-full bg-brand-500 transition-all duration-500" style="width: 50%"></div></div>
+            </div>
+            <ol class="hidden space-y-1 lg:block">
+                                                        <li>
+                        <button type="button" @click="stage=1"                                 class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-brand-600 bg-brand-600 text-white dark:border-brand-500 dark:bg-brand-500 dark:text-navy-950">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px" class="inline-block shrink-0"><path d="M20 6 9 17l-5-5"/></svg>
+                            </span>
+                            <span class="text-muted">Especialidad</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=2"                                 class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-brand-600 bg-brand-600 text-white dark:border-brand-500 dark:bg-brand-500 dark:text-navy-950">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px" class="inline-block shrink-0"><path d="M20 6 9 17l-5-5"/></svg>
+                            </span>
+                            <span class="text-muted">Profesional</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=3" disabled                                class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-brand-500 text-accent ring-4 ring-brand-500/15">
+                                3                            </span>
+                            <span class="font-semibold text-ink">Fecha</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=4" disabled                                class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-line text-muted">
+                                4                            </span>
+                            <span class="text-muted">Horario</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=5" disabled                                class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-line text-muted">
+                                5                            </span>
+                            <span class="text-muted">Tus datos</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=6" disabled                                class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-line text-muted">
+                                6                            </span>
+                            <span class="text-muted">Revisión</span>
+                        </button>
+                    </li>
+                            </ol>
+
+                            <div class="mt-8 hidden space-y-3 border-t border-line pt-6 text-sm lg:block">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-muted">Tu selección</p>
+                    <p class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0 text-accent"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>
+ <span x-text="service.name"></span></p>
+                    <p class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0 text-accent"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+ <span x-text="personName"></span></p>                                                        </div>
+                    </aside>
+
+        
+        <div class="relative min-h-[520px] p-5 sm:p-8 lg:p-10">
+            
+
+                            <h2 class="text-2xl font-semibold">¿Qué día prefieres?</h2>
+                <p class="mt-1 text-sm text-muted">Fechas de las próximas semanas (domingos no disponibles en esta demostración).</p>
+                <div class="mt-6 grid grid-cols-3 gap-2.5 sm:grid-cols-5 lg:grid-cols-7">
+                    <template x-for="day in days" :key="day.key">
+                        
+                        <button type="button" @click="chooseDate(day.key)"
+                                class="flex flex-col items-center rounded-2xl border border-line px-2 py-3 transition hover:border-brand-500">
+                            <span class="text-[11px] font-medium uppercase text-muted" x-text="day.weekday"></span>
+                            <span class="font-display text-2xl font-semibold leading-tight" x-text="day.number"></span>
+                            <span class="text-[11px] text-muted" x-text="day.month"></span>
+                        </button>
+                    </template>
+                </div>
+
+            
+                            <div class="mt-8 border-t border-line pt-6"><button type="button" @click="stage--" class="btn-ghost"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+ Atrás</button></div>
+                    </div>
+    </div>
+</div>
+</div>
+<div x-show="stage === 4"  x-cloak >
+<div class="mx-auto mt-8 max-w-6xl">
+    
+    <div class="mb-6 flex items-start gap-3 rounded-2xl border border-amber-300/60 bg-amber-50 px-5 py-4 text-sm text-amber-950 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-100" role="note">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px" class="inline-block shrink-0 mt-0.5"><path d="M10 2v6.292a7 7 0 1 0 4 0V2"/><path d="M5 15h14"/><path d="M8.5 2h7"/></svg>
+        <p><strong>Modo demostración.</strong> Este asistente muestra el flujo previsto: no registra citas reales, no guarda tus datos y los horarios son simulados.</p>
+    </div>
+
+    <div class="card grid overflow-hidden lg:grid-cols-[280px_1fr]">
+        
+        <aside class="border-b border-line bg-surface-2/60 p-5 lg:border-b-0 lg:border-r lg:p-8">
+            <div class="lg:hidden">
+                <div class="flex items-center justify-between text-xs font-medium text-muted"><span>Paso 4 de 6</span><span>Horario</span></div>
+                <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-line"><div class="h-full rounded-full bg-brand-500 transition-all duration-500" style="width: 66.666666666667%"></div></div>
+            </div>
+            <ol class="hidden space-y-1 lg:block">
+                                                        <li>
+                        <button type="button" @click="stage=1"                                 class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-brand-600 bg-brand-600 text-white dark:border-brand-500 dark:bg-brand-500 dark:text-navy-950">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px" class="inline-block shrink-0"><path d="M20 6 9 17l-5-5"/></svg>
+                            </span>
+                            <span class="text-muted">Especialidad</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=2"                                 class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-brand-600 bg-brand-600 text-white dark:border-brand-500 dark:bg-brand-500 dark:text-navy-950">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px" class="inline-block shrink-0"><path d="M20 6 9 17l-5-5"/></svg>
+                            </span>
+                            <span class="text-muted">Profesional</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=3"                                 class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-brand-600 bg-brand-600 text-white dark:border-brand-500 dark:bg-brand-500 dark:text-navy-950">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px" class="inline-block shrink-0"><path d="M20 6 9 17l-5-5"/></svg>
+                            </span>
+                            <span class="text-muted">Fecha</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=4" disabled                                class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-brand-500 text-accent ring-4 ring-brand-500/15">
+                                4                            </span>
+                            <span class="font-semibold text-ink">Horario</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=5" disabled                                class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-line text-muted">
+                                5                            </span>
+                            <span class="text-muted">Tus datos</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=6" disabled                                class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-line text-muted">
+                                6                            </span>
+                            <span class="text-muted">Revisión</span>
+                        </button>
+                    </li>
+                            </ol>
+
+                            <div class="mt-8 hidden space-y-3 border-t border-line pt-6 text-sm lg:block">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-muted">Tu selección</p>
+                    <p class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0 text-accent"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>
+ <span x-text="service.name"></span></p>
+                    <p class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0 text-accent"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+ <span x-text="personName"></span></p>                    <p class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0 text-accent"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></svg>
+ <span x-text="dateLabel"></span></p>                                    </div>
+                    </aside>
+
+        
+        <div class="relative min-h-[520px] p-5 sm:p-8 lg:p-10">
+            
+
+                            <h2 class="text-2xl font-semibold">Selecciona un horario</h2>
+                <p class="mt-1 text-sm text-muted"><span x-text="dateLabel"></span> · horarios simulados</p>
+                                    <h3 class="mt-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:15px;height:15px" class="inline-block shrink-0"><path d="M12 3v6"/><path d="M16 17a4 4 0 0 0-8 0"/><path d="m19.07 9.93-1.41 1.41"/><path d="M2 17h2"/><path d="M20 17h2"/><path d="M22 21H2"/><path d="m4.93 9.93 1.41 1.41"/><path d="m9 6 3-3 3 3"/></svg>
+ Mañana</h3>
+                    <div class="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-4 lg:grid-cols-6">
+                                                    <button type="button" @click="chooseTime('08:00')" :disabled="!available('08:00')"
+                                    class="rounded-xl border py-2.5 text-sm font-medium transition" :class="available('08:00') ? 'border-line hover:border-brand-500 hover:text-accent' : 'cursor-not-allowed border-transparent bg-page text-muted/50 line-through'">08:00</button>
+                                                    <button type="button" @click="chooseTime('08:30')" :disabled="!available('08:30')"
+                                    class="rounded-xl border py-2.5 text-sm font-medium transition" :class="available('08:30') ? 'border-line hover:border-brand-500 hover:text-accent' : 'cursor-not-allowed border-transparent bg-page text-muted/50 line-through'">08:30</button>
+                                                    <button type="button" @click="chooseTime('09:00')" :disabled="!available('09:00')"
+                                    class="rounded-xl border py-2.5 text-sm font-medium transition" :class="available('09:00') ? 'border-line hover:border-brand-500 hover:text-accent' : 'cursor-not-allowed border-transparent bg-page text-muted/50 line-through'">09:00</button>
+                                                    <button type="button" @click="chooseTime('09:30')" :disabled="!available('09:30')"
+                                    class="rounded-xl border py-2.5 text-sm font-medium transition" :class="available('09:30') ? 'border-line hover:border-brand-500 hover:text-accent' : 'cursor-not-allowed border-transparent bg-page text-muted/50 line-through'">09:30</button>
+                                                    <button type="button" @click="chooseTime('10:00')" :disabled="!available('10:00')"
+                                    class="rounded-xl border py-2.5 text-sm font-medium transition" :class="available('10:00') ? 'border-line hover:border-brand-500 hover:text-accent' : 'cursor-not-allowed border-transparent bg-page text-muted/50 line-through'">10:00</button>
+                                                    <button type="button" @click="chooseTime('10:30')" :disabled="!available('10:30')"
+                                    class="rounded-xl border py-2.5 text-sm font-medium transition" :class="available('10:30') ? 'border-line hover:border-brand-500 hover:text-accent' : 'cursor-not-allowed border-transparent bg-page text-muted/50 line-through'">10:30</button>
+                                                    <button type="button" @click="chooseTime('11:00')" :disabled="!available('11:00')"
+                                    class="rounded-xl border py-2.5 text-sm font-medium transition" :class="available('11:00') ? 'border-line hover:border-brand-500 hover:text-accent' : 'cursor-not-allowed border-transparent bg-page text-muted/50 line-through'">11:00</button>
+                                                    <button type="button" @click="chooseTime('11:30')" :disabled="!available('11:30')"
+                                    class="rounded-xl border py-2.5 text-sm font-medium transition" :class="available('11:30') ? 'border-line hover:border-brand-500 hover:text-accent' : 'cursor-not-allowed border-transparent bg-page text-muted/50 line-through'">11:30</button>
+                                            </div>
+                                    <h3 class="mt-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:15px;height:15px" class="inline-block shrink-0"><path d="M12 9V3"/><path d="m15 6-3 3-3-3"/><path d="M16 17a4 4 0 0 0-8 0"/><path d="m19.07 9.93-1.41 1.41"/><path d="M2 17h2"/><path d="M20 17h2"/><path d="M22 21H2"/><path d="m4.93 9.93 1.41 1.41"/></svg>
+ Tarde</h3>
+                    <div class="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-4 lg:grid-cols-6">
+                                                    <button type="button" @click="chooseTime('14:00')" :disabled="!available('14:00')"
+                                    class="rounded-xl border py-2.5 text-sm font-medium transition" :class="available('14:00') ? 'border-line hover:border-brand-500 hover:text-accent' : 'cursor-not-allowed border-transparent bg-page text-muted/50 line-through'">14:00</button>
+                                                    <button type="button" @click="chooseTime('14:30')" :disabled="!available('14:30')"
+                                    class="rounded-xl border py-2.5 text-sm font-medium transition" :class="available('14:30') ? 'border-line hover:border-brand-500 hover:text-accent' : 'cursor-not-allowed border-transparent bg-page text-muted/50 line-through'">14:30</button>
+                                                    <button type="button" @click="chooseTime('15:00')" :disabled="!available('15:00')"
+                                    class="rounded-xl border py-2.5 text-sm font-medium transition" :class="available('15:00') ? 'border-line hover:border-brand-500 hover:text-accent' : 'cursor-not-allowed border-transparent bg-page text-muted/50 line-through'">15:00</button>
+                                                    <button type="button" @click="chooseTime('15:30')" :disabled="!available('15:30')"
+                                    class="rounded-xl border py-2.5 text-sm font-medium transition" :class="available('15:30') ? 'border-line hover:border-brand-500 hover:text-accent' : 'cursor-not-allowed border-transparent bg-page text-muted/50 line-through'">15:30</button>
+                                                    <button type="button" @click="chooseTime('16:00')" :disabled="!available('16:00')"
+                                    class="rounded-xl border py-2.5 text-sm font-medium transition" :class="available('16:00') ? 'border-line hover:border-brand-500 hover:text-accent' : 'cursor-not-allowed border-transparent bg-page text-muted/50 line-through'">16:00</button>
+                                                    <button type="button" @click="chooseTime('16:30')" :disabled="!available('16:30')"
+                                    class="rounded-xl border py-2.5 text-sm font-medium transition" :class="available('16:30') ? 'border-line hover:border-brand-500 hover:text-accent' : 'cursor-not-allowed border-transparent bg-page text-muted/50 line-through'">16:30</button>
+                                                    <button type="button" @click="chooseTime('17:00')" :disabled="!available('17:00')"
+                                    class="rounded-xl border py-2.5 text-sm font-medium transition" :class="available('17:00') ? 'border-line hover:border-brand-500 hover:text-accent' : 'cursor-not-allowed border-transparent bg-page text-muted/50 line-through'">17:00</button>
+                                            </div>
+                
+            
+                            <div class="mt-8 border-t border-line pt-6"><button type="button" @click="stage--" class="btn-ghost"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+ Atrás</button></div>
+                    </div>
+    </div>
+</div>
+</div>
+<div x-show="stage === 5"  x-cloak >
+<div class="mx-auto mt-8 max-w-6xl">
+    
+    <div class="mb-6 flex items-start gap-3 rounded-2xl border border-amber-300/60 bg-amber-50 px-5 py-4 text-sm text-amber-950 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-100" role="note">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px" class="inline-block shrink-0 mt-0.5"><path d="M10 2v6.292a7 7 0 1 0 4 0V2"/><path d="M5 15h14"/><path d="M8.5 2h7"/></svg>
+        <p><strong>Modo demostración.</strong> Este asistente muestra el flujo previsto: no registra citas reales, no guarda tus datos y los horarios son simulados.</p>
+    </div>
+
+    <div class="card grid overflow-hidden lg:grid-cols-[280px_1fr]">
+        
+        <aside class="border-b border-line bg-surface-2/60 p-5 lg:border-b-0 lg:border-r lg:p-8">
+            <div class="lg:hidden">
+                <div class="flex items-center justify-between text-xs font-medium text-muted"><span>Paso 5 de 6</span><span>Tus datos</span></div>
+                <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-line"><div class="h-full rounded-full bg-brand-500 transition-all duration-500" style="width: 83.333333333333%"></div></div>
+            </div>
+            <ol class="hidden space-y-1 lg:block">
+                                                        <li>
+                        <button type="button" @click="stage=1"                                 class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-brand-600 bg-brand-600 text-white dark:border-brand-500 dark:bg-brand-500 dark:text-navy-950">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px" class="inline-block shrink-0"><path d="M20 6 9 17l-5-5"/></svg>
+                            </span>
+                            <span class="text-muted">Especialidad</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=2"                                 class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-brand-600 bg-brand-600 text-white dark:border-brand-500 dark:bg-brand-500 dark:text-navy-950">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px" class="inline-block shrink-0"><path d="M20 6 9 17l-5-5"/></svg>
+                            </span>
+                            <span class="text-muted">Profesional</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=3"                                 class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-brand-600 bg-brand-600 text-white dark:border-brand-500 dark:bg-brand-500 dark:text-navy-950">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px" class="inline-block shrink-0"><path d="M20 6 9 17l-5-5"/></svg>
+                            </span>
+                            <span class="text-muted">Fecha</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=4"                                 class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-brand-600 bg-brand-600 text-white dark:border-brand-500 dark:bg-brand-500 dark:text-navy-950">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px" class="inline-block shrink-0"><path d="M20 6 9 17l-5-5"/></svg>
+                            </span>
+                            <span class="text-muted">Horario</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=5" disabled                                class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-brand-500 text-accent ring-4 ring-brand-500/15">
+                                5                            </span>
+                            <span class="font-semibold text-ink">Tus datos</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=6" disabled                                class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-line text-muted">
+                                6                            </span>
+                            <span class="text-muted">Revisión</span>
+                        </button>
+                    </li>
+                            </ol>
+
+                            <div class="mt-8 hidden space-y-3 border-t border-line pt-6 text-sm lg:block">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-muted">Tu selección</p>
+                    <p class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0 text-accent"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>
+ <span x-text="service.name"></span></p>
+                    <p class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0 text-accent"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+ <span x-text="personName"></span></p>                    <p class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0 text-accent"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></svg>
+ <span x-text="dateLabel"></span></p>                    <p class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0 text-accent"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+ <span x-text="time"></span></p>                </div>
+                    </aside>
+
+        
+        <div class="relative min-h-[520px] p-5 sm:p-8 lg:p-10">
+            
+
+                            <h2 class="text-2xl font-semibold">Tus datos de contacto</h2>
+                <p class="mt-1 text-sm text-muted">Se muestran datos ficticios para probar la solicitud.</p>
+                <form @submit.prevent="stage=6" class="mt-6 grid gap-5 sm:grid-cols-2" autocomplete="off">
+                    <div class="sm:col-span-2"><label for="w-name" class="field-label">Nombre completo</label><input id="w-name" readonly value="Persona de prueba" class="field" autocomplete="off" placeholder="Ej.: Nombre de prueba"></div>
+                    <div><label for="w-phone" class="field-label">Teléfono / WhatsApp</label><input id="w-phone" readonly value="0000000000" type="tel" inputmode="tel" class="field" autocomplete="off" placeholder="09XXXXXXXX"></div>
+                    <div><label for="w-email" class="field-label">Correo <span class="font-normal text-muted">(opcional)</span></label><input id="w-email" readonly value="demo@example.invalid" type="email" class="field" autocomplete="off" placeholder="correo@ejemplo.com"></div>
+                    <div class="sm:col-span-2"><label for="w-notes" class="field-label">Comentario <span class="font-normal text-muted">(opcional)</span></label><textarea id="w-notes" readonly rows="3" maxlength="300" class="field resize-none" placeholder="Ej.: prefiero que me llamen por la tarde">Mensaje de ejemplo.</textarea></div>
+                    <label class="flex items-start gap-3 text-sm text-muted sm:col-span-2"><input type="checkbox" required class="mt-0.5 size-4 rounded accent-brand-600"> <span>Acepto el <a href="../privacidad/index.html" target="_blank" class="font-medium text-accent underline">aviso de privacidad</a> y el uso de mis datos para gestionar la solicitud.</span></label>
+                    
+                    <div class="flex justify-between gap-3 sm:col-span-2"><button type="button" @click="stage--" class="btn-ghost"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+ Atrás</button><button type="submit" class="btn-primary">Revisar solicitud <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</button></div>
+                </form>
+
+            
+                    </div>
+    </div>
+</div>
+</div>
+<div x-show="stage === 6"  x-cloak >
+<div class="mx-auto mt-8 max-w-6xl">
+    
+    <div class="mb-6 flex items-start gap-3 rounded-2xl border border-amber-300/60 bg-amber-50 px-5 py-4 text-sm text-amber-950 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-100" role="note">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px" class="inline-block shrink-0 mt-0.5"><path d="M10 2v6.292a7 7 0 1 0 4 0V2"/><path d="M5 15h14"/><path d="M8.5 2h7"/></svg>
+        <p><strong>Modo demostración.</strong> Este asistente muestra el flujo previsto: no registra citas reales, no guarda tus datos y los horarios son simulados.</p>
+    </div>
+
+    <div class="card grid overflow-hidden lg:grid-cols-[280px_1fr]">
+        
+        <aside class="border-b border-line bg-surface-2/60 p-5 lg:border-b-0 lg:border-r lg:p-8">
+            <div class="lg:hidden">
+                <div class="flex items-center justify-between text-xs font-medium text-muted"><span>Paso 6 de 6</span><span>Revisión</span></div>
+                <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-line"><div class="h-full rounded-full bg-brand-500 transition-all duration-500" style="width: 100%"></div></div>
+            </div>
+            <ol class="hidden space-y-1 lg:block">
+                                                        <li>
+                        <button type="button" @click="stage=1"                                 class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-brand-600 bg-brand-600 text-white dark:border-brand-500 dark:bg-brand-500 dark:text-navy-950">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px" class="inline-block shrink-0"><path d="M20 6 9 17l-5-5"/></svg>
+                            </span>
+                            <span class="text-muted">Especialidad</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=2"                                 class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-brand-600 bg-brand-600 text-white dark:border-brand-500 dark:bg-brand-500 dark:text-navy-950">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px" class="inline-block shrink-0"><path d="M20 6 9 17l-5-5"/></svg>
+                            </span>
+                            <span class="text-muted">Profesional</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=3"                                 class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-brand-600 bg-brand-600 text-white dark:border-brand-500 dark:bg-brand-500 dark:text-navy-950">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px" class="inline-block shrink-0"><path d="M20 6 9 17l-5-5"/></svg>
+                            </span>
+                            <span class="text-muted">Fecha</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=4"                                 class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-brand-600 bg-brand-600 text-white dark:border-brand-500 dark:bg-brand-500 dark:text-navy-950">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px" class="inline-block shrink-0"><path d="M20 6 9 17l-5-5"/></svg>
+                            </span>
+                            <span class="text-muted">Horario</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=5"                                 class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-brand-600 bg-brand-600 text-white dark:border-brand-500 dark:bg-brand-500 dark:text-navy-950">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px" class="inline-block shrink-0"><path d="M20 6 9 17l-5-5"/></svg>
+                            </span>
+                            <span class="text-muted">Tus datos</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=6" disabled                                class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-brand-500 text-accent ring-4 ring-brand-500/15">
+                                6                            </span>
+                            <span class="font-semibold text-ink">Revisión</span>
+                        </button>
+                    </li>
+                            </ol>
+
+                            <div class="mt-8 hidden space-y-3 border-t border-line pt-6 text-sm lg:block">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-muted">Tu selección</p>
+                    <p class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0 text-accent"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>
+ <span x-text="service.name"></span></p>
+                    <p class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0 text-accent"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+ <span x-text="personName"></span></p>                    <p class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0 text-accent"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></svg>
+ <span x-text="dateLabel"></span></p>                    <p class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0 text-accent"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+ <span x-text="time"></span></p>                </div>
+                    </aside>
+
+        
+        <div class="relative min-h-[520px] p-5 sm:p-8 lg:p-10">
+            
+
+                            <h2 class="text-2xl font-semibold">Revisa tu solicitud</h2>
+                <p class="mt-1 text-sm text-muted">Confirma que la información es correcta.</p>
+                <dl class="mt-6 divide-y divide-line rounded-2xl border border-line">
+                                            <div class="flex items-center justify-between gap-4 px-5 py-4">
+                            <dt class="text-sm text-muted">Especialidad</dt>
+                            <dd class="flex items-center gap-3 text-right text-sm font-medium"><span x-text="[service.name, personName, dateLabel, time, 'Persona de prueba · 0000000000 · demo@example.invalid'][1-1]"></span> <button type="button" @click="stage=1" class="text-accent" aria-label="Editar Especialidad"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:15px;height:15px" class="inline-block shrink-0"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
+</button></dd>
+                        </div>
+                                            <div class="flex items-center justify-between gap-4 px-5 py-4">
+                            <dt class="text-sm text-muted">Profesional</dt>
+                            <dd class="flex items-center gap-3 text-right text-sm font-medium"><span x-text="[service.name, personName, dateLabel, time, 'Persona de prueba · 0000000000 · demo@example.invalid'][2-1]"></span> <button type="button" @click="stage=2" class="text-accent" aria-label="Editar Profesional"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:15px;height:15px" class="inline-block shrink-0"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
+</button></dd>
+                        </div>
+                                            <div class="flex items-center justify-between gap-4 px-5 py-4">
+                            <dt class="text-sm text-muted">Fecha</dt>
+                            <dd class="flex items-center gap-3 text-right text-sm font-medium"><span x-text="[service.name, personName, dateLabel, time, 'Persona de prueba · 0000000000 · demo@example.invalid'][3-1]"></span> <button type="button" @click="stage=3" class="text-accent" aria-label="Editar Fecha"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:15px;height:15px" class="inline-block shrink-0"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
+</button></dd>
+                        </div>
+                                            <div class="flex items-center justify-between gap-4 px-5 py-4">
+                            <dt class="text-sm text-muted">Horario</dt>
+                            <dd class="flex items-center gap-3 text-right text-sm font-medium"><span x-text="[service.name, personName, dateLabel, time, 'Persona de prueba · 0000000000 · demo@example.invalid'][4-1]"></span> <button type="button" @click="stage=4" class="text-accent" aria-label="Editar Horario"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:15px;height:15px" class="inline-block shrink-0"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
+</button></dd>
+                        </div>
+                                            <div class="flex items-center justify-between gap-4 px-5 py-4">
+                            <dt class="text-sm text-muted">Contacto</dt>
+                            <dd class="flex items-center gap-3 text-right text-sm font-medium"><span x-text="[service.name, personName, dateLabel, time, 'Persona de prueba · 0000000000 · demo@example.invalid'][5-1]"></span> <button type="button" @click="stage=5" class="text-accent" aria-label="Editar Contacto"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:15px;height:15px" class="inline-block shrink-0"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
+</button></dd>
+                        </div>
+                                    </dl>
+                <p class="mt-4 flex items-start gap-2 rounded-2xl bg-surface-2 p-4 text-xs text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:15px;height:15px" class="inline-block shrink-0 mt-px text-accent"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+ Una solicitud no equivale a una cita confirmada. El centro verificará la disponibilidad y te contactará.</p>
+                <div class="mt-8 flex justify-between gap-3"><button type="button" @click="stage--" class="btn-ghost"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+ Atrás</button><button type="button" @click="stage=7" class="btn-primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></svg>
+ Enviar solicitud (demo)</button></div>
+            
+                    </div>
+    </div>
+</div>
+</div>
+<div x-show="stage === 7"  x-cloak >
+<div class="mx-auto mt-8 max-w-6xl">
+    
+    <div class="mb-6 flex items-start gap-3 rounded-2xl border border-amber-300/60 bg-amber-50 px-5 py-4 text-sm text-amber-950 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-100" role="note">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px" class="inline-block shrink-0 mt-0.5"><path d="M10 2v6.292a7 7 0 1 0 4 0V2"/><path d="M5 15h14"/><path d="M8.5 2h7"/></svg>
+        <p><strong>Modo demostración.</strong> Este asistente muestra el flujo previsto: no registra citas reales, no guarda tus datos y los horarios son simulados.</p>
+    </div>
+
+    <div class="card grid overflow-hidden lg:grid-cols-[280px_1fr]">
+        
+        <aside class="border-b border-line bg-surface-2/60 p-5 lg:border-b-0 lg:border-r lg:p-8">
+            <div class="lg:hidden">
+                <div class="flex items-center justify-between text-xs font-medium text-muted"><span>Paso 6 de 6</span><span>Revisión</span></div>
+                <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-line"><div class="h-full rounded-full bg-brand-500 transition-all duration-500" style="width: 100%"></div></div>
+            </div>
+            <ol class="hidden space-y-1 lg:block">
+                                                        <li>
+                        <button type="button" @click="stage=1" disabled                                class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-brand-600 bg-brand-600 text-white dark:border-brand-500 dark:bg-brand-500 dark:text-navy-950">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px" class="inline-block shrink-0"><path d="M20 6 9 17l-5-5"/></svg>
+                            </span>
+                            <span class="text-muted">Especialidad</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=2" disabled                                class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-brand-600 bg-brand-600 text-white dark:border-brand-500 dark:bg-brand-500 dark:text-navy-950">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px" class="inline-block shrink-0"><path d="M20 6 9 17l-5-5"/></svg>
+                            </span>
+                            <span class="text-muted">Profesional</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=3" disabled                                class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-brand-600 bg-brand-600 text-white dark:border-brand-500 dark:bg-brand-500 dark:text-navy-950">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px" class="inline-block shrink-0"><path d="M20 6 9 17l-5-5"/></svg>
+                            </span>
+                            <span class="text-muted">Fecha</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=4" disabled                                class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-brand-600 bg-brand-600 text-white dark:border-brand-500 dark:bg-brand-500 dark:text-navy-950">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px" class="inline-block shrink-0"><path d="M20 6 9 17l-5-5"/></svg>
+                            </span>
+                            <span class="text-muted">Horario</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=5" disabled                                class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-brand-600 bg-brand-600 text-white dark:border-brand-500 dark:bg-brand-500 dark:text-navy-950">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px" class="inline-block shrink-0"><path d="M20 6 9 17l-5-5"/></svg>
+                            </span>
+                            <span class="text-muted">Tus datos</span>
+                        </button>
+                    </li>
+                                                        <li>
+                        <button type="button" @click="stage=6" disabled                                class="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition enabled:hover:bg-surface">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold transition border-brand-600 bg-brand-600 text-white dark:border-brand-500 dark:bg-brand-500 dark:text-navy-950">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px" class="inline-block shrink-0"><path d="M20 6 9 17l-5-5"/></svg>
+                            </span>
+                            <span class="text-muted">Revisión</span>
+                        </button>
+                    </li>
+                            </ol>
+
+                    </aside>
+
+        
+        <div class="relative min-h-[520px] p-5 sm:p-8 lg:p-10">
+            
+
+                            <div class="mx-auto flex max-w-md flex-col items-center py-10 text-center" x-data x-init="$el.classList.add('is-visible')">
+                    <span class="relative grid size-20 place-items-center rounded-full bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-300">
+                        <span class="absolute inset-0 animate-ping rounded-full bg-emerald-400/30"></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:36px;height:36px" class="inline-block shrink-0 relative"><path d="M20 6 9 17l-5-5"/></svg>
+                    </span>
+                    <h2 class="mt-6 text-2xl font-semibold">Solicitud de demostración enviada</h2>
+                    <p class="mt-3 text-muted">En la versión final, tu solicitud quedará <strong class="text-ink">pendiente</strong> hasta que el personal del centro verifique la disponibilidad y te contacte para confirmarla.</p>
+                    <div class="mt-6 w-full rounded-2xl border border-dashed border-line bg-page p-4 text-sm">
+                        <p class="text-muted">Referencia de ejemplo</p><p class="font-mono text-lg font-semibold tracking-wider">DEMO-PG</p>
+                        <p class="mt-2 text-xs text-muted">No se ha creado ninguna cita y no se guardó ningún dato.</p>
+                    </div>
+                    <div class="mt-8 flex flex-wrap justify-center gap-3">
+                        <button type="button" @click="restart()" class="btn-ghost"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+ Probar de nuevo</button>
+                        <a href="../index.html" class="btn-primary">Volver al inicio</a>
+                    </div>
+                </div>
+
+            
+                    </div>
+    </div>
+</div>
+</div>
+</div>    </section></main>
+    <footer class="relative overflow-hidden bg-navy text-white/70 dark:bg-navy-950">
+    <svg class="absolute bottom-16 left-0 w-full text-white/[.05]" viewBox="0 0 1200 80" preserveAspectRatio="none" fill="none" aria-hidden="true">
+    <path class="ecg-line" pathLength="1000" d="M0 50 H380 L400 50 L415 30 L430 62 L448 6 L468 74 L486 40 L500 50 H760 L775 50 L788 36 L800 58 L812 50 H1200" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+    <div class="container-x relative py-16">
+        <div class="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
+            <div>
+                <span class="inline-flex items-center gap-3">
+    <span class="relative grid size-10 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-[0_8px_20px_-8px_rgba(0,124,145,.8)]">
+        <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+        </svg>
+        <span class="absolute -bottom-1 -right-1 rounded-md bg-navy px-1 text-[9px] font-bold leading-4 tracking-wide text-white ring-2 ring-surface">PG</span>
+    </span>
+            <span class="leading-tight">
+            <span class="block font-display text-[15px] font-semibold tracking-tight text-white">Centro Médico PG</span>
+            <span class="block text-[11px] font-medium text-white/60">Especialidades médicas</span>
+        </span>
+    </span>
+                <p class="mt-5 max-w-xs text-sm leading-relaxed">Atención médica especializada, cercana y profesional para cada etapa de la vida de tu familia.</p>
+                <div class="mt-6 flex gap-2">
+                                                                        <a href="https://www.instagram.com/centrodespecilidadesmedicas_pg/" target="_blank" rel="noopener" aria-label="Instagram" class="grid size-10 place-items-center rounded-full border border-white/15 transition hover:border-brand-400 hover:text-white"><svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-2.4.1-3.4 1.2-3.5 3.5-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 2.3 1.1 3.4 3.5 3.5 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c2.4-.1 3.4-1.2 3.5-3.5.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-2.3-1.1-3.4-3.5-3.5-1.2-.1-1.6-.1-4.7-.1zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8.1a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zm5.1-9.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/>
+        </svg>
+</a>
+                                                                                                        </div>
+            </div>
+            <div>
+                <h3 class="font-display text-sm font-semibold text-white">Navegación</h3>
+                <ul class="mt-4 space-y-2.5 text-sm">
+                                            <li><a href="../nosotros/index.html" class="transition hover:text-white">Nosotros</a></li>
+                                            <li><a href="../especialidades/index.html" class="transition hover:text-white">Especialidades</a></li>
+                                            <li><a href="../equipo-medico/index.html" class="transition hover:text-white">Equipo médico</a></li>
+                                            <li><a href="../promociones/index.html" class="transition hover:text-white">Promociones</a></li>
+                                            <li><a href="../instalaciones/index.html" class="transition hover:text-white">Instalaciones</a></li>
+                                            <li><a href="../blog/index.html" class="transition hover:text-white">Blog</a></li>
+                                            <li><a href="../contacto/index.html" class="transition hover:text-white">Contacto</a></li>
+                                    </ul>
+            </div>
+            <div>
+                <h3 class="font-display text-sm font-semibold text-white">Pacientes</h3>
+                <ul class="mt-4 space-y-2.5 text-sm">
+                    <li><a href="index.html" class="hover:text-white">Solicitar una cita</a></li>
+                    <li><a href="../contacto/index.html#preguntas" class="hover:text-white">Preguntas frecuentes</a></li>
+                    <li><a href="../privacidad/index.html" class="hover:text-white">Aviso de privacidad</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-display text-sm font-semibold text-white">Contacto</h3>
+                <ul class="mt-4 space-y-3 text-sm">
+                    <li class="flex gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0 mt-0.5 text-brand-300"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+<span><em class="text-white/50">Dirección por confirmar</em></span></li>
+                    <li class="flex gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0 mt-0.5 text-brand-300"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
+<span><em class="text-white/50">Teléfono por confirmar</em></span></li>
+                    <li class="flex gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0 mt-0.5 text-brand-300"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+<span><em class="text-white/50">Correo por confirmar</em></span></li>
+                    <li class="flex gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px" class="inline-block shrink-0 mt-0.5 text-brand-300"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+<span><em class="text-white/50">Horarios por confirmar</em></span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="mt-14 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs sm:flex-row sm:items-center sm:justify-between">
+            <p>© 2026 Centro de Especialidades Médicas PG. Prototipo V0.1 · Contenido e imágenes demostrativas.</p>
+            <p>Ante una emergencia, llame al <strong class="text-white">911</strong>.</p>
+        </div>
+    </div>
+</footer>
+    <div x-data="{ tip: false }" class="fixed bottom-5 right-5 z-40 flex items-center gap-3 sm:bottom-7 sm:right-7">
+    <div x-show="tip" x-cloak x-transition class="max-w-[220px] rounded-2xl border border-line bg-surface px-4 py-3 text-xs text-muted shadow-xl">
+         <strong class="block text-ink">WhatsApp oficial</strong> El número se habilitará cuando el centro lo confirme.     </div>
+            <button type="button" @click="tip = !tip" @mouseenter="tip = true" @mouseleave="tip = false" aria-label="WhatsApp oficial pendiente de configuración"
+                class="relative grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_12px_30px_-10px_rgba(37,211,102,.8)] transition hover:scale-105">
+            <svg class="shrink-0" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1.1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.8.6-.1 1.8-.7 2-1.4a2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm0-21.6A11.8 11.8 0 0 0 1.9 18l-1.7 6 6.2-1.6A11.8 11.8 0 1 0 12 .2z"/>
+        </svg>
+            <span class="absolute -right-0.5 -top-0.5 size-3.5 rounded-full border-2 border-page bg-amber-400"></span>
+        </button>
+    </div>
+    
+</body>
+</html>
