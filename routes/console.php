@@ -31,3 +31,52 @@ Artisan::command('clinic:purge-personal-data {--dry-run : Sólo muestra cuántos
 })->purpose('Anonimiza citas y elimina mensajes que superan el plazo de conservación');
 
 Schedule::command('clinic:purge-personal-data')->dailyAt('03:15');
+
+/*
+| Copia de seguridad: base de datos + imágenes subidas en un .zip dentro de storage/app/private/backups.
+| Conserva las últimas N copias. En producción, copiar además estos archivos fuera del servidor.
+*/
+Artisan::command('clinic:backup {--keep=14 : Copias a conservar}', function () {
+    $dir = storage_path('app/private/backups');
+    \Illuminate\Support\Facades\File::ensureDirectoryExists($dir);
+    $stamp = now()->format('Y-m-d_His');
+    $driver = config('database.default');
+    $conn = config("database.connections.$driver");
+    $dump = "$dir/db-$stamp.".($conn['driver'] === 'sqlite' ? 'sqlite' : 'sql');
+
+    if ($conn['driver'] === 'sqlite') {
+        // VACUUM INTO crea una copia coherente aunque la base esté en uso.
+        \Illuminate\Support\Facades\DB::statement('VACUUM INTO '.\Illuminate\Support\Facades\DB::getPdo()->quote($dump));
+    } elseif (in_array($conn['driver'], ['mysql', 'mariadb'], true)) {
+        $r = \Illuminate\Support\Facades\Process::env(['MYSQL_PWD' => (string) $conn['password']])->run([
+            'mysqldump', '--single-transaction', '--no-tablespaces', '-h', $conn['host'], '-P', (string) $conn['port'], '-u', $conn['username'], $conn['database'], '--result-file='.$dump,
+        ]);
+        if (! $r->successful()) {
+            $this->error('mysqldump falló: '.trim($r->errorOutput()));
+
+            return 1;
+        }
+    } else {
+        $this->error("Motor {$conn['driver']} no soportado por este comando: usa las copias del proveedor.");
+
+        return 1;
+    }
+
+    $zip = new ZipArchive;
+    $zipPath = "$dir/respaldo-$stamp.zip";
+    $zip->open($zipPath, ZipArchive::CREATE);
+    $zip->addFile($dump, basename($dump));
+    $uploads = storage_path('app/public');
+    foreach (\Illuminate\Support\Facades\File::allFiles($uploads) as $file) {
+        $zip->addFile($file->getPathname(), 'uploads/'.str_replace('\\', '/', $file->getRelativePathname()));
+    }
+    $zip->close();
+    @unlink($dump);
+
+    $old = collect(glob("$dir/respaldo-*.zip"))->sort()->reverse()->slice((int) $this->option('keep'));
+    $old->each(fn ($f) => @unlink($f));
+
+    $this->info('Copia creada: '.basename($zipPath).' ('.number_format(filesize($zipPath) / 1048576, 2).' MB)');
+})->purpose('Crea una copia de seguridad de la base de datos y las imágenes subidas');
+
+Schedule::command('clinic:backup')->dailyAt('02:30');

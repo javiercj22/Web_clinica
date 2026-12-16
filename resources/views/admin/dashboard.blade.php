@@ -6,7 +6,7 @@
 
     <div class="mb-6 flex items-start gap-3 rounded-2xl border border-line bg-surface-2/60 px-5 py-4 text-sm">
         <x-icon name="database" :size="18" class="mt-0.5 text-accent" />
-        <p><strong>Indicadores reales.</strong> Citas y mensajes provienen de los formularios del sitio. Las visitas requieren integrar una herramienta de analítica.</p>
+        <p><strong>Indicadores reales.</strong> Citas y mensajes provienen de los formularios del sitio. Las visitas se cuentan de forma anónima, sin cookies ni direcciones IP, y excluyen robots y personal del centro.</p>
     </div>
 
     <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

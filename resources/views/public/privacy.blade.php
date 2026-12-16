@@ -75,7 +75,7 @@
             <p>El sitio usa conexión cifrada (HTTPS). El panel administrativo exige usuario y contraseña, limita los intentos de acceso, asigna permisos por rol y registra cada acción del personal en una bitácora.</p>
 
             <h2 id="cookies">9. Cookies</h2>
-            <p>Sólo usamos cookies técnicas imprescindibles para el funcionamiento del sitio (sesión y protección de formularios) y una preferencia local para el modo claro u oscuro. No usamos cookies publicitarias ni de seguimiento.</p>
+            <p>Sólo usamos cookies técnicas imprescindibles para el funcionamiento del sitio (sesión y protección de formularios) y una preferencia local para el modo claro u oscuro. No usamos cookies publicitarias ni de seguimiento. Para conocer qué páginas se visitan llevamos un contador anónimo por página y día, sin cookies ni direcciones IP; si tu navegador envía la señal «No rastrear», ni siquiera se cuenta tu visita.</p>
 
             <h2 id="cambios">10. Cambios a este aviso</h2>
             <p>Si modificamos este aviso, publicaremos la nueva versión en esta página con su fecha de actualización.</p>

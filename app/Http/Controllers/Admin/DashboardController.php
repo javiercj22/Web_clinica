@@ -44,6 +44,12 @@ class DashboardController extends Controller
             $weekly = ['labels' => $weekly['labels'], 'requests' => array_fill(0, 8, 0), 'confirmed' => array_fill(0, 8, 0)];
         }
 
+        // Visitas anónimas (sin cookies): últimos 30 días frente a los 30 anteriores.
+        $views = fn ($from, $to) => (int) \Illuminate\Support\Facades\DB::table('page_views')->whereBetween('day', [$from->toDateString(), $to->toDateString()])->sum('views');
+        $visits30 = $views($now->subDays(29), $now);
+        $visitsPrev = $views($now->subDays(59), $now->subDays(30));
+        $visitTrend = $visitsPrev > 0 ? (int) round(($visits30 - $visitsPrev) / $visitsPrev * 100) : null;
+
         return view('admin.dashboard', [
             'canAppointments' => $canAppointments,
             'content' => [
@@ -54,7 +60,7 @@ class DashboardController extends Controller
             ],
             'stats' => [
                 'kpis' => [
-                    ['label' => 'Visitas al sitio', 'value' => '—', 'hint' => 'Requiere integrar analítica', 'icon' => 'eye'],
+                    ['label' => 'Visitas al sitio', 'value' => number_format($visits30, 0, ',', '.'), 'hint' => 'Últimos 30 días · anónimas', 'icon' => 'eye'] + ($visitTrend !== null ? ['trend' => ($visitTrend >= 0 ? '+' : '').$visitTrend.'%'] : []),
                     ['label' => 'Solicitudes de cita', 'value' => $current30, 'hint' => 'Últimos 30 días', 'icon' => 'calendar-check'] + ($trend !== null ? ['trend' => ($trend >= 0 ? '+' : '').$trend.'%'] : []),
                     ['label' => 'Pendientes de confirmar', 'value' => $canAppointments ? ($byStatus['pending'] ?? 0) : '—', 'hint' => 'Requieren gestión', 'icon' => 'clock'] + ($canAppointments ? ['href' => route('admin.module', 'citas').'?status=pending'] : []),
                     ['label' => 'Mensajes nuevos', 'value' => $canMessages ? ContactMessage::where('status', 'new')->count() : '—', 'hint' => 'Formulario de contacto', 'icon' => 'inbox'] + ($canMessages ? ['href' => route('admin.module', 'mensajes')] : []),

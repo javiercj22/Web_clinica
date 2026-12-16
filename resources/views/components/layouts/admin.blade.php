@@ -55,14 +55,11 @@
         <header class="sticky top-0 z-30 flex h-[68px] items-center gap-3 border-b border-line bg-surface/85 px-4 backdrop-blur-xl sm:px-6">
             <button type="button" @click="mobile = true" class="grid size-10 place-items-center rounded-xl border border-line text-muted lg:hidden" aria-label="Abrir menú"><x-icon name="menu" :size="19" /></button>
             <button type="button" @click="collapsed = !collapsed" class="hidden size-10 place-items-center rounded-xl border border-line text-muted transition hover:text-accent lg:grid" aria-label="Contraer menú lateral"><x-icon name="panel-left" :size="19" /></button>
-            <label class="hidden flex-1 items-center gap-2 rounded-xl border border-line bg-page px-3 py-2 md:flex md:max-w-sm">
-                <x-icon name="search" :size="16" class="text-muted" /><span class="sr-only">Buscar en el panel</span>
-                <input type="search" placeholder="Buscar en el panel… (demo)" class="w-full bg-transparent text-sm focus:outline-none">
-            </label>
+            <livewire:admin.global-search />
             <div class="ml-auto flex items-center gap-2">
                 <span class="hidden rounded-full bg-amber-100 px-3 py-1 text-[11px] font-semibold text-amber-900 sm:inline dark:bg-amber-400/15 dark:text-amber-300">{{ config('clinic.version') }}</span>
                 <button type="button" onclick="toggleTheme()" class="grid size-10 place-items-center rounded-xl border border-line text-muted hover:text-accent" aria-label="Cambiar tema"><span class="dark:hidden"><x-icon name="moon" :size="18" /></span><span class="hidden dark:inline"><x-icon name="sun" :size="18" /></span></button>
-                <button type="button" class="relative grid size-10 place-items-center rounded-xl border border-line text-muted hover:text-accent" aria-label="Notificaciones (demo)"><x-icon name="bell" :size="18" /><span class="absolute right-2.5 top-2.5 size-2 rounded-full bg-rose-500 ring-2 ring-surface"></span></button>
+                <livewire:admin.notification-bell />
                 <div x-data="{ open: false }" class="relative">
                     <button type="button" @click="open = !open" @click.outside="open = false" class="flex items-center gap-2 rounded-xl border border-line py-1 pl-1 pr-3">
                         <span class="grid size-8 place-items-center rounded-lg bg-brand-600 text-xs font-bold text-white">{{ Str::of(auth()->user()->name)->substr(0, 1)->upper() }}</span>

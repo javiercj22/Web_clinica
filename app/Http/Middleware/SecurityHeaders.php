@@ -20,6 +20,24 @@ class SecurityHeaders
         if ($request->isSecure()) {
             $h->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
         }
+        // CSP: sólo recursos propios, más el mapa incrustado de Google. Livewire y Alpine requieren
+        // 'unsafe-inline' y 'unsafe-eval' en scripts; el resto de directivas sigue limitando el daño de una inyección.
+        // Con el servidor de desarrollo de Vite (archivo public/hot) se omite para no bloquear la recarga en caliente.
+        if (! file_exists(public_path('hot')) && ! $h->has('Content-Security-Policy')) {
+            $h->set('Content-Security-Policy', implode('; ', [
+                "default-src 'self'",
+                "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+                "style-src 'self' 'unsafe-inline'",
+                "img-src 'self' data: blob:",
+                "font-src 'self' data:",
+                "connect-src 'self'",
+                'frame-src https://www.google.com',
+                "frame-ancestors 'self'",
+                "form-action 'self'",
+                "base-uri 'self'",
+                "object-src 'none'",
+            ]));
+        }
         if ($request->is('admin*')) {
             $h->set('Cache-Control', 'no-store, private');
         }
