@@ -95,7 +95,11 @@ class AppointmentAndMessagesTest extends TestCase
         $user = User::factory()->create();
         $this->actingAs($user);
 
-        $date = now('America/Guayaquil')->addDays(3)->toDateString();
+        $date = now('America/Guayaquil')->addDays(3);
+        while ($date->isWeekend()) {
+            $date = $date->addDay();
+        }
+        $date = $date->toDateString();
         Livewire::test(AppointmentManager::class)
             ->call('open', $a->id)->call('confirm')
             ->call('startReschedule')->set('newDate', $date)->set('newTime', '10:30')->call('reschedule')->assertHasNoErrors()

@@ -4,6 +4,8 @@ namespace App\Livewire;
 
 use App\Models\AppointmentRequest;
 use App\Models\Professional;
+use App\Models\Service;
+use App\Support\Availability;
 use App\Models\Specialty;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
@@ -34,6 +36,8 @@ class AppointmentWizard extends Component
     public ?string $date = null;
 
     public ?string $time = null;
+
+    public ?int $serviceId = null;
 
     public string $name = '';
 
@@ -74,13 +78,20 @@ class AppointmentWizard extends Component
     }
 
     #[Computed]
+    public function services(): Collection
+    {
+        return Service::active()->where('specialty_id', $this->specialtyId)->get(['id', 'name', 'duration_minutes', 'price']);
+    }
+
+    #[Computed]
     public function days(): Collection
     {
-        $today = CarbonImmutable::now('America/Guayaquil')->startOfDay();
+        $today = CarbonImmutable::now(Availability::TZ)->startOfDay();
+        $pro = $this->professionalId ?: null;
 
-        return collect(range(1, 21))
-            ->map(fn ($i) => $today->addDays($i))
-            ->reject(fn ($d) => $d->isSunday())
+        // Próximos días con al menos un horario libre (según agenda, bloqueos y citas tomadas).
+        return collect(Availability::availableDays($pro, $this->specialtyId, $today->addDay(), $today->addDays(30)))
+            ->map(fn ($d) => CarbonImmutable::parse($d, Availability::TZ))
             ->take(14)
             ->values();
     }
@@ -91,15 +102,13 @@ class AppointmentWizard extends Component
         if (! $this->date) {
             return [];
         }
-        $taken = AppointmentRequest::takenSlots($this->professionalId ?: null, $this->date);
-
-        return collect(AppointmentRequest::SLOTS)
-            ->mapWithKeys(fn ($t) => [$t => ! in_array($t, $taken, true)])->all();
+        return Availability::slots($this->professionalId ?: null, $this->specialtyId, $this->date);
     }
 
     public function selectSpecialty(int $id): void
     {
         $this->specialtyId = $id;
+        $this->serviceId = null;
         $this->professionalId = null;
         $this->time = null;
         $this->step = 2;
@@ -171,7 +180,8 @@ class AppointmentWizard extends Component
                 ? ['integer', Rule::exists('professionals', 'id')->where('is_active', true)->where('specialty_id', $this->specialtyId)]
                 : ['nullable'],
             'date' => ['required', Rule::in($this->days->map->toDateString()->all())],
-            'time' => ['required', Rule::in(AppointmentRequest::SLOTS)],
+            'time' => ['required', Rule::in(array_keys(array_filter($this->slots)))],
+            'serviceId' => ['nullable', 'integer', Rule::exists('services', 'id')->where('is_active', true)->where('specialty_id', $this->specialtyId)],
             'name' => ['required', 'string', 'min:3', 'max:120'],
             'phone' => ['required', 'regex:/^[0-9+\s()-]{7,20}$/'],
             'email' => ['nullable', 'email', 'max:160'],
@@ -186,6 +196,7 @@ class AppointmentWizard extends Component
             $a = AppointmentRequest::create([
                 'reference' => AppointmentRequest::newReference(),
                 'specialty_id' => $data['specialtyId'],
+                'service_id' => $data['serviceId'] ?: null,
                 'professional_id' => $professionalId,
                 'preferred_date' => $data['date'],
                 'preferred_time' => $data['time'],

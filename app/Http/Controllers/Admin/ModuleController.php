@@ -3,8 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Professional;
-use App\Models\Specialty;
 use App\Models\AuditLog;
 use App\Models\User;
 use App\Interoperability\Contracts\HealthRecordGateway;
@@ -31,7 +29,6 @@ class ModuleController extends Controller
     private function data(string $module): array
     {
         return match ($module) {
-            'horarios' => ['professionals' => Professional::with('specialty')->orderBy('sort')->get()],
             'pacientes' => ['patients' => ClinicalDemo::patients(), 'timeline' => ClinicalDemo::patientTimeline()],
             'atenciones' => ['encounters' => ClinicalDemo::encounters()],
             'reportes' => ['report' => ClinicalDemo::reports()],
@@ -51,11 +48,6 @@ class ModuleController extends Controller
     private function table(string $module): array
     {
         return match ($module) {
-            'servicios' => [
-                'columns' => ['Servicio', 'Especialidad', 'Duración', 'Estado'],
-                'rows' => Specialty::active()->take(8)->get()->map(fn ($s) => [$s->name.' · consulta', $s->name, '30 min (ejemplo)', 'Borrador'])->all(),
-                'demo' => true,
-            ],
             default => ['columns' => [], 'rows' => []],
         };
     }

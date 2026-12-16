@@ -29,9 +29,9 @@ return [
     ],
     'modules' => [
         'especialidades' => ['label' => 'Especialidades', 'icon' => 'stethoscope', 'group' => 'Contenido médico', 'status' => 'live'],
-        'servicios' => ['label' => 'Servicios', 'icon' => 'clipboard-list', 'group' => 'Contenido médico', 'status' => 'preview'],
+        'servicios' => ['label' => 'Servicios', 'icon' => 'clipboard-list', 'group' => 'Contenido médico', 'status' => 'live'],
         'profesionales' => ['label' => 'Profesionales', 'icon' => 'users-round', 'group' => 'Contenido médico', 'status' => 'live'],
-        'horarios' => ['label' => 'Horarios', 'icon' => 'calendar-clock', 'group' => 'Agenda', 'status' => 'preview'],
+        'horarios' => ['label' => 'Horarios', 'icon' => 'calendar-clock', 'group' => 'Agenda', 'status' => 'live'],
         'citas' => ['label' => 'Citas médicas', 'icon' => 'calendar-check', 'group' => 'Agenda', 'status' => 'live'],
         'pacientes' => ['label' => 'Pacientes', 'icon' => 'contact-round', 'group' => 'Gestión clínica', 'status' => 'preview'],
         'atenciones' => ['label' => 'Atenciones médicas', 'icon' => 'clipboard-plus', 'group' => 'Gestión clínica', 'status' => 'preview'],
@@ -45,7 +45,7 @@ return [
         'mensajes' => ['label' => 'Mensajes de contacto', 'icon' => 'inbox', 'group' => 'Comunicación', 'status' => 'live'],
         'usuarios' => ['label' => 'Usuarios', 'icon' => 'users', 'group' => 'Administración', 'status' => 'live'],
         'roles' => ['label' => 'Roles y permisos', 'icon' => 'key-round', 'group' => 'Administración', 'status' => 'live'],
-        'configuracion' => ['label' => 'Configuración institucional', 'icon' => 'settings', 'group' => 'Administración', 'status' => 'preview'],
-        'personalizacion' => ['label' => 'Personalización visual', 'icon' => 'palette', 'group' => 'Administración', 'status' => 'preview'],
+        'configuracion' => ['label' => 'Configuración institucional', 'icon' => 'settings', 'group' => 'Administración', 'status' => 'live'],
+        'personalizacion' => ['label' => 'Personalización visual', 'icon' => 'palette', 'group' => 'Administración', 'status' => 'live'],
     ],
 ];

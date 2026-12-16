@@ -21,15 +21,19 @@ class AppointmentRequest extends Model
     /** Estados que ocupan un horario. */
     public const BLOCKING = ['pending', 'confirmed', 'rescheduled'];
 
-    public const SLOTS = ['08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00'];
 
-    protected $fillable = ['reference', 'specialty_id', 'professional_id', 'preferred_date', 'preferred_time', 'patient_name', 'patient_phone', 'patient_email', 'consent_at', 'status', 'handled_at', 'handled_by'];
+    protected $fillable = ['reference', 'specialty_id', 'service_id', 'professional_id', 'preferred_date', 'preferred_time', 'patient_name', 'patient_phone', 'patient_email', 'consent_at', 'status', 'handled_at', 'handled_by'];
 
     protected $casts = ['preferred_date' => 'date', 'consent_at' => 'datetime', 'handled_at' => 'datetime'];
 
     public function specialty(): BelongsTo
     {
         return $this->belongsTo(Specialty::class);
+    }
+
+    public function service(): BelongsTo
+    {
+        return $this->belongsTo(Service::class);
     }
 
     public function professional(): BelongsTo

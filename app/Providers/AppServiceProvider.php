@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Http\Middleware\EnsureUserIsActive;
 use App\Models\User;
+use App\Support\Settings;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Livewire\Livewire;
@@ -17,6 +18,9 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Ajustes institucionales editados desde el panel.
+        Settings::apply();
+
         // Acceso a módulos del panel según el rol del usuario.
         Gate::define('module', fn (User $user, string $module) => $user->canAccessModule($module));
 

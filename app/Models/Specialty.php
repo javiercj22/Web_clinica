@@ -38,4 +38,9 @@ class Specialty extends Model
     {
         return self::CATEGORIES[$this->category] ?? $this->category;
     }
+
+    public function services(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Service::class);
+    }
 }

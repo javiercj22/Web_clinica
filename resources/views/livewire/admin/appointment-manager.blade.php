@@ -71,8 +71,8 @@
                         <form wire:submit="reschedule" class="space-y-3 rounded-2xl border border-line p-4">
                             <p class="font-medium">Reprogramar</p>
                             <div class="grid grid-cols-2 gap-3">
-                                <div><label for="r-date" class="field-label">Fecha</label><input id="r-date" type="date" wire:model="newDate" class="field" min="{{ now('America/Guayaquil')->toDateString() }}">@error('newDate')<p class="field-error">{{ $message }}</p>@enderror</div>
-                                <div><label for="r-time" class="field-label">Horario</label><select id="r-time" wire:model="newTime" class="field">@foreach($slots as $s)<option>{{ $s }}</option>@endforeach</select>@error('newTime')<p class="field-error">{{ $message }}</p>@enderror</div>
+                                <div><label for="r-date" class="field-label">Fecha</label><input id="r-date" type="date" wire:model.live="newDate" class="field" min="{{ now('America/Guayaquil')->toDateString() }}">@error('newDate')<p class="field-error">{{ $message }}</p>@enderror</div>
+                                <div><label for="r-time" class="field-label">Horario</label><select id="r-time" wire:model="newTime" class="field">@forelse($slots as $s)<option>{{ $s }}</option>@empty<option value="">Sin horarios ese día</option>@endforelse</select>@error('newTime')<p class="field-error">{{ $message }}</p>@enderror</div>
                             </div>
                             <div class="flex justify-end gap-2"><button type="button" wire:click="$set('rescheduling', false)" class="btn-ghost btn-sm">Volver</button><button type="submit" class="btn-primary btn-sm">Guardar</button></div>
                         </form>

@@ -7,8 +7,8 @@
 | Fuente única de verdad para la información pública del centro.
 | REGLA: un valor null significa "pendiente de confirmación oficial" y la
 | interfaz mostrará un marcador en lugar de inventar el dato.
-| En la Etapa 6 estos valores pasarán a la tabla de configuración editable
-| desde el panel (módulo "Configuración institucional").
+| Los valores editados en el panel (Configuración institucional y Personalización)
+| se guardan en la tabla settings y sobrescriben estos valores por defecto.
 */
 
 return [
@@ -26,6 +26,16 @@ return [
         'maps_embed_url' => env('CLINIC_MAPS_EMBED_URL'),
     ],
 
+    // Horario por defecto para citas mientras un profesional no tenga horario propio en el panel.
+    // Clave = día ISO (1 lunes … 7 domingo). Rangos [inicio, fin, minutos por cita]. PROPUESTA: confirmar con el centro.
+    'default_schedule' => [
+        1 => [['08:00', '12:00', 30], ['14:00', '17:30', 30]],
+        2 => [['08:00', '12:00', 30], ['14:00', '17:30', 30]],
+        3 => [['08:00', '12:00', 30], ['14:00', '17:30', 30]],
+        4 => [['08:00', '12:00', 30], ['14:00', '17:30', 30]],
+        5 => [['08:00', '12:00', 30], ['14:00', '17:30', 30]],
+        6 => [['08:00', '12:00', 30]],
+    ],
     // Horarios: lista de ['days' => ..., 'hours' => ...]. Vacío = por confirmar.
     'hours' => [],
 
@@ -37,6 +47,20 @@ return [
         // Perfil proporcionado por el cliente en el documento maestro.
         'instagram' => 'https://www.instagram.com/centrodespecilidadesmedicas_pg/',
         'facebook' => env('CLINIC_FACEBOOK'),
+    ],
+
+    // Textos y opciones del sitio (editables en «Personalización visual»).
+    'site' => [
+        'description' => 'Centro de Especialidades Médicas Prado Gómez: especialidades médicas, equipo profesional y solicitud de citas en línea.',
+        'announcement' => null,   // aviso opcional en la barra superior
+    ],
+    'home' => [
+        'badge' => 'Solicita tu cita en línea, sin registrarte',
+        'title' => 'Tu salud merece la',
+        'highlight' => 'mejor atención.',
+        'lead' => 'Comprometidos con tu bienestar y el de toda tu familia. Especialidades médicas, odontología y diagnóstico en un mismo lugar.',
+        'show_promotions' => true,
+        'show_blog' => true,
     ],
 
     // Navegación pública principal.

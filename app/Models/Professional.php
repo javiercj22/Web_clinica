@@ -23,6 +23,11 @@ class Professional extends Model
         return $this->hasMany(AppointmentRequest::class);
     }
 
+    public function schedules(): HasMany
+    {
+        return $this->hasMany(ProfessionalSchedule::class)->orderBy('weekday')->orderBy('starts_at');
+    }
+
     public function scopeActive(Builder $q): Builder
     {
         return $q->where('is_active', true)->orderBy('sort');

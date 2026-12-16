@@ -102,7 +102,7 @@
 
             @elseif($step === 3)
                 <h2 class="text-2xl font-semibold">¿Qué día prefieres?</h2>
-                <p class="mt-1 text-sm text-muted">Fechas de las próximas semanas (domingos no disponibles en esta demostración).</p>
+                <p class="mt-1 text-sm text-muted">Sólo se muestran los días con horarios disponibles en las próximas semanas.</p>
                 <div class="mt-6 grid grid-cols-3 gap-2.5 sm:grid-cols-5 lg:grid-cols-7">
                     @foreach($this->days as $d)
                         @php($v = $d->toDateString())
@@ -114,6 +114,8 @@
                         </button>
                     @endforeach
                 </div>
+
+                @if($this->days->isEmpty())<p class="mt-6 rounded-2xl bg-surface-2 p-5 text-sm text-muted">No hay horarios disponibles en las próximas semanas. Prueba con otro profesional o elige «Sin preferencia».</p>@endif
 
             @elseif($step === 4)
                 <h2 class="text-2xl font-semibold">Selecciona un horario</h2>
@@ -133,6 +135,11 @@
                 <h2 class="text-2xl font-semibold">Tus datos de contacto</h2>
                 <p class="mt-1 text-sm text-muted">Sólo lo necesario para contactarte. No incluyas información médica.</p>
                 <form wire:submit="review" class="mt-6 grid gap-5 sm:grid-cols-2" novalidate>
+                    @if($this->services->isNotEmpty())
+                        <div class="sm:col-span-2"><label for="w-service" class="field-label">Servicio <span class="font-normal text-muted">(opcional)</span></label>
+                            <select id="w-service" wire:model="serviceId" class="field"><option value="">Consulta general de la especialidad</option>@foreach($this->services as $sv)<option value="{{ $sv->id }}">{{ $sv->name }} · {{ $sv->duration_minutes }} min{{ $sv->price !== null ? ' · $'.number_format($sv->price, 2) : '' }}</option>@endforeach</select>
+                            @error('serviceId')<p class="field-error">{{ $message }}</p>@enderror</div>
+                    @endif
                     <div class="sm:col-span-2"><label for="w-name" class="field-label">Nombre completo</label><input id="w-name" wire:model.blur="name" class="field" autocomplete="off" placeholder="Ej.: Nombre de prueba">@error('name')<p class="field-error">{{ $message }}</p>@enderror</div>
                     <div><label for="w-phone" class="field-label">Teléfono / WhatsApp</label><input id="w-phone" wire:model.blur="phone" type="tel" inputmode="tel" class="field" autocomplete="off" placeholder="09XXXXXXXX">@error('phone')<p class="field-error">{{ $message }}</p>@enderror</div>
                     <div><label for="w-email" class="field-label">Correo <span class="font-normal text-muted">(opcional)</span></label><input id="w-email" wire:model.blur="email" type="email" class="field" autocomplete="off" placeholder="correo@ejemplo.com">@error('email')<p class="field-error">{{ $message }}</p>@enderror</div>
@@ -150,6 +157,7 @@
                         ['Profesional', $professional?->name ?? 'Sin preferencia', 2],
                         ['Fecha', \Carbon\Carbon::parse($date)->isoFormat('dddd D [de] MMMM [de] YYYY'), 3],
                         ['Horario', $time, 4],
+                        ['Servicio', $this->services->firstWhere('id', $serviceId)?->name ?? 'Consulta general', 5],
                         ['Contacto', $name.' · '.$phone.($email ? ' · '.$email : ''), 5],
                     ] as [$label, $value, $target])
                         <div class="flex items-center justify-between gap-4 px-5 py-4">

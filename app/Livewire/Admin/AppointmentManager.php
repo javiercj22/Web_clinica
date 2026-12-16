@@ -5,6 +5,7 @@ namespace App\Livewire\Admin;
 use App\Livewire\Admin\Concerns\AuthorizesModule;
 use App\Models\AppointmentRequest;
 use App\Models\Specialty;
+use App\Support\Availability;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -88,8 +89,14 @@ class AppointmentManager extends Component
         $today = CarbonImmutable::now('America/Guayaquil')->toDateString();
         $this->validate([
             'newDate' => ['required', 'date_format:Y-m-d', 'after_or_equal:'.$today],
-            'newTime' => ['required', Rule::in(AppointmentRequest::SLOTS)],
+            'newTime' => ['required', 'date_format:H:i'],
         ], [], ['newDate' => 'fecha', 'newTime' => 'horario']);
+
+        if (! in_array($this->newTime, Availability::offered($a->professional_id, $a->specialty_id, $this->newDate), true)) {
+            $this->addError('newTime', 'Ese horario está fuera de la agenda o el día está bloqueado.');
+
+            return;
+        }
 
         $ok = DB::transaction(function () use ($a) {
             if (AppointmentRequest::isSlotTaken($a->professional_id, $this->newDate, $this->newTime, $a->id)) {
@@ -137,7 +144,9 @@ class AppointmentManager extends Component
             'statuses' => AppointmentRequest::STATUSES,
             'specialties' => Specialty::orderBy('name')->pluck('name', 'id'),
             'selected' => $this->selectedId ? AppointmentRequest::with(['specialty', 'professional', 'history.user'])->find($this->selectedId) : null,
-            'slots' => AppointmentRequest::SLOTS,
+            'slots' => $this->rescheduling && $this->selectedId && $this->newDate
+                ? (fn ($a) => $a ? Availability::offered($a->professional_id, $a->specialty_id, $this->newDate) : [])(AppointmentRequest::find($this->selectedId))
+                : [],
         ]);
     }
 }

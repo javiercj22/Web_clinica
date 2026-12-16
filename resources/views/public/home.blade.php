@@ -12,16 +12,16 @@
             <div class="relative z-10">
                 <p class="inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 py-1.5 pl-1.5 pr-4 text-xs font-medium text-muted backdrop-blur">
                     <span class="rounded-full bg-brand-600 px-2.5 py-0.5 text-[11px] font-semibold text-white dark:bg-brand-500 dark:text-navy-950">Nuevo</span>
-                    Solicita tu cita en línea, sin registrarte
+                    {{ config('clinic.home.badge') }}
                 </p>
                 <h1 class="mt-7 text-balance text-[2.6rem] font-semibold leading-[1.04] sm:text-6xl lg:text-[4.1rem]">
-                    Tu salud merece la
+                    {{ config('clinic.home.title') }}
                     <span class="relative whitespace-nowrap text-accent">
-                        mejor atención.
+                        {{ config('clinic.home.highlight') }}
                         <svg aria-hidden="true" viewBox="0 0 300 18" class="absolute -bottom-2 left-0 w-full text-brand-300 dark:text-brand-600" preserveAspectRatio="none"><path d="M3 13 C 80 3, 200 3, 297 11" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" class="ecg-line" pathLength="1000"/></svg>
                     </span>
                 </h1>
-                <p class="lead mt-7 max-w-xl">Comprometidos con tu bienestar y el de toda tu familia. Especialidades médicas, odontología y diagnóstico en un mismo lugar.</p>
+                <p class="lead mt-7 max-w-xl">{{ config('clinic.home.lead') }}</p>
 
                 <div class="mt-9 flex flex-col gap-3 sm:flex-row">
                     <a href="{{ route('appointment') }}" class="btn-primary px-7 py-4 text-base"><x-icon name="calendar-plus" :size="18" /> Agendar una cita</a>
@@ -228,7 +228,7 @@
     </section>
 
     {{-- ============ PROMOCIONES ============ --}}
-    @if($promotions->isNotEmpty())
+    @if(config('clinic.home.show_promotions') && $promotions->isNotEmpty())
     <section class="bg-surface py-20 sm:py-28">
         <div class="container-x">
             <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -245,6 +245,7 @@
     @endif
 
     {{-- ============ BLOG ============ --}}
+    @if(config('clinic.home.show_blog') && $posts->isNotEmpty())
     <section class="py-20 sm:py-28">
         <div class="container-x">
             <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -258,6 +259,7 @@
             </div>
         </div>
     </section>
+    @endif
 
     {{-- ============ FAQ ============ --}}
     <section class="bg-surface py-20 sm:py-28">
