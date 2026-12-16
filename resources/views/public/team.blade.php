@@ -5,6 +5,7 @@
         </div>
     </x-page-hero>
     <section class="container-x py-16">
+        <h2 class="sr-only">Profesionales del centro</h2>
         <div class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             @foreach($professionals as $p)
                 <div id="p{{ $p->id }}" class="scroll-mt-28"><x-site.professional-card :professional="$p" /></div>

@@ -36,6 +36,24 @@ return [
         5 => [['08:00', '12:00', 30], ['14:00', '17:30', 30]],
         6 => [['08:00', '12:00', 30]],
     ],
+    // Indexación en buscadores: activar sólo al publicar oficialmente (SITE_INDEXABLE=true en .env).
+    'seo' => [
+        'indexable' => (bool) env('SITE_INDEXABLE', false),
+        'image' => 'images/brand/icono-512.png',   // imagen al compartir en redes
+    ],
+
+    // Plazos de conservación de datos personales (meses). Pasado el plazo se anonimizan automáticamente
+    // (comando clinic:purge-personal-data, programado a diario). PROPUESTA: validar con asesoría legal.
+    'retention' => [
+        'appointments_months' => 24,
+        'messages_months' => 12,
+    ],
+
+    // Correo que recibe los avisos de nuevas citas y mensajes (vacío = correo de contacto).
+    'notifications' => [
+        'email' => env('CLINIC_NOTIFY_EMAIL'),
+    ],
+
     // Horarios: lista de ['days' => ..., 'hours' => ...]. Vacío = por confirmar.
     'hours' => [],
 

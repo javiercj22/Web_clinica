@@ -129,7 +129,7 @@
     .pending { @apply italic text-muted; }
 
     .field-label { @apply mb-1.5 block text-sm font-medium text-ink; }
-    .prose-content h2 { @apply mb-3 mt-8 text-xl font-semibold text-ink; }
+    .prose-content h2 { @apply mb-3 mt-8 scroll-mt-28 text-xl font-semibold text-ink; }
     .prose-content h3 { @apply mb-2 mt-6 text-lg font-semibold text-ink; }
     .prose-content p, .prose-content ul, .prose-content ol, .prose-content blockquote { @apply mb-4; }
     .prose-content ul { @apply list-disc pl-6; }

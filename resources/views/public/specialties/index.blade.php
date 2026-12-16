@@ -2,6 +2,7 @@
     <x-page-hero eyebrow="Especialidades" title="Especialidades y <span class='text-accent'>servicios médicos.</span>" lead="Encuentra el área que necesitas y solicita tu cita en línea." image="images/demo/medicina-general.jpg" />
 
     <section class="container-x py-16" x-data="{ cat: 'all', q: '' }">
+        <h2 class="sr-only">Listado de especialidades</h2>
         <div class="sticky top-[76px] xl:top-[84px] z-20 -mx-5 flex flex-col gap-4 border-b border-line bg-page/90 px-5 py-4 backdrop-blur sm:-mx-8 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
             <div class="flex gap-2 overflow-x-auto scrollbar-none" role="tablist" aria-label="Filtrar por categoría">
                 <button type="button" role="tab" @click="cat='all'" :aria-selected="cat==='all'" :class="cat==='all' ? 'bg-navy text-white dark:bg-brand-500 dark:text-navy-950 border-transparent' : 'bg-surface text-muted hover:text-ink'" class="shrink-0 rounded-full border border-line px-4 py-2 text-sm font-medium transition">Todas</button>

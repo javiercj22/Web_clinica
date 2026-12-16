@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Models\ContactMessage;
+use App\Support\Notifier;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 use Livewire\Component;
@@ -39,7 +40,7 @@ class ContactForm extends Component
         RateLimiter::hit($key, 600);
 
         if ($this->website === '') {
-            ContactMessage::create(array_map('trim', $data));
+            Notifier::newContactMessage(ContactMessage::create(array_map('trim', $data)));
         }
 
         $this->reset('name', 'email', 'subject', 'message', 'website');

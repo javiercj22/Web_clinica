@@ -3,7 +3,9 @@
     "private": true,
     "type": "module",
     "scripts": {
+        "prebuild": "node scripts/icons.mjs",
         "build": "vite build",
+        "predev": "node scripts/icons.mjs",
         "dev": "vite"
     },
     "devDependencies": {

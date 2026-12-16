@@ -1,4 +1,24 @@
 <x-layouts.public>
+@push('head')
+@php
+    $c = config('clinic');
+    $ld = array_filter([
+        '@context' => 'https://schema.org',
+        '@type' => 'MedicalClinic',
+        'name' => $c['name'],
+        'slogan' => $c['tagline'],
+        'url' => route('home'),
+        'logo' => asset('images/brand/icono-512.png'),
+        'image' => asset('images/brand/logo.png'),
+        'telephone' => $c['contact']['phone'],
+        'email' => $c['contact']['email'],
+        'address' => $c['contact']['address'] ? array_filter(['@type' => 'PostalAddress', 'streetAddress' => $c['contact']['address'], 'addressLocality' => $c['contact']['city'], 'addressCountry' => 'EC']) : null,
+        'availableService' => $specialtyNames->map(fn ($n) => ['@type' => 'MedicalSpecialty', 'name' => $n])->values()->all() ?: null,
+        'sameAs' => array_values(array_filter($c['social'])) ?: null,
+    ]);
+@endphp
+<script type="application/ld+json">{!! json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
+@endpush
 
     {{-- ============ HERO ============ --}}
     <section class="relative overflow-hidden bg-surface">
@@ -50,13 +70,13 @@
                 <svg aria-hidden="true" class="absolute -right-4 -top-6 size-28 text-brand-500/15" viewBox="0 0 24 24" fill="currentColor"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z"/></svg>
 
                 <div class="relative ml-auto aspect-[4/5] w-[82%] overflow-hidden rounded-t-[999px] rounded-b-[3rem] bg-surface-2 shadow-[0_40px_80px_-40px_rgba(16,60,80,.55)]">
-                    <img src="{{ asset('images/demo/profesional-01.jpg') }}" alt="Profesional de la salud (imagen ilustrativa)" class="size-full object-cover object-top" fetchpriority="high">
+                    <img src="{{ asset('images/demo/profesional-01.jpg') }}" fetchpriority="high" alt="Profesional de la salud (imagen ilustrativa)" class="size-full object-cover object-top" fetchpriority="high">
                     <div class="absolute inset-0 bg-gradient-to-t from-navy/35 via-transparent to-transparent"></div>
                     <span class="photo-credit">Imagen ilustrativa</span>
                 </div>
 
                 <div class="absolute bottom-[18%] left-0 aspect-square w-[38%] overflow-hidden rounded-full border-[6px] border-surface shadow-2xl animate-float">
-                    <img src="{{ asset('images/demo/odontologia-consultorio.jpg') }}" alt="" class="size-full object-cover">
+                    <img loading="lazy" src="{{ asset('images/demo/odontologia-consultorio.jpg') }}" alt="" class="size-full object-cover">
                 </div>
 
                 {{-- Tarjeta flotante: proceso de cita --}}

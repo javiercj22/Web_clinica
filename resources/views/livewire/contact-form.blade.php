@@ -11,11 +11,12 @@
         <form wire:submit="send" class="mt-6 space-y-4" novalidate>
             <div class="absolute -left-[9999px]" aria-hidden="true"><label for="c-website">No completar</label><input id="c-website" wire:model="website" tabindex="-1" autocomplete="off"></div>
             <div class="grid gap-4 sm:grid-cols-2">
-                <div><label for="c-name" class="field-label">Nombre</label><input id="c-name" wire:model.blur="name" class="field">@error('name')<p class="field-error">{{ $message }}</p>@enderror</div>
-                <div><label for="c-email" class="field-label">Correo</label><input id="c-email" type="email" wire:model.blur="email" class="field">@error('email')<p class="field-error">{{ $message }}</p>@enderror</div>
+                <div><label for="c-name" class="field-label">Nombre</label><input id="c-name" wire:model.blur="name" @error('name') aria-invalid="true" aria-describedby="err-name" @enderror class="field">@error('name')<p id="err-name" class="field-error" role="alert">{{ $message }}</p>@enderror</div>
+                <div><label for="c-email" class="field-label">Correo</label><input id="c-email" type="email" wire:model.blur="email" @error('email') aria-invalid="true" aria-describedby="err-email" @enderror class="field">@error('email')<p id="err-email" class="field-error" role="alert">{{ $message }}</p>@enderror</div>
             </div>
-            <div><label for="c-subject" class="field-label">Asunto</label><input id="c-subject" wire:model.blur="subject" class="field">@error('subject')<p class="field-error">{{ $message }}</p>@enderror</div>
-            <div><label for="c-message" class="field-label">Mensaje</label><textarea id="c-message" wire:model.blur="message" rows="4" class="field resize-none" placeholder="No incluyas información médica sensible."></textarea>@error('message')<p class="field-error">{{ $message }}</p>@enderror</div>
+            <div><label for="c-subject" class="field-label">Asunto</label><input id="c-subject" wire:model.blur="subject" @error('subject') aria-invalid="true" aria-describedby="err-subject" @enderror class="field">@error('subject')<p id="err-subject" class="field-error" role="alert">{{ $message }}</p>@enderror</div>
+            <div><label for="c-message" class="field-label">Mensaje</label><textarea id="c-message" wire:model.blur="message" @error('message') aria-invalid="true" aria-describedby="err-message" @enderror rows="4" class="field resize-none" placeholder="No incluyas información médica sensible."></textarea>@error('message')<p id="err-message" class="field-error" role="alert">{{ $message }}</p>@enderror</div>
+            <p class="text-xs text-muted">Al enviar aceptas el tratamiento de tus datos para responder tu consulta, según nuestro <a href="{{ route('privacy') }}" class="font-medium text-accent underline">aviso de privacidad</a>.</p>
             <button type="submit" class="btn-primary w-full sm:w-auto" wire:loading.attr="disabled"><span wire:loading.remove wire:target="send" class="inline-flex items-center gap-2"><x-icon name="send" :size="16" /> Enviar mensaje</span><span wire:loading wire:target="send">Enviando…</span></button>
         </form>
     @endif

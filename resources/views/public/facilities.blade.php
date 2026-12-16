@@ -1,6 +1,7 @@
 <x-layouts.public title="Instalaciones" description="Galería de instalaciones del Centro de Especialidades Médicas Prado Gómez.">
     <x-page-hero eyebrow="Instalaciones" title="Espacios pensados para <span class='text-accent'>tu comodidad.</span>" lead="Consultorios, áreas de diagnóstico y espacios de atención preparados para recibirte." />
     <section class="container-x py-16" x-data="{ open: false, i: 0, imgs: @js($gallery->map(fn ($g) => ['src' => asset($g->image), 'title' => $g->title, 'area' => $g->area])->values()) }" @keydown.escape.window="open=false" @keydown.arrow-right.window="open && (i = (i+1) % imgs.length)" @keydown.arrow-left.window="open && (i = (i-1+imgs.length) % imgs.length)">
+        <h2 class="sr-only">Galería de instalaciones</h2>
         <div class="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
             @foreach($gallery as $g)
                 <button type="button" @click="i={{ $loop->index }}; open=true" class="reveal group relative block w-full overflow-hidden rounded-[1.75rem] text-left">
@@ -16,7 +17,7 @@
             <button type="button" @click="open=false" class="absolute right-5 top-5 grid size-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20" aria-label="Cerrar"><x-icon name="x" :size="20" /></button>
             <button type="button" @click="i = (i-1+imgs.length) % imgs.length" class="absolute left-3 grid size-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 sm:left-6" aria-label="Anterior"><x-icon name="chevron-left" :size="22" /></button>
             <figure class="max-w-5xl">
-                <img :src="imgs[i].src" :alt="imgs[i].title" class="max-h-[78vh] rounded-3xl object-contain">
+                <img :src="imgs[i].src" alt="Imagen ampliada" :alt="imgs[i].title" class="max-h-[78vh] rounded-3xl object-contain">
                 <figcaption class="mt-4 text-center text-white"><span class="text-xs uppercase tracking-widest text-white/60" x-text="imgs[i].area"></span><span class="block font-display text-lg" x-text="imgs[i].title"></span></figcaption>
             </figure>
             <button type="button" @click="i = (i+1) % imgs.length" class="absolute right-3 grid size-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 sm:right-6" aria-label="Siguiente"><x-icon name="chevron-right" :size="22" /></button>

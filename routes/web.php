@@ -22,6 +22,9 @@ Route::controller(PageController::class)->group(function () {
     Route::get('/privacidad', 'privacy')->name('privacy');
 });
 
+Route::get('/robots.txt', [\App\Http\Controllers\SeoController::class, 'robots'])->name('robots');
+Route::get('/sitemap.xml', [\App\Http\Controllers\SeoController::class, 'sitemap'])->name('sitemap');
+
 Route::get('/especialidades', [SpecialtyController::class, 'index'])->name('specialties.index');
 Route::get('/especialidades/{specialty}', [SpecialtyController::class, 'show'])->name('specialties.show');
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');

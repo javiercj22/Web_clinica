@@ -20,7 +20,7 @@ class Settings
         'name', 'short_name', 'tagline',
         'contact.phone', 'contact.whatsapp', 'contact.email', 'contact.address', 'contact.city', 'contact.maps_embed_url',
         'social.instagram', 'social.facebook',
-        'hours', 'emergency_24h',
+        'hours', 'emergency_24h', 'notifications.email',
         'site.description', 'site.announcement',
         'home.badge', 'home.title', 'home.highlight', 'home.lead', 'home.show_promotions', 'home.show_blog',
     ];

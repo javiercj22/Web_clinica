@@ -22,7 +22,7 @@
         <div class="flex h-[68px] items-center justify-between px-5">
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 overflow-hidden">
                 <x-logo light compact />
-                <span x-show="!collapsed" class="whitespace-nowrap leading-tight"><span class="block font-display text-sm font-semibold text-white">Prado Gómez</span><span class="block text-[11px] text-white/50">Panel administrativo</span></span>
+                <span x-show="!collapsed" class="whitespace-nowrap leading-tight"><span class="block font-display text-sm font-semibold text-white">Prado Gómez</span><span class="block text-[11px] text-white/70">Panel administrativo</span></span>
             </a>
             <button type="button" class="lg:hidden" @click="mobile = false" aria-label="Cerrar menú"><x-icon name="x" :size="20" /></button>
         </div>

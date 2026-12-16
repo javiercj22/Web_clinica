@@ -17,6 +17,9 @@ use Livewire\WithPagination;
  */
 class SpecialtyManager extends Component
 {
+    /** Iconos disponibles para especialidades (incluidos en el paquete de iconos del sitio). */
+    public const ICONS = ['stethoscope', 'baby', 'siren', 'flask-conical', 'smile', 'smile-plus', 'venus', 'brain', 'bone', 'house-plus', 'droplets', 'pill', 'hand-heart', 'heart-pulse', 'sparkles', 'syringe', 'eye', 'ear', 'microscope', 'activity'];
+
     use AuthorizesModule, WithFileUploads, WithPagination;
 
     protected function moduleKey(): string
@@ -57,7 +60,7 @@ class SpecialtyManager extends Component
         return [
             'form.name' => ['required', 'string', 'min:3', 'max:80', Rule::unique('specialties', 'name')->ignore($this->editingId)],
             'form.category' => ['required', Rule::in(array_keys(Specialty::CATEGORIES))],
-            'form.icon' => ['required', 'string', 'max:40', 'regex:/^[a-z0-9-]+$/'],
+            'form.icon' => ['required', Rule::in(self::ICONS)],
             'form.summary' => ['required', 'string', 'min:10', 'max:280'],
             'form.description' => ['nullable', 'string', 'max:3000'],
             'form.is_featured' => ['boolean'],
@@ -93,7 +96,7 @@ class SpecialtyManager extends Component
         unset($data['image']);
 
         if ($this->photo) {
-            $data['image'] = 'storage/'.$this->photo->store('specialties', 'public');
+            $data['image'] = \App\Support\ImageOptimizer::store($this->photo, 'specialties');
         }
 
         if ($this->editingId) {
@@ -159,7 +162,7 @@ class SpecialtyManager extends Component
         return view('livewire.admin.specialty-manager', [
             'items' => $items,
             'categories' => Specialty::CATEGORIES,
-            'icons' => ['stethoscope', 'baby', 'siren', 'flask-conical', 'smile', 'smile-plus', 'venus', 'brain', 'bone', 'house-plus', 'droplets', 'pill', 'hand-heart', 'heart-pulse', 'sparkles', 'syringe', 'eye', 'ear', 'microscope', 'activity'],
+            'icons' => self::ICONS,
         ]);
     }
 }

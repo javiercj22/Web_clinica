@@ -50,6 +50,12 @@
                     @if(count($form['hours']) < 6)<button type="button" wire:click="addHours" class="inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"><x-icon name="plus" :size="13" /> Agregar horario</button>@endif
                 </div>
             </section>
+            <section class="card p-6" aria-labelledby="s-notify">
+                <h2 id="s-notify" class="font-display font-semibold">Avisos por correo</h2>
+                <p class="mt-1 text-xs text-muted">Recibe un aviso por cada nueva solicitud de cita o mensaje. Si lo dejas vacío se usa el correo de contacto.</p>
+                <div class="mt-4"><x-admin.field name="notify_email" label="Correo para avisos" type="email" placeholder="recepcion@…" /></div>
+                <p class="mt-2 text-xs text-muted">Por privacidad, el aviso sólo incluye el código y un enlace al panel; los datos del paciente no viajan por correo.</p>
+            </section>
             <section class="card p-6" aria-labelledby="s-em">
                 <h2 id="s-em" class="font-display font-semibold">Emergencias 24 horas</h2>
                 <label class="mt-4 flex items-start gap-3 rounded-xl bg-page p-3 text-sm"><input type="checkbox" wire:model="form.emergency_24h" class="mt-0.5 size-4 accent-brand-600"> <span>Anunciar atención de emergencias 24 h en el sitio</span></label>

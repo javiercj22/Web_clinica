@@ -32,6 +32,7 @@ class SettingsManager extends Component
             'instagram' => $c['social']['instagram'] ?? '', 'facebook' => $c['social']['facebook'] ?? '',
             'hours' => array_values($c['hours'] ?? []),
             'emergency_24h' => (bool) ($c['emergency_24h'] ?? false),
+            'notify_email' => $c['notifications']['email'] ?? '',
         ];
     }
 
@@ -67,6 +68,7 @@ class SettingsManager extends Component
             'form.hours.*.days' => ['required', 'string', 'max:40'],
             'form.hours.*.hours' => ['required', 'string', 'max:40'],
             'form.emergency_24h' => ['boolean'],
+            'form.notify_email' => ['nullable', 'email', 'max:160'],
         ];
     }
 
@@ -82,7 +84,7 @@ class SettingsManager extends Component
 
     protected function validationAttributes(): array
     {
-        return ['form.name' => 'nombre institucional', 'form.short_name' => 'nombre corto', 'form.phone' => 'teléfono', 'form.email' => 'correo', 'form.hours.*.days' => 'días', 'form.hours.*.hours' => 'horas'];
+        return ['form.name' => 'nombre institucional', 'form.short_name' => 'nombre corto', 'form.phone' => 'teléfono', 'form.email' => 'correo', 'form.notify_email' => 'correo para avisos', 'form.hours.*.days' => 'días', 'form.hours.*.hours' => 'horas'];
     }
 
     public function save(): void
@@ -97,6 +99,7 @@ class SettingsManager extends Component
             'social.instagram' => $n($f['instagram']), 'social.facebook' => $n($f['facebook']),
             'hours' => array_values(array_map(fn ($h) => ['days' => trim($h['days']), 'hours' => trim($h['hours'])], $f['hours'] ?? [])),
             'emergency_24h' => (bool) $f['emergency_24h'],
+            'notifications.email' => $n($f['notify_email']),
         ]);
         AuditLog::record('updated', null, 'Configuración institucional');
         $this->dispatch('toast', message: 'Configuración guardada. El sitio ya muestra los cambios.');

@@ -105,7 +105,7 @@ trait ManagesRecords
         $record = $this->editingId ? $this->model()::findOrFail($this->editingId) : null;
 
         if (($attr = $this->imageAttribute()) && $this->photo) {
-            $data[$attr] = 'storage/'.$this->photo->store($this->imageFolder(), 'public');
+            $data[$attr] = \App\Support\ImageOptimizer::store($this->photo, $this->imageFolder());
             $this->deleteStoredImage($record?->{$attr});
         }
 

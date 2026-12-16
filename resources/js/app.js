@@ -1,5 +1,6 @@
 import './bootstrap';
-import { createIcons, icons } from 'lucide';
+import { createIcons } from 'lucide';
+import icons from './icons.generated';
 
 /* Iconos Lucide: se renderizan en cualquier <i data-lucide="nombre">. */
 const renderIcons = () => createIcons({ icons, attrs: { 'aria-hidden': 'true' } });

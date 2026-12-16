@@ -16,7 +16,7 @@
         <div class="relative flex h-full flex-col justify-between p-12 text-white">
             <x-logo light />
             <div><h1 class="max-w-md text-4xl font-semibold leading-tight text-white">Gestiona tu centro médico desde un solo lugar.</h1><p class="mt-4 max-w-md text-white/70">Especialidades, profesionales, citas, campañas y contenidos, siempre actualizados.</p></div>
-            <p class="text-xs text-white/50">{{ config('clinic.version') }} · Acceso restringido al personal autorizado</p>
+            <p class="text-xs text-white/70">{{ config('clinic.version') }} · Acceso restringido al personal autorizado</p>
         </div>
     </div>
     <div class="flex items-center justify-center p-6 sm:p-12">

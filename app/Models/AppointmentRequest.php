@@ -95,5 +95,6 @@ class AppointmentRequest extends Model
             $this->history()->create(['user_id' => $userId, 'from_status' => $from, 'to_status' => $to, 'detail' => $detail]);
             AuditLog::record('status:'.$to, $this, $this->reference, $userId);
         });
+        \App\Support\Notifier::appointmentStatus($this, $to);
     }
 }

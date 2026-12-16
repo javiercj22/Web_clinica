@@ -6,6 +6,7 @@ use App\Models\AppointmentRequest;
 use App\Models\Professional;
 use App\Models\Service;
 use App\Support\Availability;
+use App\Support\Notifier;
 use App\Models\Specialty;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
@@ -221,6 +222,7 @@ class AppointmentWizard extends Component
         }
 
         RateLimiter::hit($key, 600);
+        Notifier::newAppointment($appointment);
         $this->reference = $appointment->reference;
         $this->submitted = true;
         $this->reset('name', 'phone', 'email');

@@ -1,4 +1,4 @@
-<x-layouts.public :title="$specialty->name" :description="$specialty->summary">
+<x-layouts.public :title="$specialty->name" :description="$specialty->summary" :image="$specialty->image">
     <section class="relative overflow-hidden bg-surface">
         <div class="container-x grid items-center gap-12 py-14 lg:grid-cols-2 lg:py-20">
             <div>
@@ -39,7 +39,7 @@
                 <div class="mt-6 grid gap-4 sm:grid-cols-2">
                     @foreach($specialty->professionals as $p)
                         <div class="card flex items-center gap-4 p-4">
-                            <img src="{{ asset($p->photo) }}" alt="" class="size-16 rounded-2xl object-cover">
+                            <img loading="lazy" src="{{ asset($p->photo) }}" alt="" class="size-16 rounded-2xl object-cover">
                             <div class="min-w-0 flex-1"><p class="font-display font-semibold">{{ $p->name }}</p><p class="truncate text-xs text-muted">{{ $p->title }}</p></div>
                             <a href="{{ route('appointment', ['especialidad' => $specialty->slug, 'profesional' => $p->id]) }}" class="grid size-10 place-items-center rounded-full bg-surface-2 text-accent" aria-label="Solicitar cita con {{ $p->name }}"><x-icon name="calendar-plus" :size="18" /></a>
                         </div>

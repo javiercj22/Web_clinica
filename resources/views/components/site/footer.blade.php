@@ -33,10 +33,10 @@
             <div>
                 <h3 class="font-display text-sm font-semibold text-white">Contacto</h3>
                 <ul class="mt-4 space-y-3 text-sm">
-                    <li class="flex gap-3"><x-icon name="map-pin" :size="16" class="mt-0.5 text-brand-300" /><span>@if($c['contact']['address']){{ $c['contact']['address'] }}@else<em class="text-white/50">Dirección por confirmar</em>@endif</span></li>
-                    <li class="flex gap-3"><x-icon name="phone" :size="16" class="mt-0.5 text-brand-300" /><span>@if($c['contact']['phone']){{ $c['contact']['phone'] }}@else<em class="text-white/50">Teléfono por confirmar</em>@endif</span></li>
-                    <li class="flex gap-3"><x-icon name="mail" :size="16" class="mt-0.5 text-brand-300" /><span>@if($c['contact']['email']){{ $c['contact']['email'] }}@else<em class="text-white/50">Correo por confirmar</em>@endif</span></li>
-                    <li class="flex gap-3"><x-icon name="clock" :size="16" class="mt-0.5 text-brand-300" /><span><em class="text-white/50">Horarios por confirmar</em></span></li>
+                    <li class="flex gap-3"><x-icon name="map-pin" :size="16" class="mt-0.5 text-brand-300" /><span>@if($c['contact']['address']){{ $c['contact']['address'] }}@else<em class="text-white/70">Dirección por confirmar</em>@endif</span></li>
+                    <li class="flex gap-3"><x-icon name="phone" :size="16" class="mt-0.5 text-brand-300" /><span>@if($c['contact']['phone']){{ $c['contact']['phone'] }}@else<em class="text-white/70">Teléfono por confirmar</em>@endif</span></li>
+                    <li class="flex gap-3"><x-icon name="mail" :size="16" class="mt-0.5 text-brand-300" /><span>@if($c['contact']['email']){{ $c['contact']['email'] }}@else<em class="text-white/70">Correo por confirmar</em>@endif</span></li>
+                    <li class="flex gap-3"><x-icon name="clock" :size="16" class="mt-0.5 text-brand-300" /><span><em class="text-white/70">Horarios por confirmar</em></span></li>
                 </ul>
             </div>
         </div>
