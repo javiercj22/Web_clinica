@@ -23,8 +23,9 @@ class AppServiceProvider extends ServiceProvider
 
         // Acceso a módulos del panel según el rol del usuario.
         Gate::define('module', fn (User $user, string $module) => $user->canAccessModule($module));
+        Gate::define('perm', fn (User $user, string $module, string $action = 'view') => $user->hasPermission($module, $action));
 
         // Las peticiones de Livewire también verifican que la cuenta siga activa.
-        Livewire::addPersistentMiddleware([EnsureUserIsActive::class]);
+        Livewire::addPersistentMiddleware([EnsureUserIsActive::class, \App\Http\Middleware\EnsureTwoFactor::class]);
     }
 }

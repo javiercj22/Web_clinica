@@ -42,11 +42,14 @@ class RolesAndUsersTest extends TestCase
         Livewire::test(UserManager::class)->assertForbidden();
     }
 
-    public function test_reception_only_sees_agenda_and_messages(): void
+    public function test_reception_sees_agenda_messages_and_patient_admin_but_not_clinical_or_content(): void
     {
         $this->actingAs($this->user('recepcion'));
         $this->get('/admin/citas')->assertOk();
         $this->get('/admin/mensajes')->assertOk();
+        $this->get('/admin/pacientes')->assertOk();
+        $this->get('/admin/atenciones')->assertForbidden();
+        $this->get('/admin/resultados')->assertForbidden();
         $this->get('/admin/blog')->assertForbidden();
         Livewire::test(PromotionManager::class)->assertForbidden();
         $this->get('/admin')->assertOk()->assertDontSee('href="'.route('admin.module', 'blog').'"', false);

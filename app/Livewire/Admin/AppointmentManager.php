@@ -49,7 +49,7 @@ class AppointmentManager extends Component
 
     public function open(int $id): void
     {
-        $this->selectedId = AppointmentRequest::findOrFail($id)->id;
+        $this->selectedId = $this->scoped(AppointmentRequest::query())->findOrFail($id)->id;
         $this->rescheduling = false;
         $this->resetValidation();
     }
@@ -59,25 +59,61 @@ class AppointmentManager extends Component
         $this->reset('selectedId', 'rescheduling', 'newDate', 'newTime');
     }
 
+    /** Las acciones sobre citas exigen permiso de modificación (el médico sólo consulta su agenda). */
+    private function authorizeUpdate(): void
+    {
+        abort_unless(auth()->user()->hasPermission('citas', 'update'), 403);
+    }
+
+    /** Médico: sólo ve las citas de su propia ficha de profesional. */
+    private function scoped($query)
+    {
+        $user = auth()->user();
+
+        return $user->role === 'medico' ? $query->where('professional_id', $user->professional_id ?? 0) : $query;
+    }
+
+    public function markAttended(): void
+    {
+        $this->authorizeUpdate();
+        $a = $this->selected();
+        abort_unless(in_array($a->status, ['confirmed', 'rescheduled'], true), 422);
+        $a->transition('attended', auth()->id(), 'Paciente atendido');
+        $this->dispatch('toast', message: 'Cita marcada como atendida.');
+    }
+
+    public function markNoShow(): void
+    {
+        $this->authorizeUpdate();
+        $a = $this->selected();
+        abort_unless(in_array($a->status, ['confirmed', 'rescheduled'], true), 422);
+        $a->transition('no_show', auth()->id(), 'El paciente no asistió');
+        $this->dispatch('toast', message: 'Registrada la inasistencia.');
+    }
+
     public function confirm(): void
     {
+        $this->authorizeUpdate();
         $a = $this->selected();
-        abort_if($a->status === 'confirmed' || $a->status === 'cancelled', 422);
+        abort_unless(in_array($a->status, ['pending', 'rescheduled'], true), 422);
         $a->transition('confirmed', auth()->id(), 'Confirmada con el paciente');
         $this->dispatch('toast', message: 'Cita confirmada.');
     }
 
     public function cancel(): void
     {
+        $this->authorizeUpdate();
         $a = $this->selected();
-        abort_if($a->status === 'cancelled', 422);
+        abort_unless(in_array($a->status, AppointmentRequest::BLOCKING, true), 422);
         $a->transition('cancelled', auth()->id(), 'Cancelada desde el panel');
         $this->dispatch('toast', message: 'Solicitud cancelada.');
     }
 
     public function startReschedule(): void
     {
+        $this->authorizeUpdate();
         $a = $this->selected();
+        abort_unless(in_array($a->status, AppointmentRequest::BLOCKING, true), 422);
         $this->newDate = $a->preferred_date->toDateString();
         $this->newTime = $a->preferred_time;
         $this->rescheduling = true;
@@ -85,7 +121,9 @@ class AppointmentManager extends Component
 
     public function reschedule(): void
     {
+        $this->authorizeUpdate();
         $a = $this->selected();
+        abort_unless(in_array($a->status, AppointmentRequest::BLOCKING, true), 422);
         $today = CarbonImmutable::now('America/Guayaquil')->toDateString();
         $this->validate([
             'newDate' => ['required', 'date_format:Y-m-d', 'after_or_equal:'.$today],
@@ -121,12 +159,12 @@ class AppointmentManager extends Component
     {
         abort_unless($this->selectedId, 404);
 
-        return AppointmentRequest::findOrFail($this->selectedId);
+        return $this->scoped(AppointmentRequest::query())->findOrFail($this->selectedId);
     }
 
     public function render()
     {
-        $base = AppointmentRequest::query()
+        $base = $this->scoped(AppointmentRequest::query())
             ->when($this->specialty, fn ($q) => $q->where('specialty_id', $this->specialty))
             ->when($this->search, fn ($q) => $q->where(fn ($q) => $q
                 ->where('patient_name', 'like', '%'.$this->search.'%')
@@ -136,6 +174,7 @@ class AppointmentManager extends Component
         $counts = (clone $base)->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
 
         return view('livewire.admin.appointment-manager', [
+            'canUpdate' => auth()->user()->hasPermission('citas', 'update'),
             'items' => (clone $base)->with(['specialty:id,name', 'professional:id,name'])
                 ->when($this->status, fn ($q) => $q->where('status', $this->status))
                 ->latest()->paginate(10),

@@ -40,7 +40,7 @@
                         @if($active)<span class="absolute -left-3 top-2 bottom-2 w-1 rounded-r-full bg-brand-400"></span>@endif
                         <x-icon :name="$m['icon']" :size="19" />
                         <span x-show="!collapsed" class="flex-1 whitespace-nowrap">{{ $m['label'] }}</span>
-                        @if($m['status'] === 'live')<span x-show="!collapsed" class="rounded-full bg-emerald-400/15 px-1.5 text-[10px] font-semibold text-emerald-300">Activo</span>@endif
+                        @if($m['status'] === 'reserved')<span x-show="!collapsed" class="rounded-full bg-white/10 px-1.5 text-[10px] font-semibold text-white/60">Reservado</span>@endif
                     </a>
                 @endforeach
             @endforeach
@@ -68,6 +68,7 @@
                     </button>
                     <div x-show="open" x-cloak x-transition class="absolute right-0 mt-2 w-56 rounded-2xl border border-line bg-surface p-2 shadow-xl">
                         <p class="truncate px-3 py-2 text-xs text-muted">{{ auth()->user()->email }}</p>
+                        <a href="{{ route('admin.two-factor.setup') }}" class="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm hover:bg-surface-2"><x-icon name="shield-check" :size="16" /> Verificación en dos pasos @if(auth()->user()->hasTwoFactorEnabled())<span class="ml-auto text-[10px] font-semibold text-emerald-600">Activa</span>@endif</a>
                         <form method="POST" action="{{ route('admin.logout') }}">@csrf<button class="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-500/10"><x-icon name="log-out" :size="16" /> Cerrar sesión</button></form>
                     </div>
                 </div>
@@ -81,6 +82,7 @@
                     <h1 class="mt-1 flex items-center gap-3 text-2xl font-semibold sm:text-3xl">{{ $title }}
                         @if($meta)
                             @if($meta['status'] === 'live')<span class="rounded-full bg-emerald-100 px-2.5 py-0.5 font-sans text-[11px] font-semibold text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-300">Funcional</span>
+                            @elseif($meta['status'] === 'reserved')<span class="rounded-full bg-surface-2 px-2.5 py-0.5 font-sans text-[11px] font-semibold text-muted">Reservado · etapa futura</span>
                             @else<x-demo-tag label="Vista previa" />@endif
                         @endif
                     </h1>

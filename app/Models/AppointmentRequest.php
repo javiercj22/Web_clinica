@@ -16,6 +16,8 @@ class AppointmentRequest extends Model
         'confirmed' => ['label' => 'Confirmada', 'class' => 'bg-emerald-100 text-emerald-900 dark:bg-emerald-400/15 dark:text-emerald-300'],
         'rescheduled' => ['label' => 'Reprogramada', 'class' => 'bg-sky-100 text-sky-900 dark:bg-sky-400/15 dark:text-sky-300'],
         'cancelled' => ['label' => 'Cancelada', 'class' => 'bg-rose-100 text-rose-900 dark:bg-rose-400/15 dark:text-rose-300'],
+        'attended' => ['label' => 'Atendida', 'class' => 'bg-indigo-100 text-indigo-900 dark:bg-indigo-400/15 dark:text-indigo-300'],
+        'no_show' => ['label' => 'No asistió', 'class' => 'bg-slate-200 text-slate-800 dark:bg-slate-400/15 dark:text-slate-300'],
     ];
 
     /** Estados que ocupan un horario. */

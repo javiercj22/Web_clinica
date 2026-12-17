@@ -9,7 +9,7 @@
         <p><strong>Permisos aplicados en el servidor.</strong> Esta matriz es la que se usa para autorizar cada página y cada acción del panel. Para cambiarla, ajusta <code class="rounded bg-black/5 px-1 dark:bg-white/10">config/admin.php</code> (requiere despliegue).</p>
     </div>
 
-    <div class="grid gap-4 md:grid-cols-3">
+    <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         @foreach($roles as $key => $r)
             <div class="card p-5">
                 <div class="flex items-start justify-between gap-3"><h2 class="font-display text-lg font-semibold">{{ $r['label'] }}</h2><span class="rounded-full bg-surface-2 px-2.5 py-1 text-xs font-semibold">{{ $counts[$key] ?? 0 }} {{ ($counts[$key] ?? 0) === 1 ? 'usuario' : 'usuarios' }}</span></div>
@@ -19,19 +19,19 @@
     </div>
 
     <div class="card mt-6 overflow-hidden">
-        <div class="p-6 pb-4"><h2 class="font-display font-semibold">Matriz de acceso</h2><p class="text-xs text-muted">El dashboard está disponible para todos los roles, con datos según sus permisos.</p></div>
+        <div class="p-6 pb-4"><h2 class="font-display font-semibold">Matriz de acceso</h2><p class="text-xs text-muted">El dashboard está disponible para todos los roles, con datos según sus permisos. Abreviaturas: Vis(ualizar), Reg(istrar), Mod(ificar), Eli(minar), Val(idar), Pub(licar), Des(cargar), Inv(itar al portal), Adm(inistrar). Además, el historial clínico sólo se muestra a médicos con relación asistencial con el paciente.</p></div>
         <div class="overflow-x-auto">
-            <table class="w-full min-w-[640px] text-sm">
+            <table class="w-full min-w-[980px] text-sm">
                 <thead class="border-y border-line bg-page text-left text-xs uppercase tracking-wider text-muted"><tr><th class="px-6 py-3 font-medium">Módulo</th>@foreach($roles as $r)<th class="px-6 py-3 text-center font-medium">{{ $r['label'] }}</th>@endforeach</tr></thead>
                 <tbody class="divide-y divide-line">
-                    @foreach(collect($modules)->groupBy('group', true) as $group => $items)
+                    @foreach(collect($modules)->put('historial', ['label' => 'Historial clínico', 'icon' => 'file-heart', 'group' => 'Gestión clínica'])->groupBy('group', true) as $group => $items)
                         <tr class="bg-surface-2/50"><th colspan="{{ count($roles) + 1 }}" class="px-6 py-2 text-left text-[11px] font-semibold uppercase tracking-wider text-muted">{{ $group }}</th></tr>
                         @foreach($items as $mk => $m)
                             <tr>
                                 <td class="px-6 py-2.5"><span class="flex items-center gap-2"><x-icon :name="$m['icon']" :size="15" class="text-muted" />{{ $m['label'] }}</span></td>
                                 @foreach($roles as $r)
-                                    @php($ok = $r['modules'] === '*' || in_array($mk, $r['modules'], true))
-                                    <td class="px-6 py-2.5 text-center">@if($ok)<x-icon name="check" :size="16" class="text-emerald-600 dark:text-emerald-400" /><span class="sr-only">Permitido</span>@else<span class="text-muted/50" aria-hidden="true">—</span><span class="sr-only">Sin acceso</span>@endif</td>
+                                    @php($acts = $r['permissions'][$mk] ?? [])
+                                    <td class="px-3 py-2.5 text-center">@if($acts)<span class="inline-flex flex-wrap justify-center gap-0.5" title="{{ collect($acts)->map(fn ($a) => config('admin.actions.'.$a))->implode(', ') }}">@foreach($acts as $a)<span class="rounded bg-emerald-100 px-1 text-[10px] font-semibold text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-300">{{ mb_substr(config('admin.actions.'.$a), 0, 3) }}</span>@endforeach</span><span class="sr-only">{{ collect($acts)->map(fn ($a) => config('admin.actions.'.$a))->implode(', ') }}</span>@else<span class="text-muted/50" aria-hidden="true">—</span><span class="sr-only">Sin acceso</span>@endif</td>
                                 @endforeach
                             </tr>
                         @endforeach

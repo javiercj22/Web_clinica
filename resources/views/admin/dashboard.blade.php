@@ -34,7 +34,7 @@
                 <div class="pointer-events-none absolute inset-0 grid place-items-center text-center"><div><p class="font-display text-3xl font-semibold">{{ array_sum($stats['status']) }}</p><p class="text-[11px] text-muted">solicitudes</p></div></div></div>
             <ul class="mt-6 space-y-2 text-sm">
                 @foreach($stats['status'] as $label => $v)
-                    <li class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="size-2.5 rounded-full" style="background: {{ ['#F59E0B', '#007C91', '#38BDF8', '#F43F5E'][$loop->index] }}"></span>{{ $label }}</span><span class="font-semibold">{{ $v }}</span></li>
+                    <li class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="size-2.5 rounded-full" style="background: {{ ['#F59E0B', '#007C91', '#38BDF8', '#F43F5E', '#6366F1', '#94A3B8'][$loop->index] }}"></span>{{ $label }}</span><span class="font-semibold">{{ $v }}</span></li>
                 @endforeach
             </ul>
         </div>
@@ -97,7 +97,7 @@
                 { label: 'Solicitudes', data: weekly.requests, borderColor: p.a, backgroundColor: grad, fill: true, tension: .4, borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 5 },
                 { label: 'Confirmadas', data: weekly.confirmed, borderColor: p.b, borderDash: [5, 5], tension: .4, borderWidth: 2, pointRadius: 0, pointHoverRadius: 5 },
             ] }, options: { maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } } }, scales: { x: { grid: { display: false } }, y: { grid: { color: p.grid }, border: { display: false }, beginAtZero: true } } } }));
-            charts.push(new Chart(document.getElementById('chart-status'), { type: 'doughnut', data: { labels: Object.keys(status), datasets: [{ data: Object.values(status), backgroundColor: ['#F59E0B', '#007C91', '#38BDF8', '#F43F5E'], borderColor: p.surface, borderWidth: 4, hoverOffset: 6 }] }, options: { cutout: '74%', plugins: { legend: { display: false } } } }));
+            charts.push(new Chart(document.getElementById('chart-status'), { type: 'doughnut', data: { labels: Object.keys(status), datasets: [{ data: Object.values(status), backgroundColor: ['#F59E0B', '#007C91', '#38BDF8', '#F43F5E', '#6366F1', '#94A3B8'], borderColor: p.surface, borderWidth: 4, hoverOffset: 6 }] }, options: { cutout: '74%', plugins: { legend: { display: false } } } }));
         };
         draw();
         window.addEventListener('theme-changed', draw);

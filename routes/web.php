@@ -37,10 +37,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('guest')->group(function () {
         Route::get('/login', [AuthController::class, 'create'])->name('login');
         Route::post('/login', [AuthController::class, 'store'])->middleware('throttle:5,1')->name('login.store');
+        Route::get('/verificacion', [\App\Http\Controllers\Admin\TwoFactorController::class, 'challenge'])->name('two-factor.challenge');
+        Route::post('/verificacion', [\App\Http\Controllers\Admin\TwoFactorController::class, 'verify'])->middleware('throttle:5,1')->name('two-factor.verify');
     });
 
-    Route::middleware(['auth', \App\Http\Middleware\EnsureUserIsActive::class])->group(function () {
+    Route::middleware(['auth', \App\Http\Middleware\EnsureUserIsActive::class, \App\Http\Middleware\EnsureTwoFactor::class])->group(function () {
         Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
+        Route::get('/seguridad/dos-pasos', [\App\Http\Controllers\Admin\TwoFactorController::class, 'setup'])->name('two-factor.setup');
+        Route::post('/seguridad/dos-pasos', [\App\Http\Controllers\Admin\TwoFactorController::class, 'enable'])->middleware('throttle:10,1')->name('two-factor.enable');
+        Route::delete('/seguridad/dos-pasos', [\App\Http\Controllers\Admin\TwoFactorController::class, 'disable'])->name('two-factor.disable');
         Route::get('/', DashboardController::class)->name('dashboard');
         Route::get('/{module}', ModuleController::class)
             ->whereIn('module', array_keys(config('admin.modules')))

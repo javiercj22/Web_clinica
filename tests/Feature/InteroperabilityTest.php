@@ -29,18 +29,18 @@ class InteroperabilityTest extends TestCase
         $this->assertSame('Pendiente de autorización y configuración oficial', $result->message);
     }
 
-    public function test_clinical_modules_show_demo_and_pending_status(): void
+    /** PRAS queda reservado (fuera del alcance de esta etapa): prototipo intacto, sólo visible al superadministrador. */
+    public function test_pras_is_reserved_and_untouched(): void
     {
         $this->seed(DemoContentSeeder::class);
-        $this->actingAs(User::factory()->create());
-
+        $this->actingAs(User::factory()->create(['role' => 'superadmin']));
         $this->get('/admin/pras')->assertOk()
             ->assertSee('Pendiente de autorización y configuración oficial')
+            ->assertSee('Reservado')
             ->assertDontSee('Conexión exitosa');
-        $this->get('/admin/pacientes')->assertOk()->assertSee('Paciente demo 01');
-        $this->get('/admin/atenciones')->assertOk()->assertSee('CIE-10');
-        $this->get('/admin/reportes')->assertOk();
-        $this->get('/admin/arquitectura')->assertOk()->assertSee('DisabledGateway');
+
+        $this->actingAs(User::factory()->create(['role' => 'admin']));
+        $this->get('/admin/pras')->assertForbidden();
     }
 
     public function test_clinical_modules_require_login(): void

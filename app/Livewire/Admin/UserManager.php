@@ -44,17 +44,17 @@ class UserManager extends Component
 
     protected function fields(): array
     {
-        return ['name', 'email', 'role', 'is_active', 'password'];
+        return ['name', 'email', 'role', 'professional_id', 'is_active', 'password'];
     }
 
     protected function defaults(): array
     {
-        return ['name' => '', 'email' => '', 'role' => 'editor', 'is_active' => true, 'password' => '', 'password_confirmation' => ''];
+        return ['name' => '', 'email' => '', 'role' => 'editor', 'professional_id' => '', 'is_active' => true, 'password' => '', 'password_confirmation' => ''];
     }
 
     protected function fromRecord(Model $record): array
     {
-        return $record->only(['name', 'email', 'role', 'is_active']) + ['password' => '', 'password_confirmation' => ''];
+        return $record->only(['name', 'email', 'role', 'is_active']) + ['professional_id' => (string) $record->professional_id, 'password' => '', 'password_confirmation' => ''];
     }
 
     protected function rules(): array
@@ -62,7 +62,10 @@ class UserManager extends Component
         return [
             'form.name' => ['required', 'string', 'min:3', 'max:120'],
             'form.email' => ['required', 'email', 'max:190', Rule::unique('users', 'email')->ignore($this->editingId)],
-            'form.role' => ['required', Rule::in(array_keys(config('admin.roles')))],
+            'form.role' => ['required', Rule::in(array_keys($this->assignableRoles()))],
+            // Un médico debe estar vinculado a su ficha de profesional (define su agenda y sus pacientes).
+            'form.professional_id' => [Rule::requiredIf(fn () => ($this->form['role'] ?? null) === 'medico'), 'nullable', 'exists:professionals,id',
+                Rule::unique('users', 'professional_id')->ignore($this->editingId)],
             'form.is_active' => ['boolean'],
             'form.password' => [$this->editingId ? 'nullable' : 'required', 'confirmed', Password::min(10)->letters()->numbers()],
         ];
@@ -70,7 +73,7 @@ class UserManager extends Component
 
     protected function validationAttributes(): array
     {
-        return ['form.name' => 'nombre', 'form.email' => 'correo', 'form.role' => 'rol', 'form.password' => 'contraseña'];
+        return ['form.name' => 'nombre', 'form.email' => 'correo', 'form.role' => 'rol', 'form.password' => 'contraseña', 'form.professional_id' => 'profesional'];
     }
 
     protected function describe(Model $record): string
@@ -84,6 +87,7 @@ class UserManager extends Component
             unset($data['password']);
         }
         $data['email'] = mb_strtolower(trim($data['email']));
+        $data['professional_id'] = ($data['role'] ?? null) === 'medico' && filled($data['professional_id'] ?? null) ? (int) $data['professional_id'] : null;
 
         return $data;
     }
@@ -123,15 +127,41 @@ class UserManager extends Component
         $this->deleteRecord();
     }
 
-    /** Impide perder el propio acceso o dejar el panel sin administradores activos. */
+    /** Sólo un superadministrador puede crear o asignar superadministradores. */
+    private function assignableRoles(): array
+    {
+        $roles = config('admin.roles');
+
+        return auth()->user()?->isSuperAdmin() ? $roles : array_diff_key($roles, ['superadmin' => true]);
+    }
+
+    /** Restablece la verificación en dos pasos de otra cuenta (p. ej. teléfono perdido). Sólo superadministrador. */
+    public function resetTwoFactor(int $id): void
+    {
+        abort_unless(auth()->user()->isSuperAdmin(), 403);
+        $user = User::findOrFail($id);
+        abort_if($user->is(auth()->user()), 422);
+        $user->forceFill(['two_factor_secret' => null, 'two_factor_recovery_codes' => null, 'two_factor_confirmed_at' => null, 'two_factor_last_step' => null])->save();
+        \App\Models\AuditLog::record('2fa_reset', $user, 'Verificación en dos pasos restablecida para '.$user->email);
+        $this->dispatch('toast', message: 'Verificación restablecida: deberá configurarla en su próximo acceso.');
+    }
+
+    /** Impide perder el propio acceso, tocar superadministradores sin serlo o dejar el sistema sin superadministrador. */
     private function guardError(User $user, ?string $newRole, bool $newActive): ?string
     {
+        if ($user->isSuperAdmin() && ! auth()->user()->isSuperAdmin()) {
+            return 'Sólo un superadministrador puede modificar a otro superadministrador.';
+        }
         if ($user->is(auth()->user()) && ($newRole !== $user->role || ! $newActive)) {
             return 'No puedes cambiar tu propio rol, desactivarte ni eliminar tu cuenta.';
         }
-        $losesAdmin = $user->isAdmin() && $user->is_active && ($newRole !== 'admin' || ! $newActive);
+        $losesAdmin = $user->isAdmin() && $user->is_active && (! in_array($newRole, User::ADMIN_ROLES, true) || ! $newActive);
         if ($losesAdmin && User::activeAdmins()->count() <= 1) {
             return 'Debe quedar al menos un administrador activo.';
+        }
+        $losesSuper = $user->isSuperAdmin() && $user->is_active && ($newRole !== 'superadmin' || ! $newActive);
+        if ($losesSuper && User::where('role', 'superadmin')->where('is_active', true)->count() <= 1) {
+            return 'Debe quedar al menos un superadministrador activo.';
         }
 
         return null;
@@ -144,7 +174,10 @@ class UserManager extends Component
                 ->when($this->search, fn ($q) => $q->where(fn ($q) => $q->where('name', 'like', '%'.$this->search.'%')->orWhere('email', 'like', '%'.$this->search.'%')))
                 ->when($this->filter, fn ($q) => $q->where('role', $this->filter))
                 ->orderBy('name')->paginate(15),
-            'roles' => collect(config('admin.roles'))->map(fn ($r) => $r['label'])->all(),
+            'roles' => collect($this->assignableRoles())->map(fn ($r) => $r['label'])->all(),
+            'allRoles' => collect(config('admin.roles'))->map(fn ($r) => $r['label'])->all(),
+            'professionals' => \App\Models\Professional::orderBy('name')->pluck('name', 'id')->all(),
+            'isSuper' => auth()->user()->isSuperAdmin(),
             'me' => auth()->id(),
         ]);
     }

@@ -31,10 +31,12 @@ class SmokeTest extends TestCase
 
     public function test_admin_modules_load_for_authenticated_user(): void
     {
-        $this->actingAs(User::factory()->create());
-        $this->get('/admin')->assertOk();
-        foreach (array_keys(config('admin.modules')) as $m) {
-            $this->get("/admin/$m")->assertOk();
+        foreach (array_keys(config('admin.roles')) as $role) {
+            $user = User::factory()->create(['role' => $role]);
+            $this->actingAs($user)->get('/admin')->assertOk();
+            foreach (array_keys(config('admin.modules')) as $m) {
+                $this->get("/admin/$m")->assertStatus($user->canAccessModule($m) ? 200 : 403);
+            }
         }
     }
 }

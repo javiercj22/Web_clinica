@@ -91,7 +91,13 @@
                         </ol>
                     </div>
                 </div>
-                @if($selected->status !== 'cancelled')
+                @if($canUpdate && in_array($selected->status, ['confirmed', 'rescheduled'], true))
+                    <div class="grid grid-cols-2 gap-2 border-t border-line px-4 pt-4">
+                        <button type="button" wire:click="markAttended" class="btn-navy btn-sm"><x-icon name="user-check" :size="15" /> Atendida</button>
+                        <button type="button" wire:click="markNoShow" wire:confirm="¿Registrar que el paciente no asistió?" class="btn-ghost btn-sm">No asistió</button>
+                    </div>
+                @endif
+                @if($canUpdate && in_array($selected->status, \App\Models\AppointmentRequest::BLOCKING, true))
                     <div class="grid grid-cols-3 gap-2 border-t border-line p-4">
                         <button type="button" wire:click="confirm" @disabled($selected->status === 'confirmed') class="btn-primary btn-sm">Confirmar</button>
                         <button type="button" wire:click="startReschedule" class="btn-ghost btn-sm">Reprogramar</button>
