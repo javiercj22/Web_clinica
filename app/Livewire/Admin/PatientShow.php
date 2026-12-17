@@ -163,6 +163,10 @@ class PatientShow extends Component
                 ->where(fn ($q) => $q->where('status', 'closed')->orWhere('author_id', $user->id))
                 ->with(['professional:id,name', 'specialty:id,name'])->latest('attended_at')->get() : collect(),
             'documents' => $clinical ? $patient->documents()->with('uploader:id,name')->get() : collect(),
+            'labOrders' => $this->tab === 'laboratorio' ? \App\Models\LabOrder::visibleTo($user)->where('patient_id', $patient->id)
+                ->with(['professional:id,name', 'items.exam:id,code,name', 'items.currentDocument'])->latest('requested_at')->get() : collect(),
+            'canResults' => ClinicalAccess::canViewResults($user, $patient),
+            'canOrder' => $user->hasPermission('ordenes', 'create') && ($user->role !== 'medico' || ClinicalAccess::hasCareRelationship($user, $patient)),
             'canStart' => ClinicalAccess::canStartEncounter($user, $patient),
             'canWrite' => $user->hasPermission('atenciones', 'update'),
         ]);

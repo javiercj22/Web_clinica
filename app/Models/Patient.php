@@ -27,6 +27,8 @@ class Patient extends Model
 
     protected $hidden = ['medical_background'];
 
+    protected $attributes = ['status' => 'active'];
+
     protected function casts(): array
     {
         return [

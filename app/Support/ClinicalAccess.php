@@ -26,7 +26,7 @@ class ClinicalAccess
 
         return AppointmentRequest::where('patient_id', $patient->id)->where('professional_id', $pro)->exists()
             || MedicalEncounter::where('patient_id', $patient->id)->where('professional_id', $pro)->exists()
-            || (class_exists(\App\Models\LabOrder::class) && \App\Models\LabOrder::where('patient_id', $patient->id)->where('requested_by_professional_id', $pro)->exists());
+            || (\App\Models\LabOrder::where('patient_id', $patient->id)->where('requested_by_professional_id', $pro)->exists());
     }
 
     public static function canViewClinical(User $user, Patient $patient): bool

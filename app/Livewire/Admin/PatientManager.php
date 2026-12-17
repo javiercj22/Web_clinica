@@ -169,12 +169,12 @@ class PatientManager extends Component
     public function delete(): void
     {
         abort_unless(auth()->user()->hasPermission('pacientes', 'delete'), 403);
-        $p = Patient::withCount(['appointments'])->find($this->confirmingDelete);
+        $p = Patient::withCount(['appointments', 'encounters', 'labOrders', 'documents'])->find($this->confirmingDelete);
         $this->confirmingDelete = null;
         if (! $p) {
             return;
         }
-        if ($p->appointments_count > 0) {
+        if ($p->appointments_count + $p->encounters_count + $p->lab_orders_count + $p->documents_count > 0) {
             $this->dispatch('toast', message: 'No se puede eliminar: tiene citas, atenciones u otros registros. Márcalo como inactivo.');
 
             return;

@@ -72,6 +72,15 @@ class Notifier
         ));
     }
 
+    /**
+     * Resultado publicado: aviso al paciente SIN información clínica (ni examen ni valores), sólo que hay
+     * información disponible en su portal privado. Canal interno (portal) + correo, si tiene cuenta activa.
+     */
+    public static function resultPublished(\App\Models\LabOrderItem $item): void
+    {
+        \App\Support\PatientNotifier::resultsAvailable($item->order->patient, $item->order->code);
+    }
+
     public static function newContactMessage(ContactMessage $m): void
     {
         if ($to = self::clinicAddress()) {
