@@ -12,7 +12,7 @@ class AuditLabels
         'status:confirmed' => 'Confirmó cita', 'status:rescheduled' => 'Reprogramó cita', 'status:cancelled' => 'Canceló cita',
         'status:attended' => 'Cita atendida', 'status:no_show' => 'Inasistencia',
         '2fa_enabled' => 'Activó 2FA', '2fa_disabled' => 'Desactivó 2FA', '2fa_failed' => 'Código 2FA incorrecto', '2fa_reset' => 'Restableció 2FA', '2fa_recovery_used' => 'Usó código de recuperación',
-        'retention' => 'Conservación de datos',
+        'retention' => 'Conservación de datos', 'break_glass' => 'Acceso excepcional',
         'encounter_closed' => 'Cerró atención', 'encounter_amended' => 'Corrigió atención',
         'lab:registered' => 'Orden registrada', 'lab:sample_received' => 'Muestra recibida', 'lab:processing' => 'En procesamiento', 'lab:pending_validation' => 'Pendiente de validación',
         'lab:validated' => 'Validó resultado', 'lab:published' => 'Publicó resultado', 'lab:cancelled' => 'Canceló examen', 'lab:revoked' => 'Revocó resultado',

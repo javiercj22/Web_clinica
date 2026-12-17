@@ -25,6 +25,16 @@
                 </div>
             @endif
 
+            @if($needsJustification)
+                <div class="rounded-2xl border border-rose-300 bg-rose-50 p-5 text-sm text-rose-950 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-100">
+                    <p class="flex items-center gap-2 font-semibold"><x-icon name="shield-alert" :size="16" /> Acceso excepcional</p>
+                    <p class="mt-1">No tienes una cita ni una atención previa con este paciente. Para abrir su atención (y acceder a su historial) indica el motivo. Quedará registrado y será revisado por la administración.</p>
+                    <label for="justification" class="field-label mt-3">Justificación</label>
+                    <textarea id="justification" wire:model="justification" rows="2" maxlength="500" class="field" placeholder="Ej.: paciente sin cita atendido por urgencia en consulta" @error('justification') aria-invalid="true" aria-describedby="just-err" @enderror></textarea>
+                    @error('justification')<p id="just-err" class="field-error" role="alert">{{ $message }}</p>@enderror
+                </div>
+            @endif
+
             <section class="card p-6" aria-labelledby="s-when">
                 <div class="flex flex-wrap items-end justify-between gap-4">
                     <div>

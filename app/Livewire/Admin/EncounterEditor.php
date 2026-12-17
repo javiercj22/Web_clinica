@@ -36,6 +36,9 @@ class EncounterEditor extends Component
 
     public bool $amending = false;
 
+    /** Justificación obligatoria cuando no hay relación asistencial previa (acceso excepcional auditado). */
+    public string $justification = '';
+
     public string $amendReason = '';
 
     protected function moduleKey(): string
@@ -146,14 +149,17 @@ class EncounterEditor extends Component
     {
         $user = auth()->user();
         $e = $this->encounter();
+        $breakGlass = false;
         if ($e) {
             abort_unless(ClinicalAccess::canEditDraft($user, $e), 403);
         } else {
-            abort_unless(ClinicalAccess::canStartEncounter($user, Patient::findOrFail($this->patientId)), 403);
+            $patient = Patient::findOrFail($this->patientId);
+            abort_unless(ClinicalAccess::canStartEncounter($user, $patient), 403);
+            $breakGlass = ! $this->appointmentId && ClinicalAccess::needsJustification($user, $patient);
         }
-        $this->validate($this->rules($closing));
+        $this->validate($this->rules($closing) + (! empty($breakGlass) ? ['justification' => ['required', 'string', 'min:15', 'max:500']] : []));
 
-        $e = DB::transaction(function () use ($e, $user, $closing) {
+        $e = DB::transaction(function () use ($e, $user, $closing, $breakGlass) {
             $data = $this->clinicalData();
             if (! $e) {
                 $pro = $user->professional;
@@ -162,6 +168,9 @@ class EncounterEditor extends Component
                     'appointment_id' => $this->appointmentId, 'author_id' => $user->id, 'status' => 'draft',
                 ]);
                 AuditLog::record('created', $e, $e->code);
+                if (! empty($breakGlass)) {
+                    AuditLog::record('break_glass', $e, $e->code.' · Justificación: '.trim($this->justification));
+                }
             } else {
                 $e->update($data);
                 AuditLog::record('updated', $e, $e->code.' (borrador)');
@@ -233,6 +242,7 @@ class EncounterEditor extends Component
             'canAmend' => $e && ClinicalAccess::canAmend($user, $e),
             'background' => (array) $patient->medical_background,
             'appointment' => $this->appointmentId ? AppointmentRequest::find($this->appointmentId) : $e?->appointment,
+            'needsJustification' => ! $e && ! $this->appointmentId && ClinicalAccess::needsJustification($user, $patient),
         ]);
     }
 }

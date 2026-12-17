@@ -32,7 +32,7 @@ class DocumentStore
         if (! $mime || ! in_array($mime, $allowed, true)) {
             throw ValidationException::withMessages([$field => 'El archivo no es un '.($allowed === self::PDF ? 'PDF' : 'PDF o imagen').' válido.']);
         }
-        if ($mime === 'application/pdf' && preg_match('#/(JavaScript|JS|Launch|EmbeddedFile|OpenAction|AA|RichMedia|XFA)\b#', $bytes)) {
+        if ($mime === 'application/pdf' && self::pdfHasActiveContent($bytes)) {
             throw ValidationException::withMessages([$field => 'El PDF contiene elementos activos (scripts o archivos incrustados) y no se admite. Expórtalo de nuevo como PDF estándar.']);
         }
         $ext = ['application/pdf' => 'pdf', 'image/jpeg' => 'jpg', 'image/png' => 'png'][$mime];
@@ -46,6 +46,35 @@ class DocumentStore
             'sha256' => hash('sha256', $bytes),
             'original_name' => Str::limit(preg_replace('/[^\w.\- ()áéíóúñÁÉÍÓÚÑ]/u', '_', $file->getClientOriginalName()), 190, ''),
         ];
+    }
+
+    /**
+     * Busca contenido activo en el PDF: en el texto plano, en los nombres con escapes hexadecimales (#4A → J)
+     * y dentro de los flujos comprimidos (FlateDecode, incluidos los object streams). Es una defensa en
+     * profundidad: los informes sólo los carga personal autenticado y se sirven con cabeceras restrictivas.
+     */
+    public static function pdfHasActiveContent(string $bytes): bool
+    {
+        $chunks = [$bytes];
+        if (preg_match_all('/stream\r?\n(.*?)\r?\nendstream/s', $bytes, $m)) {
+            foreach (array_slice($m[1], 0, 500) as $raw) {
+                $inflated = @gzuncompress($raw);
+                if ($inflated === false) {
+                    $inflated = @gzinflate($raw);
+                }
+                if ($inflated !== false) {
+                    $chunks[] = substr($inflated, 0, 5_000_000);
+                }
+            }
+        }
+        foreach ($chunks as $chunk) {
+            $decoded = preg_replace_callback('/#([0-9A-Fa-f]{2})/', fn ($h) => chr(hexdec($h[1])), $chunk);
+            if (preg_match('#/\s*(JavaScript|JS|Launch|EmbeddedFile|EmbeddedFiles|OpenAction|AA|RichMedia|XFA|SubmitForm|ImportData|GoToR|GoToE)\b#i', $decoded)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /** Tipo real por los primeros bytes (firma del archivo). */

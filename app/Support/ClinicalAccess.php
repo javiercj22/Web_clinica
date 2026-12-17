@@ -34,10 +34,19 @@ class ClinicalAccess
         return $user->hasPermission('historial', 'view') && self::hasCareRelationship($user, $patient);
     }
 
-    /** El médico puede abrir una atención nueva para cualquier paciente activo: así nace la relación asistencial. */
+    /**
+     * Puede abrir una atención: médico con ficha de profesional y paciente activo. Si todavía NO existe relación
+     * asistencial (cita asignada, atención o examen previo), la apertura exige una justificación escrita que
+     * queda en la bitácora como acceso excepcional («break-glass») para su revisión por la administración.
+     */
     public static function canStartEncounter(User $user, Patient $patient): bool
     {
         return $user->hasPermission('atenciones', 'create') && $user->role === 'medico' && $user->professional_id && $patient->status === 'active';
+    }
+
+    public static function needsJustification(User $user, Patient $patient): bool
+    {
+        return ! self::hasCareRelationship($user, $patient);
     }
 
     /** Los borradores sólo los ve su autor; las atenciones cerradas, los médicos con relación asistencial. */

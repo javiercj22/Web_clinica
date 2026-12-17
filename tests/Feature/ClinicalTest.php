@@ -44,7 +44,7 @@ class ClinicalTest extends TestCase
     private function draft(array $over = [])
     {
         $c = Livewire::test(EncounterEditor::class, ['patientId' => $this->patient->id]);
-        foreach ($over + ['form.reason' => 'Control de rutina (dato ficticio)', 'form.vitals.systolic' => '120', 'form.vitals.weight' => '70', 'form.vitals.height' => '175'] as $k => $v) {
+        foreach ($over + ['justification' => 'Paciente ficticio atendido sin cita previa', 'form.reason' => 'Control de rutina (dato ficticio)', 'form.vitals.systolic' => '120', 'form.vitals.weight' => '70', 'form.vitals.height' => '175'] as $k => $v) {
             $c->set($k, $v);
         }
 
@@ -175,5 +175,30 @@ class ClinicalTest extends TestCase
         AuditLog::query()->delete();
         Livewire::test(PatientShow::class, ['patientId' => $this->patient->id])->set('tab', 'clinico')->assertSee('Antecedentes');
         $this->assertTrue(AuditLog::where('action', 'viewed')->where('patient_id', $this->patient->id)->where('description', 'like', 'Historial clínico%')->exists());
+    }
+
+    public function test_starting_encounter_without_relationship_requires_audited_justification(): void
+    {
+        $this->actingAs($this->doctor);
+        $this->draft(['justification' => ''])->call('saveDraft')->assertHasErrors('justification');
+        $this->assertSame(0, MedicalEncounter::count());
+        $this->draft()->call('saveDraft')->assertHasNoErrors();
+        $log = AuditLog::where('action', 'break_glass')->sole();
+        $this->assertSame($this->patient->id, $log->patient_id);
+        $this->assertStringContainsString('sin cita previa', $log->description);
+
+        // Con una cita asignada no hace falta justificación.
+        $p2 = Patient::create(['id_type' => 'pasaporte', 'id_number' => 'X1234567', 'first_name' => 'Otro', 'last_name' => 'Ficticio', 'birth_date' => '1990-01-01', 'sex' => 'femenino']);
+        $a = AppointmentRequest::create(['patient_id' => $p2->id, 'professional_id' => $this->doctor->professional_id, 'reference' => 'PG-BG01', 'specialty_id' => 1, 'preferred_date' => now()->toDateString(), 'preferred_time' => '10:00', 'patient_name' => 'X', 'patient_phone' => '0990000000', 'status' => 'confirmed']);
+        Livewire::test(EncounterEditor::class, ['patientId' => $p2->id, 'appointmentId' => $a->id])->set('form.reason', 'Motivo')->call('saveDraft')->assertHasNoErrors();
+        $this->assertSame(1, AuditLog::where('action', 'break_glass')->count());
+    }
+
+    public function test_pdf_active_content_detected_in_escaped_names_and_compressed_streams(): void
+    {
+        $this->assertTrue(\App\Support\DocumentStore::pdfHasActiveContent("%PDF-1.7\n1 0 obj << /S /Java#53cript >> endobj"));
+        $hidden = gzcompress('<< /Type /Action /S /JavaScript /JS (x) >>');
+        $this->assertTrue(\App\Support\DocumentStore::pdfHasActiveContent("%PDF-1.7\n2 0 obj << /Type /ObjStm /Filter /FlateDecode >>\nstream\n".$hidden."\nendstream\nendobj"));
+        $this->assertFalse(\App\Support\DocumentStore::pdfHasActiveContent("%PDF-1.7\n3 0 obj << /Type /Page /Annots [<< /A << /S /URI /URI (https://ejemplo.test) >> >>] >> endobj"));
     }
 }
