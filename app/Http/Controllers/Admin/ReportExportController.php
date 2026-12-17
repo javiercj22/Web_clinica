@@ -19,7 +19,7 @@ class ReportExportController
         $name = $data['type'].'-'.$data['from'].'-'.$data['to'].'.'.$format;
         $total = $data['rows']->sum(3);
         abort_if($total === 0, 422, 'No hay datos para exportar.');
-        AuditLog::record('report:export', null, $name);
+        AuditLog::record('report_exported', null, $name);
         if ($format === 'pdf') {
             $pdf = new Dompdf;
             $pdf->loadHtml(view('admin.report-pdf', $data + compact('total'))->render(), 'UTF-8');

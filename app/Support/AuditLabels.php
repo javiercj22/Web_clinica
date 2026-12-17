@@ -18,7 +18,7 @@ class AuditLabels
         'lab:validated' => 'Validó resultado', 'lab:published' => 'Publicó resultado', 'lab:cancelled' => 'Canceló examen', 'lab:revoked' => 'Revocó resultado',
         'sample_rejected' => 'Rechazó muestra', 'document_uploaded' => 'Cargó documento',
         'portal_invited' => 'Invitó al portal', 'portal_activated' => 'Activó portal', 'portal_login' => 'Ingreso al portal', 'portal_login_failed' => 'Ingreso fallido al portal',
-        'report_exported' => 'Exportó reporte',
+        'report_exported' => 'Exportó reporte', 'appointment:reminder' => 'Encoló recordatorio', 'portal:notice' => 'Encoló aviso administrativo',
     ];
 
     public const SUBJECTS = [

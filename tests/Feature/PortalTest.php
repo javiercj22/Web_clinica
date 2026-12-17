@@ -15,6 +15,7 @@ use App\Models\PatientGuardian;
 use App\Models\User;
 use App\Notifications\PortalNotice;
 use App\Support\LabWorkflow;
+use App\Support\PatientNotifier;
 use Database\Seeders\DemoContentSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -186,6 +187,17 @@ class PortalTest extends TestCase
         auth()->logout();
         $this->loginAs($this->ana);
         $this->get('/admin')->assertRedirect(route('admin.login'));
+    }
+
+    public function test_portal_inbox_receives_internal_notice_only_for_recipient(): void
+    {
+        $account = $this->loginAs($this->ana);
+        $other = $this->account($this->beto);
+        PatientNotifier::administrative($this->ana, 'Aviso del centro', 'Mensaje ficticio exclusivo');
+        $this->assertSame(1, $account->unreadNotifications()->count());
+        $this->assertSame(0, $other->notifications()->count());
+        $this->get(route('portal.notifications'))->assertOk()->assertSee('Mensaje ficticio exclusivo');
+        $this->assertSame(0, $account->unreadNotifications()->count());
     }
 
     public function test_reminders_are_private_and_once_per_slot(): void

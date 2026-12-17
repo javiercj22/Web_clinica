@@ -9,6 +9,8 @@ use App\Models\User;
 use App\Support\ActivityReport;
 use Database\Seeders\DemoContentSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
+use PhpOffice\PhpSpreadsheet\IOFactory;
 use Tests\TestCase;
 
 class ReportsTest extends TestCase
@@ -62,7 +64,12 @@ class ReportsTest extends TestCase
         $pdf = $this->get('/admin/reportes/exportar/pdf')->assertOk()->assertDownload();
         $this->assertStringStartsWith('%PDF', $pdf->getContent());
         $excel = $this->get('/admin/reportes/exportar/xlsx')->assertOk()->assertDownload();
-        $this->assertStringStartsWith('PK', $excel->streamedContent());
-        $this->assertDatabaseHas('audit_logs', ['action' => 'report:export']);
+        $disk = Storage::fake('local');
+        $disk->put('report.xlsx', $excel->streamedContent());
+        $sheet = IOFactory::load($disk->path('report.xlsx'))->getActiveSheet();
+        $this->assertSame('Activo', $sheet->getCell('C4')->getValue());
+        $this->assertSame(1, $sheet->getCell('D4')->getValue());
+        $this->assertSame(1, $sheet->getCell('D5')->getValue());
+        $this->assertDatabaseHas('audit_logs', ['action' => 'report_exported']);
     }
 }

@@ -60,7 +60,7 @@ class PatientAccount extends Authenticatable
             heading: 'Restablecer contraseña',
             lines: ['Recibimos una solicitud para restablecer la contraseña de tu portal del paciente. El enlace vence en 30 minutos.'],
             actionText: 'Crear una contraseña nueva',
-            actionUrl: route('portal.password.reset', ['token' => $token, 'email' => $this->email]),
+            actionUrl: route('portal.password.reset', ['token' => $token]),
             footnote: 'Si no lo solicitaste, ignora este mensaje: tu contraseña no cambiará.',
         ));
     }
