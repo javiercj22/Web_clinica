@@ -67,6 +67,31 @@
                         <div class="flex justify-between gap-4 px-4 py-3"><dt class="text-muted">Consentimiento</dt><dd>{{ $selected->consent_at?->format('d/m/Y H:i') ?? '—' }}</dd></div>
                     </dl>
 
+                    {{-- Vínculo con la ficha del paciente --}}
+                    @if($canLink)
+                        <div class="rounded-2xl border border-line p-4">
+                            <p class="flex items-center gap-2 font-medium"><x-icon name="contact-round" :size="16" /> Ficha del paciente</p>
+                            @if($selected->patient)
+                                <div class="mt-3 flex items-center justify-between gap-3">
+                                    <a href="{{ route('admin.patients.show', $selected->patient) }}" class="min-w-0 text-sm font-medium text-accent hover:underline"><span class="font-mono text-xs">{{ $selected->patient->record_number }}</span> · {{ $selected->patient->fullName() }}</a>
+                                    <button type="button" wire:click="unlinkPatient" wire:confirm="¿Quitar el vínculo con esta ficha?" class="text-xs text-muted hover:text-rose-600">Desvincular</button>
+                                </div>
+                            @else
+                                <p class="mt-1 text-xs text-muted">Vincula la solicitud a una ficha para consolidar su historial. Si no existe, regístrala en «Pacientes».</p>
+                                @if($suggested->isNotEmpty())
+                                    <p class="mt-3 text-[11px] font-semibold uppercase tracking-wider text-muted">Coincidencias por teléfono o correo</p>
+                                @endif
+                                <label class="mt-3 block"><span class="sr-only">Buscar paciente</span><input type="search" wire:model.live.debounce.300ms="patientSearch" placeholder="Buscar por nombre, documento o HC…" class="field !py-2 text-sm" maxlength="60"></label>
+                                <ul class="mt-2 space-y-1">
+                                    @foreach($suggested->merge($patientMatches)->unique('id') as $m)
+                                        <li class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-sm hover:bg-surface-2"><span class="min-w-0 truncate"><span class="font-mono text-xs text-muted">{{ $m->record_number }}</span> {{ $m->fullName() }} · {{ $m->maskedId() }}</span>
+                                            <button type="button" wire:click="linkPatient({{ $m->id }})" class="btn-ghost btn-sm">Vincular</button></li>
+                                    @endforeach
+                                </ul>
+                            @endif
+                        </div>
+                    @endif
+
                     @if($rescheduling)
                         <form wire:submit="reschedule" class="space-y-3 rounded-2xl border border-line p-4">
                             <p class="font-medium">Reprogramar</p>

@@ -10,7 +10,7 @@ class AuditLog extends Model
 {
     public const UPDATED_AT = null;
 
-    protected $fillable = ['user_id', 'action', 'subject_type', 'subject_id', 'description', 'ip'];
+    protected $fillable = ['user_id', 'action', 'subject_type', 'subject_id', 'patient_id', 'description', 'ip'];
 
     public function user(): BelongsTo
     {
@@ -24,6 +24,8 @@ class AuditLog extends Model
             'action' => $action,
             'subject_type' => $subject ? class_basename($subject) : null,
             'subject_id' => $subject?->getKey(),
+            // Relaciona la acción con el paciente afectado (para su historial de actividad).
+            'patient_id' => $subject instanceof Patient ? $subject->getKey() : ($subject?->getAttribute('patient_id') ?: null),
             'description' => $description ? mb_substr($description, 0, 255) : null,
             'ip' => request()?->ip(),
         ]);

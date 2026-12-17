@@ -47,6 +47,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/seguridad/dos-pasos', [\App\Http\Controllers\Admin\TwoFactorController::class, 'enable'])->middleware('throttle:10,1')->name('two-factor.enable');
         Route::delete('/seguridad/dos-pasos', [\App\Http\Controllers\Admin\TwoFactorController::class, 'disable'])->name('two-factor.disable');
         Route::get('/', DashboardController::class)->name('dashboard');
+        Route::get('/pacientes/{patient}', [\App\Http\Controllers\Admin\PatientController::class, 'show'])
+            ->whereNumber('patient')->middleware("can:perm,'pacientes','view'")->name('patients.show');
         Route::get('/{module}', ModuleController::class)
             ->whereIn('module', array_keys(config('admin.modules')))
             ->middleware('can:module,module')

@@ -18,10 +18,10 @@ class NotificationBell extends Component
         $today = CarbonImmutable::now(Availability::TZ)->toDateString();
 
         if ($user?->canAccessModule('citas')) {
-            if ($n = AppointmentRequest::where('status', 'pending')->count()) {
+            if ($n = AppointmentRequest::visibleTo($user)->where('status', 'pending')->count()) {
                 $items[] = ['icon' => 'calendar-clock', 'text' => $n === 1 ? '1 solicitud de cita por confirmar' : "$n solicitudes de cita por confirmar", 'url' => route('admin.module', ['module' => 'citas', 'status' => 'pending']), 'tone' => 'amber'];
             }
-            if ($n = AppointmentRequest::whereIn('status', ['confirmed', 'rescheduled'])->whereDate('preferred_date', $today)->count()) {
+            if ($n = AppointmentRequest::visibleTo($user)->whereIn('status', ['confirmed', 'rescheduled'])->whereDate('preferred_date', $today)->count()) {
                 $items[] = ['icon' => 'calendar-check', 'text' => $n === 1 ? '1 cita para hoy' : "$n citas para hoy", 'url' => route('admin.module', ['module' => 'citas']), 'tone' => 'emerald'];
             }
         }

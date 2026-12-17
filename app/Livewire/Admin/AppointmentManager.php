@@ -32,6 +32,7 @@ class AppointmentManager extends Component
     #[Url]
     public string $specialty = '';
 
+    #[\Livewire\Attributes\Locked]
     public ?int $selectedId = null;
 
     public bool $rescheduling = false;
@@ -68,9 +69,31 @@ class AppointmentManager extends Component
     /** Médico: sólo ve las citas de su propia ficha de profesional. */
     private function scoped($query)
     {
-        $user = auth()->user();
+        return $query->visibleTo(auth()->user());
+    }
 
-        return $user->role === 'medico' ? $query->where('professional_id', $user->professional_id ?? 0) : $query;
+    public string $patientSearch = '';
+
+    /** Vincula la solicitud con la ficha de un paciente existente (consolida citas, atenciones y portal). */
+    public function linkPatient(int $patientId): void
+    {
+        $this->authorizeUpdate();
+        abort_unless(auth()->user()->hasPermission('pacientes', 'view'), 403);
+        $a = $this->selected();
+        $patient = \App\Models\Patient::findOrFail($patientId);
+        $a->update(['patient_id' => $patient->id]);
+        \App\Models\AuditLog::record('linked', $a, $a->reference.' → '.$patient->record_number);
+        $this->patientSearch = '';
+        $this->dispatch('toast', message: 'Solicitud vinculada a la ficha '.$patient->record_number.'.');
+    }
+
+    public function unlinkPatient(): void
+    {
+        $this->authorizeUpdate();
+        abort_unless(auth()->user()->hasPermission('pacientes', 'view'), 403);
+        $a = $this->selected();
+        \App\Models\AuditLog::record('updated', $a, $a->reference.' desvinculada de la ficha');
+        $a->update(['patient_id' => null]);
     }
 
     public function markAttended(): void
@@ -155,6 +178,21 @@ class AppointmentManager extends Component
         $this->dispatch('toast', message: 'Cita reprogramada.');
     }
 
+    /** Sugerencias de fichas para vincular: coincidencias por teléfono/correo y búsqueda manual. */
+    private function linkData(bool $canLink): array
+    {
+        $a = $canLink && $this->selectedId ? $this->scoped(AppointmentRequest::query())->find($this->selectedId) : null;
+        if (! $a || $a->patient_id) {
+            return ['suggested' => collect(), 'patientMatches' => collect()];
+        }
+        $phone = preg_replace('/[^\d+]/', '', (string) $a->patient_phone);
+
+        return [
+            'suggested' => \App\Models\Patient::query()->where(fn ($q) => $q->where('phone', $phone ?: '-')->when($a->patient_email, fn ($q) => $q->orWhere('email', mb_strtolower($a->patient_email))))->take(3)->get(),
+            'patientMatches' => mb_strlen(trim($this->patientSearch)) >= 2 ? \App\Models\Patient::search($this->patientSearch)->take(5)->get() : collect(),
+        ];
+    }
+
     private function selected(): AppointmentRequest
     {
         abort_unless($this->selectedId, 404);
@@ -175,6 +213,8 @@ class AppointmentManager extends Component
 
         return view('livewire.admin.appointment-manager', [
             'canUpdate' => auth()->user()->hasPermission('citas', 'update'),
+            'canLink' => ($canLink = auth()->user()->hasPermission('citas', 'update') && auth()->user()->hasPermission('pacientes', 'view')),
+            ...$this->linkData($canLink),
             'items' => (clone $base)->with(['specialty:id,name', 'professional:id,name'])
                 ->when($this->status, fn ($q) => $q->where('status', $this->status))
                 ->latest()->paginate(10),
@@ -182,9 +222,9 @@ class AppointmentManager extends Component
             'total' => $counts->sum(),
             'statuses' => AppointmentRequest::STATUSES,
             'specialties' => Specialty::orderBy('name')->pluck('name', 'id'),
-            'selected' => $this->selectedId ? AppointmentRequest::with(['specialty', 'professional', 'history.user'])->find($this->selectedId) : null,
+            'selected' => $this->selectedId ? $this->scoped(AppointmentRequest::query())->with(['specialty', 'professional', 'patient', 'history.user'])->find($this->selectedId) : null,
             'slots' => $this->rescheduling && $this->selectedId && $this->newDate
-                ? (fn ($a) => $a ? Availability::offered($a->professional_id, $a->specialty_id, $this->newDate) : [])(AppointmentRequest::find($this->selectedId))
+                ? (fn ($a) => $a ? Availability::offered($a->professional_id, $a->specialty_id, $this->newDate) : [])($this->scoped(AppointmentRequest::query())->find($this->selectedId))
                 : [],
         ]);
     }

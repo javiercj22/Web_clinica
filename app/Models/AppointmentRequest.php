@@ -24,9 +24,27 @@ class AppointmentRequest extends Model
     public const BLOCKING = ['pending', 'confirmed', 'rescheduled'];
 
 
-    protected $fillable = ['reference', 'specialty_id', 'service_id', 'professional_id', 'preferred_date', 'preferred_time', 'patient_name', 'patient_phone', 'patient_email', 'consent_at', 'status', 'handled_at', 'handled_by'];
+    protected $fillable = ['patient_id', 'reference', 'specialty_id', 'service_id', 'professional_id', 'preferred_date', 'preferred_time', 'patient_name', 'patient_phone', 'patient_email', 'consent_at', 'status', 'handled_at', 'handled_by'];
 
     protected $casts = ['preferred_date' => 'date', 'consent_at' => 'datetime', 'handled_at' => 'datetime'];
+
+    /**
+     * Citas visibles para un usuario del panel: el médico sólo las de su propia ficha de profesional;
+     * los roles sin permiso sobre citas, ninguna. Usar en TODA consulta de citas del panel.
+     */
+    public function scopeVisibleTo($query, ?User $user)
+    {
+        if (! $user?->hasPermission('citas', 'view')) {
+            return $query->whereRaw('1 = 0');
+        }
+
+        return $user->role === 'medico' ? $query->where('professional_id', $user->professional_id ?? 0) : $query;
+    }
+
+    public function patient(): BelongsTo
+    {
+        return $this->belongsTo(Patient::class);
+    }
 
     public function specialty(): BelongsTo
     {

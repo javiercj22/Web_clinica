@@ -99,4 +99,25 @@ class TwoFactorAndPermissionsTest extends TestCase
         $this->assertSame('attended', $a->fresh()->status);
         Livewire::test(AppointmentManager::class)->call('open', $a->id)->call('confirm')->assertStatus(422);
     }
+
+    public function test_doctor_cannot_reach_other_appointments_through_search_or_bell(): void
+    {
+        $this->seed(DemoContentSeeder::class);
+        [$mine, $other] = Professional::take(2)->get();
+        AppointmentRequest::create(['reference' => 'PG-OTHR2', 'specialty_id' => 1, 'professional_id' => $other->id, 'preferred_date' => now()->addDay()->toDateString(), 'preferred_time' => '09:00', 'patient_name' => 'Ajena Paciente', 'patient_phone' => '0990000000']);
+        $this->actingAs(User::factory()->create(['role' => 'medico', 'professional_id' => $mine->id]));
+
+        $groups = Livewire::test(\App\Livewire\Admin\GlobalSearch::class)->set('q', 'Ajena')->instance()->results();
+        $this->assertArrayNotHasKey('Citas', $groups);
+        Livewire::test(\App\Livewire\Admin\NotificationBell::class)->assertDontSee('por confirmar');
+        $this->get('/admin')->assertOk()->assertDontSee('PG-OTHR2');
+    }
+
+    public function test_active_two_factor_cannot_be_replaced_from_session(): void
+    {
+        $user = User::factory()->create(['role' => 'admin']);
+        $user->forceFill(['two_factor_secret' => Totp::generateSecret(), 'two_factor_confirmed_at' => now()])->save();
+        $this->actingAs($user)->withSession(['2fa.setup_secret' => $s = Totp::generateSecret()])
+            ->post(route('admin.two-factor.enable'), ['code' => Totp::code($s, Totp::currentStep())])->assertStatus(409);
+    }
 }

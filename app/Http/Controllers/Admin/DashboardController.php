@@ -20,14 +20,14 @@ class DashboardController extends Controller
         $user = auth()->user();
         $canAppointments = $user->canAccessModule('citas');
         $canMessages = $user->canAccessModule('mensajes');
-        $last30 = AppointmentRequest::where('created_at', '>=', $now->subDays(30));
-        $prev30 = AppointmentRequest::whereBetween('created_at', [$now->subDays(60), $now->subDays(30)])->count();
+        $last30 = AppointmentRequest::visibleTo($user)->where('created_at', '>=', $now->subDays(30));
+        $prev30 = AppointmentRequest::visibleTo($user)->whereBetween('created_at', [$now->subDays(60), $now->subDays(30)])->count();
         $current30 = (clone $last30)->count();
-        $byStatus = AppointmentRequest::selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
+        $byStatus = AppointmentRequest::visibleTo($user)->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
 
         // Últimas 8 semanas (lunes a domingo)
         $weeks = collect(range(7, 0))->map(fn ($i) => $now->startOfWeek()->subWeeks($i));
-        $rows = AppointmentRequest::where('created_at', '>=', $weeks->first())->get(['created_at', 'status']);
+        $rows = AppointmentRequest::visibleTo($user)->where('created_at', '>=', $weeks->first())->get(['created_at', 'status']);
         $weekly = [
             'labels' => $weeks->map(fn ($w) => $w->isoFormat('D MMM'))->all(),
             'requests' => $weeks->map(fn ($w) => $rows->filter(fn ($r) => $r->created_at->between($w, $w->endOfWeek()))->count())->all(),
@@ -67,12 +67,12 @@ class DashboardController extends Controller
                 ],
                 'weekly' => $weekly,
                 'status' => collect(AppointmentRequest::STATUSES)->mapWithKeys(fn ($s, $k) => [$s['label'] => (int) ($byStatus[$k] ?? 0)])->all(),
-                'top' => ! $canAppointments ? [] : AppointmentRequest::query()->join('specialties', 'specialties.id', '=', 'appointment_requests.specialty_id')
+                'top' => ! $canAppointments ? [] : AppointmentRequest::visibleTo($user)->join('specialties', 'specialties.id', '=', 'appointment_requests.specialty_id')
                     ->where('appointment_requests.created_at', '>=', $now->subDays(90))
                     ->selectRaw('specialties.name, count(*) as total')->groupBy('specialties.name')
                     ->orderByDesc('total')->limit(5)->pluck('total', 'name')->all(),
             ],
-            'requests' => $canAppointments ? AppointmentRequest::with('specialty:id,name')->latest()->take(6)->get() : collect(),
+            'requests' => $canAppointments ? AppointmentRequest::visibleTo($user)->with('specialty:id,name')->latest()->take(6)->get() : collect(),
         ]);
     }
 }

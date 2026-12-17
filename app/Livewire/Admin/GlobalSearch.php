@@ -35,7 +35,7 @@ class GlobalSearch extends Component
         }
 
         if ($can('citas')) {
-            $rows = AppointmentRequest::with('specialty:id,name')
+            $rows = AppointmentRequest::visibleTo($user)->with('specialty:id,name')
                 ->where(fn ($q) => $q->where('reference', 'like', $like)->orWhere('patient_name', 'like', $like))
                 ->latest()->take(5)->get()
                 ->map(fn ($a) => ['title' => $a->reference.' · '.$a->patient_name, 'meta' => ($a->specialty?->name ?? '').' · '.$a->preferred_date->format('d/m'), 'icon' => 'calendar-check', 'url' => $url('citas', ['q' => $a->reference])])->all();

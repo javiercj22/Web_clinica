@@ -58,6 +58,9 @@ class TwoFactorController extends Controller
 
     public function enable(Request $request): RedirectResponse
     {
+        // Una verificación ya activa no puede sustituirse con la sesión abierta: hay que desactivarla
+        // (con contraseña) o pedir a un superadministrador que la restablezca.
+        abort_if($request->user()->hasTwoFactorEnabled(), 409, 'La verificación en dos pasos ya está activa.');
         $request->validate(['code' => ['required', 'string', 'max:10']]);
         $secret = $request->session()->get('2fa.setup_secret');
         if (! $secret || ! ($step = Totp::verify($secret, $request->string('code')))) {
@@ -67,6 +70,9 @@ class TwoFactorController extends Controller
         $user->forceFill(['two_factor_secret' => $secret, 'two_factor_confirmed_at' => now(), 'two_factor_last_step' => $step])->save();
         $request->session()->forget('2fa.setup_secret');
         $request->session()->put('2fa.recovery_plain', $user->regenerateRecoveryCodes());
+        // Cierra sesiones recordadas en otros dispositivos.
+        $user->setRememberToken(\Illuminate\Support\Str::random(60));
+        $user->save();
         AuditLog::record('2fa_enabled', $user, 'Verificación en dos pasos activada');
 
         return redirect()->route('admin.two-factor.setup')->with('status', 'Verificación en dos pasos activada.');
