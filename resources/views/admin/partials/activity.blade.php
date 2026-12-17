@@ -4,7 +4,7 @@
             <p class="text-sm text-muted">Incluye el mes actual. Citas por fecha agendada y laboratorio por fecha de solicitud.</p></div>
         <form class="flex items-center gap-2">
             <select class="field" aria-label="Período de actividad" name="meses">
-                @foreach([3,6,12] as $n)<option value="{{ $n }}" @selected($months===$n)>Últimos {{ $n }} meses</option>@endforeach
+                @foreach([1,3,6,12] as $n)<option value="{{ $n }}" @selected($months===$n)>{{ $n === 1 ? 'Mes actual' : 'Últimos '.$n.' meses' }}</option>@endforeach
             </select>
             <button class="btn-ghost btn-sm">Aplicar</button>
         </form>

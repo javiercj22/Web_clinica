@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
 
         User::updateOrCreate(
             ['email' => env('ADMIN_EMAIL', 'admin@centromedicopg.test')],
-            ['name' => env('ADMIN_NAME', 'Administrador'), 'password' => Hash::make($password), 'role' => 'admin', 'is_active' => true]
+            ['name' => env('ADMIN_NAME', 'Administrador'), 'password' => Hash::make($password), 'role' => 'superadmin', 'is_active' => true]
         );
 
         $this->call(DemoContentSeeder::class);

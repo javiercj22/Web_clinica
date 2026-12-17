@@ -22,7 +22,7 @@ class DashboardController extends Controller
         $user = auth()->user();
         $canAppointments = $user->canAccessModule('citas');
         $canMessages = $user->canAccessModule('mensajes');
-        $months = (int) (request()->validate(['meses' => 'sometimes|integer|in:3,6,12'])['meses'] ?? 6);
+        $months = (int) (request()->validate(['meses' => 'sometimes|integer|in:1,3,6,12'])['meses'] ?? 6);
         $activity = DashboardActivity::forUser($user, $months);
         $last30 = AppointmentRequest::visibleTo($user)->where('created_at', '>=', $now->subDays(30));
         $prev30 = AppointmentRequest::visibleTo($user)->whereBetween('created_at', [$now->subDays(60), $now->subDays(30)])->count();

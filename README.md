@@ -44,6 +44,22 @@ php artisan serve --host=127.0.0.1 --port=8000
 
 El seeder crea un administrador y contenido de demostración. Los roles privilegiados configuran el segundo factor al entrar. La invitación al portal se inicia desde Pacientes → ficha → Portal y representantes, tras verificar identidad y correo.
 
+### Datos de demostración clínicos y de laboratorio (ficticios)
+
+```bash
+php artisan db:seed --class=DemoClinicalSeeder
+```
+
+Carga 8 pacientes ficticios, citas en todos los estados (una confirmada para hoy), atenciones cerradas, órdenes en cada etapa del laboratorio con informes PDF «sin valor clínico» y una cuenta activa del portal. No se ejecuta en producción ni duplica datos. Para poder entrar con las cuentas de demostración, define `DEMO_STAFF_PASSWORD` en `.env` antes de ejecutarlo:
+
+| Cuenta | Rol |
+|---|---|
+| demo.medico@centromedicopg.test | Médico (agenda, atenciones, historial) |
+| demo.laboratorio@centromedicopg.test | Laboratorio (muestras, carga de informes) |
+| demo.validador@centromedicopg.test | Validación (validar y publicar) |
+| demo.recepcion@centromedicopg.test | Recepción (citas, pacientes, órdenes) |
+| paciente1@ejemplo.test | Portal del paciente |
+
 ## Operación y pruebas
 
 - En otra terminal, iniciar `php artisan queue:work --tries=3` para procesar los avisos. En desarrollo, MAIL_MAILER=log evita el envío por SMTP.

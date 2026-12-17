@@ -58,7 +58,10 @@ class AuthController extends Controller
         self::startSession($request, $account);
         AuditLog::recordPortal('portal_login', $account, 'Ingreso al portal', $account->id, $account->patient_id);
 
-        return redirect()->intended(route('portal.dashboard'));
+        // La URL «pretendida» se comparte con el panel: sólo se respeta si es del portal.
+        $intended = (string) $request->session()->pull('url.intended', '');
+
+        return redirect(str_starts_with($intended, url('/portal')) ? $intended : route('portal.dashboard'));
     }
 
     public static function startSession(Request $request, PatientAccount $account): void

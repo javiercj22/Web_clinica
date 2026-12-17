@@ -26,6 +26,7 @@ class DashboardActivity
         };
         if ($user->isAdmin() || $user->role === 'recepcion') {
             $metrics['Pacientes · total histórico'] = Patient::count();
+            $metrics['Profesionales activos'] = \App\Models\Professional::where('is_active', true)->count();
         }
         if ($user->canAccessModule('citas')) {
             $appointments = AppointmentRequest::visibleTo($user);
