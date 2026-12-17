@@ -57,6 +57,8 @@ class ReportsTest extends TestCase
         $this->get('/admin/reportes?estado=inactive')->assertSee('No hay registros');
         $this->getJson('/admin/reportes?desde=2026-10-31&hasta=2026-01-01')->assertUnprocessable();
         $this->getJson('/admin/reportes?estado=otro')->assertUnprocessable();
+        $this->getJson('/admin/reportes?desde=2025-01-01&hasta=2026-01-01')->assertUnprocessable();
+        $this->get('/admin/reportes?desde='.today()->toDateString().'&hasta='.today()->toDateString())->assertViewHas('rows', fn ($rows) => $rows->sum(3) === 1);
         $pdf = $this->get('/admin/reportes/exportar/pdf')->assertOk()->assertDownload();
         $this->assertStringStartsWith('%PDF', $pdf->getContent());
         $excel = $this->get('/admin/reportes/exportar/xlsx')->assertOk()->assertDownload();

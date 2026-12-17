@@ -26,7 +26,7 @@
 
     @if($canAppointments)
     <div class="mt-6 grid gap-6 xl:grid-cols-3">
-        <div class="card p-6 xl:col-span-2">
+        <div class="card min-w-0 p-6 xl:col-span-2">
             <div class="flex items-center justify-between"><div><h2 class="font-display font-semibold">Solicitudes de cita</h2><p class="text-xs text-muted">Últimas 8 semanas · por fecha de recepción</p></div></div>
             <div class="mt-6 h-72"><canvas id="chart-weekly" aria-label="Gráfico de solicitudes recibidas y confirmadas por semana" role="img"></canvas></div>
         </div>
@@ -64,7 +64,7 @@
         <div class="space-y-6">
             <div class="card p-6">
                 <h2 class="font-display font-semibold">Contenido publicado</h2><p class="text-xs text-muted">Datos reales de la base de datos</p>
-                <ul class="mt-4 grid grid-cols-2 gap-3">
+                <ul class="mt-4 grid grid-cols-2 gap-3 break-words">
                     @foreach($content as $label => $v)<li class="rounded-2xl bg-page p-4"><p class="font-display text-2xl font-semibold">{{ $v }}</p><p class="text-xs text-muted">{{ $label }}</p></li>@endforeach
                 </ul>
             </div>

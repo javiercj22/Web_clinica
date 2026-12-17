@@ -23,13 +23,13 @@ class DocumentController extends Controller
         $account = Auth::guard('patient')->user();
         $patientId = $item->order->patient_id;
         $doc = $item->currentDocument;
-        abort_unless(in_array($patientId, $account->accessiblePatientIds(), true) && $item->status === 'published' && $doc, 404);
+        abort_unless(in_array($patientId, $account->accessiblePatientIds(), true) && $item->status === 'published' && $item->validated_at && $item->published_at && $doc, 404);
 
         $action = $mode === 'descargar' ? 'download' : 'view';
         DocumentAccessLog::log($doc, $action, $patientId, null, $account->id);
         AuditLog::recordPortal($action === 'download' ? 'downloaded' : 'viewed', $item->order, $item->order->code.' · '.$item->exam->code.' v'.$doc->version.' (portal)', $account->id, $patientId);
 
-        return DocumentStore::response($doc->path, 'application/pdf', $doc->downloadName(), $action === 'view');
+        return DocumentStore::response($doc->path, 'application/pdf', $doc->downloadName(), $action === 'view', $doc->sha256);
     }
 
     public function document(Request $request, PatientDocument $document, string $mode)
@@ -39,8 +39,8 @@ class DocumentController extends Controller
 
         $action = $mode === 'descargar' ? 'download' : 'view';
         DocumentAccessLog::log($document, $action, $document->patient_id, null, $account->id);
-        AuditLog::recordPortal($action === 'download' ? 'downloaded' : 'viewed', $document, $document->title.' (portal)', $account->id, $document->patient_id);
+        AuditLog::recordPortal($action === 'download' ? 'downloaded' : 'viewed', $document, 'Documento #'.$document->id.' (portal)', $account->id, $document->patient_id);
 
-        return DocumentStore::response($document->path, $document->mime, $document->original_name, $action === 'view');
+        return DocumentStore::response($document->path, $document->mime, $document->original_name, $action === 'view', $document->sha256);
     }
 }

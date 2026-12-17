@@ -21,8 +21,8 @@ class DocumentController extends Controller
 
         $action = $mode === 'descargar' ? 'download' : 'view';
         DocumentAccessLog::log($document, $action, $document->patient_id, $user->id);
-        AuditLog::record($action === 'download' ? 'downloaded' : 'viewed', $document, $document->title);
+        AuditLog::record($action === 'download' ? 'downloaded' : 'viewed', $document, 'Documento #'.$document->id);
 
-        return DocumentStore::response($document->path, $document->mime, $document->original_name, $action === 'view');
+        return DocumentStore::response($document->path, $document->mime, $document->original_name, $action === 'view', $document->sha256);
     }
 }

@@ -1,6 +1,8 @@
 <?php
 
 return [
+    'backup_password' => env('CLINIC_BACKUP_PASSWORD'),
+
     // Verificación en dos pasos obligatoria para los roles marcados con 'two_factor' => true en config/admin.php.
     // Sólo debe desactivarse en desarrollo local o en pruebas automatizadas.
     'two_factor' => [

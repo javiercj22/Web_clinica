@@ -17,11 +17,11 @@
     <div class="grid gap-4 xl:grid-cols-3">
         <div class="card min-w-0 p-5 {{ $specialties->count() ? 'xl:col-span-2' : 'xl:col-span-3' }}">
             <h3 class="font-display font-semibold">Evolución mensual</h3>
-            <div class="mt-3 space-y-3">
+            <div class="mt-3 space-y-3 overflow-x-auto">
                 @php($peak = max(1,collect($series)->max(fn($values)=>$values->max())))
                 @foreach($series as $label=>$values)
                     <p class="text-xs font-medium">{{ $label }}</p>
-                    <div class="flex items-end gap-1 text-center text-xs">
+                    <div class="flex items-end gap-1 text-center text-xs" style="min-width:{{ $months*42 }}px">
                         @foreach($values as $month=>$total)
                             <div class="min-w-0 flex-1"><strong>{{ $total }}</strong>
                                 <div class="mx-auto my-1 max-w-12 rounded-t bg-accent" style="height:{{ max(1,round($total*54/$peak)) }}px"></div>

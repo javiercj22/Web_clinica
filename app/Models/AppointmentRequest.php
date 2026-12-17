@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Support\Notifier;
+use App\Support\PatientNotifier;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -22,7 +24,6 @@ class AppointmentRequest extends Model
 
     /** Estados que ocupan un horario. */
     public const BLOCKING = ['pending', 'confirmed', 'rescheduled'];
-
 
     protected $fillable = ['patient_id', 'reference', 'specialty_id', 'service_id', 'professional_id', 'preferred_date', 'preferred_time', 'patient_name', 'patient_phone', 'patient_email', 'consent_at', 'status', 'handled_at', 'handled_by'];
 
@@ -95,6 +96,11 @@ class AppointmentRequest extends Model
             ->lockForUpdate()->exists();
     }
 
+    public function reminderSlot(): string
+    {
+        return $this->patient_id.'-'.$this->preferred_date->toDateString().'-'.$this->preferred_time;
+    }
+
     public static function newReference(): string
     {
         do {
@@ -115,7 +121,7 @@ class AppointmentRequest extends Model
             $this->history()->create(['user_id' => $userId, 'from_status' => $from, 'to_status' => $to, 'detail' => $detail]);
             AuditLog::record('status:'.$to, $this, $this->reference, $userId);
         });
-        \App\Support\Notifier::appointmentStatus($this, $to);
-        \App\Support\PatientNotifier::appointmentChanged($this, $to);
+        Notifier::appointmentStatus($this, $to);
+        PatientNotifier::appointmentChanged($this, $to);
     }
 }

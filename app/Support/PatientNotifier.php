@@ -68,7 +68,11 @@ class PatientNotifier
     public static function appointmentReminder(AppointmentRequest $a): bool
     {
         if ($a->patient) {
-            return self::send($a->patient, new PortalNotice('reminder', 'Recordatorio de tu cita', 'Tienes una cita programada para mañana ('.$a->preferred_date->format('d/m/Y').' a las '.$a->preferred_time.'). Código '.$a->reference.'.', route('portal.appointments')));
+            $notice = new PortalNotice('reminder', 'Recordatorio de tu cita', 'Cita programada el '.$a->preferred_date->format('d/m/Y').' a las '.$a->preferred_time.'. Código '.$a->reference.'.', route('portal.appointments'));
+            $notice->appointmentId = $a->id;
+            $notice->appointmentSlot = $a->reminderSlot();
+
+            return self::send($a->patient, $notice);
         }
 
         return false;

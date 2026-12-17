@@ -37,7 +37,9 @@ class DocumentStore
         }
         $ext = ['application/pdf' => 'pdf', 'image/jpeg' => 'jpg', 'image/png' => 'png'][$mime];
         $path = trim($folder, '/').'/'.now()->format('Y/m').'/'.Str::uuid().'.'.$ext;
-        Storage::disk(config('security.documents.disk', 'local'))->put($path, $bytes);
+        if (! Storage::disk(config('security.documents.disk', 'local'))->put($path, $bytes)) {
+            throw ValidationException::withMessages([$field => 'No se pudo guardar el archivo privado. Vuelve a intentarlo.']);
+        }
 
         return [
             'path' => $path,
@@ -133,12 +135,15 @@ class DocumentStore
     }
 
     /** Respuesta segura para ver (inline) o descargar un documento privado. */
-    public static function response(string $path, string $mime, string $downloadName, bool $inline)
+    public static function response(string $path, string $mime, string $downloadName, bool $inline, string $sha256)
     {
         $disk = Storage::disk(config('security.documents.disk', 'local'));
         abort_unless($disk->exists($path), 404);
 
-        return response($disk->get($path), 200, [
+        $bytes = $disk->get($path);
+        abort_unless(is_string($bytes) && hash_equals($sha256, hash('sha256', $bytes)), 409, 'No se pudo verificar la integridad del documento.');
+
+        return response($bytes, 200, [
             'Content-Type' => $mime,
             'Content-Disposition' => ($inline ? 'inline' : 'attachment').'; filename="'.addcslashes(Str::ascii($downloadName), '"\\').'"',
             'Cache-Control' => 'no-store, private, max-age=0',

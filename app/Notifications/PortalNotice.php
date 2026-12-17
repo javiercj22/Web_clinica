@@ -3,7 +3,9 @@
 namespace App\Notifications;
 
 use App\Mail\NoticeMail;
+use App\Models\AppointmentRequest;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldBeEncrypted;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Notification;
 
@@ -12,7 +14,7 @@ use Illuminate\Notifications\Notification;
  * NUNCA incluye diagnósticos, resultados ni datos clínicos: sólo informa que hay novedades en el portal.
  * Canales extensibles: para WhatsApp bastará con un canal autorizado que reciba el mismo texto genérico.
  */
-class PortalNotice extends Notification implements ShouldQueue
+class PortalNotice extends Notification implements ShouldBeEncrypted, ShouldQueue
 {
     use Queueable;
 
@@ -30,8 +32,21 @@ class PortalNotice extends Notification implements ShouldQueue
 
     public ?int $subjectPatientId = null;
 
+    public ?int $appointmentId = null;
+
+    public ?string $appointmentSlot = null;
+
     public function shouldSend(object $notifiable, string $channel): bool
     {
+        if ($this->kind === 'reminder') {
+            $appointment = AppointmentRequest::where('patient_id', $this->subjectPatientId)
+                ->whereIn('status', ['confirmed', 'rescheduled'])->find($this->appointmentId);
+            if (! $appointment || ! $appointment->preferred_date->isTomorrow() ||
+                $appointment->reminderSlot() !== $this->appointmentSlot) {
+                return false;
+            }
+        }
+
         return $notifiable->isUsable()
             && in_array($this->subjectPatientId, $notifiable->accessiblePatientIds(), true)
             && ($channel !== 'mail' || ($notifiable->email && $notifiable->email_verified_at));

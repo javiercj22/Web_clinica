@@ -139,7 +139,7 @@ class PatientShow extends Component
             'patient_id' => $p->id, 'title' => trim($this->doc['title']), 'category' => $this->doc['category'],
             'visible_to_patient' => (bool) $this->doc['visible_to_patient'], 'uploaded_by' => auth()->id(),
         ]);
-        AuditLog::record('document_uploaded', $d, $d->title);
+        AuditLog::record('document_uploaded', $d, 'Documento #'.$d->id);
         if ($d->visible_to_patient) {
             PatientNotifier::documentShared($p);
         }
@@ -153,7 +153,7 @@ class PatientShow extends Component
         abort_unless(auth()->user()->hasPermission('atenciones', 'update'), 403);
         $d = PatientDocument::where('patient_id', $p->id)->findOrFail($id);
         $d->update(['visible_to_patient' => ! $d->visible_to_patient]);
-        AuditLog::record('toggled', $d, $d->title.' · visible en portal='.($d->visible_to_patient ? 'sí' : 'no'));
+        AuditLog::record('toggled', $d, 'Documento #'.$d->id.' · visible en portal='.($d->visible_to_patient ? 'sí' : 'no'));
         if ($d->visible_to_patient) {
             PatientNotifier::documentShared($p);
         }

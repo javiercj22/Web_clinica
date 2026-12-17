@@ -13,6 +13,7 @@ use App\Models\LabOrderItem;
 use App\Models\Patient;
 use App\Models\Professional;
 use App\Models\User;
+use App\Support\ClinicalAccess;
 use App\Support\LabWorkflow;
 use Database\Seeders\DemoContentSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -20,6 +21,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\TestCase;
 
 class LaboratoryTest extends TestCase
@@ -78,6 +80,20 @@ class LaboratoryTest extends TestCase
         $this->assertEqualsWithDelta(12 * 60, $urgent->requested_at->diffInMinutes($urgent->due_at), 1);
     }
 
+    public function test_reports_distinguish_pending_and_published_items(): void
+    {
+        $item = $this->order()->items->firstWhere('lab_exam_id', $this->hemo->id);
+        $this->toValidation($item);
+        $this->actingAs($this->validator);
+        $this->get('/admin/reportes?tipo=pendientes')->assertOk()->assertViewHas('rows', fn ($rows) => $rows->sum(3) === 2);
+        $this->get('/admin/reportes?tipo=publicados')->assertOk()->assertSee('No hay registros');
+        LabWorkflow::validate($this->validator, $item->fresh());
+        LabWorkflow::publish($this->validator, $item->fresh());
+        $this->get('/admin/reportes?tipo=publicados')->assertOk()->assertSee($this->hemo->name)->assertDontSee($this->glucose->name);
+        $this->get('/admin/reportes?tipo=pendientes')->assertOk()->assertDontSee($this->hemo->name)->assertSee($this->glucose->name);
+        $this->get('/admin')->assertViewHas('activity', fn ($a) => $a['metrics']['Resultados disponibles'] === 1);
+    }
+
     public function test_full_workflow_with_four_eyes_validation_and_publication(): void
     {
         $item = $this->order()->items->firstWhere('lab_exam_id', $this->hemo->id);
@@ -87,9 +103,9 @@ class LaboratoryTest extends TestCase
         $this->assertSame('in_progress', $item->order->fresh()->status);
 
         // No se publica sin validación.
-        $this->assertThrows(fn () => LabWorkflow::publish($this->validator, $item->fresh()), \Symfony\Component\HttpKernel\Exception\HttpException::class);
+        $this->assertThrows(fn () => LabWorkflow::publish($this->validator, $item->fresh()), HttpException::class);
         // El laboratorio no puede validar.
-        $this->assertThrows(fn () => LabWorkflow::validate($this->lab, $item->fresh()), \Symfony\Component\HttpKernel\Exception\HttpException::class);
+        $this->assertThrows(fn () => LabWorkflow::validate($this->lab, $item->fresh()), HttpException::class);
         // Quien cargó el informe no puede validarlo aunque tuviera el permiso.
         $hybrid = User::factory()->create(['role' => 'validador']);
         LabWorkflow::uploadResult($this->lab, $item->fresh(), $this->pdf(), now()->toDateString()); // v2 por el laboratorio
@@ -107,7 +123,7 @@ class LaboratoryTest extends TestCase
     public function test_invalid_transitions_are_rejected(): void
     {
         $item = $this->order()->items->first();
-        $this->assertThrows(fn () => LabWorkflow::startProcessing($this->lab, $item), \Symfony\Component\HttpKernel\Exception\HttpException::class);
+        $this->assertThrows(fn () => LabWorkflow::startProcessing($this->lab, $item), HttpException::class);
         $this->assertThrows(fn () => LabWorkflow::uploadResult($this->lab, $item, $this->pdf(), now()->toDateString()), ValidationException::class);
         LabWorkflow::cancel($this->lab, $item, 'Solicitado por error');
         $this->assertThrows(fn () => LabWorkflow::receiveSample($this->lab, $item->order, [$item->id], 'suero'), ValidationException::class);
@@ -171,7 +187,7 @@ class LaboratoryTest extends TestCase
     {
         [$mine, $other] = Professional::take(2)->get();
         $doctor = User::factory()->create(['role' => 'medico', 'professional_id' => $mine->id]);
-        $this->assertThrows(fn () => LabWorkflow::createOrder($doctor, $this->patient, [$this->hemo->id], $other->id, null, 'normal', null), \Symfony\Component\HttpKernel\Exception\HttpException::class);
+        $this->assertThrows(fn () => LabWorkflow::createOrder($doctor, $this->patient, [$this->hemo->id], $other->id, null, 'normal', null), HttpException::class);
 
         AppointmentRequest::create(['patient_id' => $this->patient->id, 'professional_id' => $mine->id, 'reference' => 'PG-LAB02', 'specialty_id' => 1, 'preferred_date' => now()->addDay()->toDateString(), 'preferred_time' => '09:00', 'patient_name' => 'X', 'patient_phone' => '0990000000']);
         $o = LabWorkflow::createOrder($doctor, $this->patient, [$this->hemo->id], $other->id, null, 'normal', null);
@@ -218,6 +234,6 @@ class LaboratoryTest extends TestCase
         $pro = Professional::first();
         $doctor = User::factory()->create(['role' => 'medico', 'professional_id' => $pro->id]);
         LabWorkflow::createOrder(User::factory()->create(['role' => 'recepcion']), $this->patient, [$this->hemo->id], $pro->id, null, 'normal', null);
-        $this->assertFalse(\App\Support\ClinicalAccess::hasCareRelationship($doctor, $this->patient));
+        $this->assertFalse(ClinicalAccess::hasCareRelationship($doctor, $this->patient));
     }
 }

@@ -38,7 +38,9 @@ class SecurityHeaders
                 "object-src 'none'",
             ]));
         }
-        if ($request->is('admin*', 'portal*')) {
+        if ($request->is('admin*', 'portal*', 'livewire/*') || $request->hasHeader('X-Livewire')) {
+            $h->set('Referrer-Policy', 'no-referrer');
+            $h->set('X-Robots-Tag', 'noindex, nofollow');
             $h->set('Cache-Control', 'no-store, private');
         }
 

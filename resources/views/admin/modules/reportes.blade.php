@@ -1,5 +1,15 @@
 <x-layouts.admin :title="$meta['label']" :meta="$meta">
-    <nav aria-label="Tipo de reporte" class="mb-6 flex flex-wrap gap-2">
+    <form class="mb-4 flex items-end gap-2 md:hidden">
+        <label class="min-w-0 flex-1"><span class="field-label">Tipo de reporte</span>
+            <select name="tipo" class="field">
+                @foreach($types as $key=>$label)<option value="{{ $key }}" @selected($key===$type)>{{ $label }}</option>@endforeach
+            </select>
+        </label>
+        <input type="hidden" name="desde" value="{{ $from }}">
+        <input type="hidden" name="hasta" value="{{ $to }}">
+        <button class="btn-ghost">Ver</button>
+    </form>
+    <nav aria-label="Tipo de reporte" class="mb-6 hidden flex-wrap gap-2 md:flex">
         @foreach($types as $key=>$label)
             <a href="{{ route('admin.module',['module'=>'reportes','tipo'=>$key,'desde'=>$from,'hasta'=>$to]) }}"
                @if($key===$type) aria-current="page" @endif class="{{ $key===$type ? 'btn-primary' : 'btn-ghost' }} btn-sm">{{ $label }}</a>

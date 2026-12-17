@@ -26,6 +26,6 @@ class LabDocumentController extends Controller
         DocumentAccessLog::log($document, $action, $order->patient_id, $user->id);
         AuditLog::record($action === 'download' ? 'downloaded' : 'viewed', $order, $order->code.' · '.$document->item->exam->code.' v'.$document->version);
 
-        return DocumentStore::response($document->path, 'application/pdf', $document->downloadName(), $action === 'view');
+        return DocumentStore::response($document->path, 'application/pdf', $document->downloadName(), $action === 'view', $document->sha256);
     }
 }

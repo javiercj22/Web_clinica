@@ -3,6 +3,7 @@
 namespace App\Mail;
 
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldBeEncrypted;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
@@ -13,7 +14,7 @@ use Illuminate\Queue\SerializesModels;
  * Correo de aviso genérico (al centro o al paciente). Sólo transporta texto ya preparado:
  * nunca datos clínicos. Se envía en cola para no retrasar ni romper el formulario.
  */
-class NoticeMail extends Mailable implements ShouldQueue
+class NoticeMail extends Mailable implements ShouldBeEncrypted, ShouldQueue
 {
     use Queueable, SerializesModels;
 

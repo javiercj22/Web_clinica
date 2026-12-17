@@ -21,7 +21,7 @@ class ActivityReport
     {
         abort_unless($user->hasPermission('reportes'), 403);
         $types = $user->isAdmin() ? ['pacientes' => 'Pacientes registrados'] : [];
-        if ($user->hasPermission('citas')) {
+        if ($user->hasPermission('citas') && ($user->isAdmin() || $user->hasPermission('atenciones'))) {
             $types += ['citas' => 'Citas médicas', 'atenciones' => 'Atenciones cerradas', 'profesional' => 'Atenciones por profesional', 'especialidad' => 'Atenciones por especialidad'];
         }
         if ($user->hasPermission('ordenes')) {
@@ -145,6 +145,16 @@ class ActivityReport
                 $summary .= ' · '.$specialties[$id];
             }
         }
+        if (isset($filters['estado'])) {
+            $summary .= ' · '.$states[$filters['estado']];
+        }
+        // Evitar fusionar profesionales o exámenes homónimos.
+        if ($type === 'profesional') {
+            $q->groupBy('professionals.id');
+        }
+        if ($group === 'lab_exams.name') {
+            $q->groupBy('lab_exams.id');
+        }
         $rows = $q->where($date, '>=', $from)->where($date, '<', $end->toDateString())
             ->whereIn($status, isset($filters['estado']) ? [$filters['estado']] : array_keys($states))
             ->toBase()->selectRaw("substr($date,1,7) as periodo, $group as grupo, $status as estado, count(*) as total")
@@ -155,6 +165,6 @@ class ActivityReport
         }
         $headers = ['Mes', $dimension, 'Estado', 'Cantidad'];
 
-        return compact('types','type','title','states','from','to','professionals','specialties','summary','headers','rows','filters');
+        return compact('types', 'type', 'title', 'states', 'from', 'to', 'professionals', 'specialties', 'summary', 'headers', 'rows', 'filters');
     }
 }

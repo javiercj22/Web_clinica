@@ -169,11 +169,13 @@ class PortalTest extends TestCase
     {
         $acc = $this->loginAs($this->ana);
         Storage::disk('local')->put('patients/x.pdf', "%PDF-1.4\n%%EOF");
-        $base = ['patient_id' => $this->ana->id, 'title' => 'Doc demo', 'category' => 'informe', 'path' => 'patients/x.pdf', 'original_name' => 'x.pdf', 'mime' => 'application/pdf', 'size' => 10, 'sha256' => str_repeat('0', 64)];
+        $base = ['patient_id' => $this->ana->id, 'title' => 'Doc demo', 'category' => 'informe', 'path' => 'patients/x.pdf', 'original_name' => 'x.pdf', 'mime' => 'application/pdf', 'size' => 10, 'sha256' => hash('sha256', "%PDF-1.4\n%%EOF")];
         $hidden = PatientDocument::create($base + ['visible_to_patient' => false]);
         $shown = PatientDocument::create($base + ['visible_to_patient' => true]);
         $this->get(route('portal.documents.file', [$hidden, 'ver']))->assertNotFound();
-        $this->get(route('portal.documents.file', [$shown, 'ver']))->assertOk();
+        $this->get(route('portal.documents.file', [$shown, 'ver']))->assertOk()->assertHeader('Referrer-Policy', 'no-referrer');
+        Storage::disk('local')->put('patients/x.pdf', 'alterado');
+        $this->get(route('portal.documents.file', [$shown, 'descargar']))->assertStatus(409);
     }
 
     public function test_guards_are_separated(): void
@@ -202,7 +204,10 @@ class PortalTest extends TestCase
 
             return $notice->kind === 'reminder' && ! str_contains($html, '09:00') && ! str_contains($html, 'PG-TEST01');
         });
+        $first = Notification::sent($acc, PortalNotice::class)->first();
+        $this->assertTrue($first->shouldSend($acc->refresh(), 'mail'));
         $a->update(['status' => 'rescheduled', 'preferred_time' => '11:00']);
+        $this->assertFalse($first->shouldSend($acc, 'mail'));
         $this->artisan('clinic:reminders')->assertSuccessful();
         Notification::assertSentToTimes($acc, PortalNotice::class, 2);
     }

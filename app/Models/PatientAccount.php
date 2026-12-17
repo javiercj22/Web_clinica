@@ -47,7 +47,7 @@ class PatientAccount extends Authenticatable
     /** Pacientes cuya información puede consultar: el propio y los representados con verificación vigente. */
     public function accessiblePatientIds(): array
     {
-        $wards = PatientGuardian::where('guardian_patient_id', $this->patient_id)->whereNotNull('verified_at')->whereNull('revoked_at')->pluck('ward_patient_id')->all();
+        $wards = PatientGuardian::where('guardian_patient_id', $this->patient_id)->whereNotNull('verified_at')->whereNull('revoked_at')->whereHas('ward', fn ($q) => $q->where('status', 'active'))->pluck('ward_patient_id')->all();
 
         return array_values(array_unique([$this->patient_id, ...$wards]));
     }

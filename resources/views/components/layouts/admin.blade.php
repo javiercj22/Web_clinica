@@ -61,7 +61,7 @@
                 <button type="button" onclick="toggleTheme()" class="grid size-10 place-items-center rounded-xl border border-line text-muted hover:text-accent" aria-label="Cambiar tema"><span class="dark:hidden"><x-icon name="moon" :size="18" /></span><span class="hidden dark:inline"><x-icon name="sun" :size="18" /></span></button>
                 <livewire:admin.notification-bell />
                 <div x-data="{ open: false }" class="relative">
-                    <button type="button" @click="open = !open" @click.outside="open = false" class="flex items-center gap-2 rounded-xl border border-line py-1 pl-1 pr-3">
+                    <button type="button" aria-label="Menú de cuenta" :aria-expanded="open" @click="open = !open" @click.outside="open = false" class="flex items-center gap-2 rounded-xl border border-line py-1 pl-1 pr-3">
                         <span class="grid size-8 place-items-center rounded-lg bg-brand-600 text-xs font-bold text-white">{{ Str::of(auth()->user()->name)->substr(0, 1)->upper() }}</span>
                         <span class="hidden text-left text-xs sm:block"><span class="block font-semibold text-ink">{{ auth()->user()->name }}</span><span class="text-muted">{{ auth()->user()->roleLabel() }}</span></span>
                         <x-icon name="chevron-down" :size="14" class="text-muted" />
@@ -79,7 +79,7 @@
             <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div>
                     <p class="text-xs font-medium text-muted">Panel · {{ $meta['group'] ?? 'Inicio' }}</p>
-                    <h1 class="mt-1 flex items-center gap-3 text-2xl font-semibold sm:text-3xl">{{ $title }}
+                    <h1 class="mt-1 flex flex-wrap items-center gap-3 text-2xl font-semibold sm:text-3xl">{{ $title }}
                         @if($meta)
                             @if($meta['status'] === 'live')<span class="rounded-full bg-emerald-100 px-2.5 py-0.5 font-sans text-[11px] font-semibold text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-300">Funcional</span>
                             @elseif($meta['status'] === 'reserved')<span class="rounded-full bg-surface-2 px-2.5 py-0.5 font-sans text-[11px] font-semibold text-muted">Reservado · etapa futura</span>
