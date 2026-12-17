@@ -104,9 +104,8 @@ class DocumentStore
                     return null;
                 }
             }
-            if (strlen($out) > strlen($best)) {
-                $best = $out;
-            }
+            // Se analiza la salida de TODOS los intentos (completos o parciales), no sólo la más larga.
+            $best .= $out."\n";
             if (! $failed && $out !== '') {
                 break;
             }
