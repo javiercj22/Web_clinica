@@ -116,5 +116,6 @@ class AppointmentRequest extends Model
             AuditLog::record('status:'.$to, $this, $this->reference, $userId);
         });
         \App\Support\Notifier::appointmentStatus($this, $to);
+        \App\Support\PatientNotifier::appointmentChanged($this, $to);
     }
 }

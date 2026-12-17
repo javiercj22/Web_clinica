@@ -13,6 +13,7 @@
             @if($c['emergency_24h'])
                 <span class="inline-flex items-center gap-2 font-semibold text-white"><span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-rose-400 opacity-75"></span><span class="relative inline-flex size-2 rounded-full bg-rose-500"></span></span>Emergencias 24 horas</span>
             @endif
+            <a href="{{ route('portal.results') }}" class="inline-flex items-center gap-1.5 font-medium text-white transition hover:text-brand-200"><x-icon name="file-check-2" :size="14" class="text-brand-300" /> Resultados en línea</a>
             <div class="flex items-center gap-3">
                 @foreach(['instagram', 'facebook'] as $net)
                     @if($c['social'][$net])

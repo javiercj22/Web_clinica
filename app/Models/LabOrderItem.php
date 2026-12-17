@@ -55,7 +55,7 @@ class LabOrderItem extends Model
     /** Versión vigente del informe (la última no revocada ni sustituida). */
     public function currentDocument(): HasOne
     {
-        return $this->hasOne(LabResultDocument::class)->where('status', 'active')->latestOfMany('version');
+        return $this->hasOne(LabResultDocument::class)->where('lab_result_documents.status', 'active')->latestOfMany('version');
     }
 
     public function history(): HasMany

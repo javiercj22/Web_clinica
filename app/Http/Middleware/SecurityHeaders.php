@@ -38,7 +38,7 @@ class SecurityHeaders
                 "object-src 'none'",
             ]));
         }
-        if ($request->is('admin*')) {
+        if ($request->is('admin*', 'portal*')) {
             $h->set('Cache-Control', 'no-store, private');
         }
 

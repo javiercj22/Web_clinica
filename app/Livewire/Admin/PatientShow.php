@@ -87,6 +87,7 @@ class PatientShow extends Component
             'citas' => $u->hasPermission('citas', 'view') ? ['Citas', 'calendar-check'] : null,
             'clinico' => ClinicalAccess::canViewClinical($u, $patient) ? ['Historial clínico', 'file-heart'] : null,
             'laboratorio' => $u->hasPermission('ordenes', 'view') || ClinicalAccess::canViewResults($u, $patient) ? ['Laboratorio', 'flask-conical'] : null,
+            'portal' => $u->hasPermission('pacientes', 'invite') ? ['Portal y representantes', 'key-round'] : null,
             'actividad' => $u->isAdmin() ? ['Actividad', 'history'] : null,
         ]);
     }
@@ -131,6 +132,9 @@ class PatientShow extends Component
             'visible_to_patient' => (bool) $this->doc['visible_to_patient'], 'uploaded_by' => auth()->id(),
         ]);
         AuditLog::record('document_uploaded', $d, $d->title);
+        if ($d->visible_to_patient) {
+            \App\Support\PatientNotifier::documentShared($p);
+        }
         $this->reset('upload', 'doc');
         $this->dispatch('toast', message: 'Documento guardado de forma privada.');
     }
@@ -142,6 +146,93 @@ class PatientShow extends Component
         $d = PatientDocument::where('patient_id', $p->id)->findOrFail($id);
         $d->update(['visible_to_patient' => ! $d->visible_to_patient]);
         AuditLog::record('toggled', $d, $d->title.' · visible en portal='.($d->visible_to_patient ? 'sí' : 'no'));
+        if ($d->visible_to_patient) {
+            \App\Support\PatientNotifier::documentShared($p);
+        }
+    }
+
+    // ---- Portal del paciente (invitación) y representación legal ----
+
+    public string $guardianSearch = '';
+
+    public array $guardian = ['patient_id' => null, 'relationship' => 'madre', 'evidence' => ''];
+
+    private function authorizeInvite(): Patient
+    {
+        abort_unless(auth()->user()->hasPermission('pacientes', 'invite'), 403);
+
+        return $this->patient();
+    }
+
+    /**
+     * Envía (o reenvía) la invitación al portal. Requisitos: identidad verificada en persona y correo registrado.
+     * El enlace vence en 48 horas y sólo sirve junto con el documento y la fecha de nacimiento del paciente.
+     */
+    public function invitePortal(): void
+    {
+        $p = $this->authorizeInvite();
+        if (! $p->identity_verified_at || ! $p->email || $p->status !== 'active') {
+            $this->dispatch('toast', message: 'Para invitar al portal, el paciente debe estar activo, con identidad verificada y correo registrado.');
+
+            return;
+        }
+        if (\App\Models\PatientAccount::where('email', $p->email)->where('patient_id', '!=', $p->id)->exists()) {
+            $this->dispatch('toast', message: 'Ese correo ya está en uso por otra cuenta del portal.');
+
+            return;
+        }
+        $token = \Illuminate\Support\Str::random(64);
+        $account = \App\Models\PatientAccount::firstOrNew(['patient_id' => $p->id]);
+        if ($account->activated_at) {
+            $this->dispatch('toast', message: 'El paciente ya tiene su cuenta activa.');
+
+            return;
+        }
+        $account->fill(['email' => $p->email, 'activation_token_hash' => hash('sha256', $token), 'activation_expires_at' => now()->addHours(48),
+            'activation_attempts' => 0, 'invited_by' => auth()->id(), 'is_active' => true])->save();
+        \Illuminate\Support\Facades\Mail::to($p->email)->queue(new \App\Mail\NoticeMail(
+            subjectLine: 'Activa tu portal del paciente',
+            heading: 'Hola, '.preg_replace('/[^\p{L}\'-]/u', '', strtok($p->first_name, ' ')).'. Tu portal está listo',
+            lines: ['El centro habilitó tu acceso al portal del paciente, donde podrás consultar tus citas y descargar tus resultados.', 'Para activarlo necesitarás tu número de documento y tu fecha de nacimiento. El enlace vence en 48 horas.'],
+            actionText: 'Activar mi cuenta',
+            actionUrl: route('portal.activate', $token),
+            footnote: 'Si no solicitaste este acceso, ignora este mensaje y comunícate con el centro.',
+        ));
+        AuditLog::record('portal_invited', $p, 'Invitación al portal '.$p->record_number);
+        $this->dispatch('toast', message: 'Invitación enviada al correo registrado (vence en 48 horas).');
+    }
+
+    public function togglePortal(): void
+    {
+        $p = $this->authorizeInvite();
+        $account = \App\Models\PatientAccount::where('patient_id', $p->id)->firstOrFail();
+        $account->forceFill(['is_active' => ! $account->is_active, 'remember_token' => \Illuminate\Support\Str::random(60)])->save();
+        AuditLog::record('toggled', $p, 'Portal '.($account->is_active ? 'habilitado' : 'suspendido').' '.$p->record_number);
+    }
+
+    /** Registra una representación legal verificada con documentos (p. ej. partida de nacimiento, sentencia de tutela). */
+    public function addGuardian(): void
+    {
+        $p = $this->authorizeInvite();
+        $this->validate([
+            'guardian.patient_id' => ['required', 'integer', 'exists:patients,id', 'not_in:'.$p->id],
+            'guardian.relationship' => ['required', 'in:'.implode(',', array_keys(\App\Models\PatientGuardian::RELATIONSHIPS))],
+            'guardian.evidence' => ['required', 'string', 'min:5', 'max:200'],
+        ], [], ['guardian.patient_id' => 'representante', 'guardian.evidence' => 'documento de respaldo']);
+        $g = \App\Models\PatientGuardian::updateOrCreate(
+            ['guardian_patient_id' => (int) $this->guardian['patient_id'], 'ward_patient_id' => $p->id],
+            ['relationship' => $this->guardian['relationship'], 'evidence' => trim($this->guardian['evidence']), 'verified_at' => now(), 'verified_by' => auth()->id(), 'revoked_at' => null]
+        );
+        AuditLog::record('created', $p, 'Representante verificado para '.$p->record_number);
+        $this->reset('guardian', 'guardianSearch');
+        $this->dispatch('toast', message: 'Representación registrada.');
+    }
+
+    public function revokeGuardian(int $id): void
+    {
+        $p = $this->authorizeInvite();
+        \App\Models\PatientGuardian::where('ward_patient_id', $p->id)->findOrFail($id)->update(['revoked_at' => now()]);
+        AuditLog::record('updated', $p, 'Representación revocada para '.$p->record_number);
     }
 
     public function render()
@@ -168,6 +259,10 @@ class PatientShow extends Component
             'canResults' => ClinicalAccess::canViewResults($user, $patient),
             'canOrder' => $user->hasPermission('ordenes', 'create') && ($user->role !== 'medico' || ClinicalAccess::hasCareRelationship($user, $patient)),
             'canStart' => ClinicalAccess::canStartEncounter($user, $patient),
+            'portalAccount' => $this->tab === 'portal' ? \App\Models\PatientAccount::where('patient_id', $patient->id)->first() : null,
+            'guardians' => $this->tab === 'portal' ? \App\Models\PatientGuardian::where('ward_patient_id', $patient->id)->with('guardian')->latest()->get() : collect(),
+            'wards' => $this->tab === 'portal' ? \App\Models\PatientGuardian::where('guardian_patient_id', $patient->id)->whereNull('revoked_at')->with('ward')->get() : collect(),
+            'guardianMatches' => $this->tab === 'portal' && mb_strlen(trim($this->guardianSearch)) >= 2 ? Patient::search($this->guardianSearch)->whereKeyNot($patient->id)->take(5)->get() : collect(),
             'canWrite' => $user->hasPermission('atenciones', 'update'),
         ]);
     }

@@ -71,6 +71,8 @@
             @includeIf('livewire.admin.partials.patient-clinical')
         @elseif($tab === 'laboratorio')
             @includeIf('livewire.admin.partials.patient-lab')
+        @elseif($tab === 'portal')
+            @include('livewire.admin.partials.patient-portal')
         @elseif($tab === 'actividad')
             <div class="card overflow-hidden">
                 <ul class="divide-y divide-line">

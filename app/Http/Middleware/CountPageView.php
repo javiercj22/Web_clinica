@@ -26,7 +26,7 @@ class CountPageView
     public function terminate(Request $request, Response $response): void
     {
         if (! $request->isMethod('GET') || $response->getStatusCode() !== 200 || $request->ajax()
-            || $request->is('admin', 'admin/*', 'livewire/*', 'up', 'robots.txt', 'sitemap.xml')
+            || $request->is('admin', 'admin/*', 'portal', 'portal/*', 'livewire/*', 'up', 'robots.txt', 'sitemap.xml')
             || $request->user() || $request->header('DNT') === '1' || $request->header('Sec-GPC') === '1'
             || preg_match(self::BOTS, (string) $request->userAgent()) || ! str_contains((string) $response->headers->get('Content-Type'), 'text/html')) {
             return;

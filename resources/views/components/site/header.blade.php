@@ -21,6 +21,7 @@
                 <button type="button" onclick="toggleTheme()" class="grid size-10 place-items-center rounded-full border border-line text-muted transition hover:border-brand-500 hover:text-accent" aria-label="Cambiar entre modo claro y oscuro">
                     <span class="dark:hidden"><x-icon name="moon" :size="18" /></span><span class="hidden dark:inline"><x-icon name="sun" :size="18" /></span>
                 </button>
+                <a href="{{ route('portal.dashboard') }}" class="btn-ghost hidden md:inline-flex" title="Portal del paciente y resultados en línea"><x-icon name="circle-user-round" :size="16" /> <span class="hidden 2xl:inline">Portal del paciente</span><span class="2xl:hidden">Portal</span></a>
                 <a href="{{ route('appointment') }}" class="btn-primary hidden sm:inline-flex"><x-icon name="calendar-plus" :size="16" /> Agendar cita</a>
                 <button type="button" @click="open = !open" class="grid size-10 place-items-center rounded-full bg-navy text-white xl:hidden dark:bg-surface-2" :aria-expanded="open" aria-controls="mobile-menu" aria-label="Abrir menú">
                     <span x-show="!open" class="grid"><x-icon name="menu" :size="20" /></span><span x-show="open" x-cloak class="grid"><x-icon name="x" :size="20" /></span>
@@ -42,6 +43,10 @@
                 @endforeach
             </ul>
             <a href="{{ route('appointment') }}" class="btn-primary mt-8 w-full py-4 text-base"><x-icon name="calendar-plus" :size="18" /> Agendar cita</a>
+            <div class="mt-3 grid grid-cols-2 gap-3">
+                <a href="{{ route('portal.dashboard') }}" class="btn-ghost py-3"><x-icon name="circle-user-round" :size="17" /> Portal del paciente</a>
+                <a href="{{ route('portal.results') }}" class="btn-ghost py-3"><x-icon name="file-check-2" :size="17" /> Resultados en línea</a>
+            </div>
             <p class="mt-6 text-center text-xs text-muted">{{ config('clinic.name') }}</p>
         </nav>
     </div>

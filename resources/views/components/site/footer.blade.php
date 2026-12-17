@@ -26,6 +26,8 @@
                 <h3 class="font-display text-sm font-semibold text-white">Pacientes</h3>
                 <ul class="mt-4 space-y-2.5 text-sm">
                     <li><a href="{{ route('appointment') }}" class="hover:text-white">Solicitar una cita</a></li>
+                    <li><a href="{{ route('portal.dashboard') }}" class="hover:text-white">Portal del paciente</a></li>
+                    <li><a href="{{ route('portal.results') }}" class="hover:text-white">Resultados en línea</a></li>
                     <li><a href="{{ route('contact') }}#preguntas" class="hover:text-white">Preguntas frecuentes</a></li>
                     <li><a href="{{ route('privacy') }}" class="hover:text-white">Aviso de privacidad</a></li>
                 </ul>
