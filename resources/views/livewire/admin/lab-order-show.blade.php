@@ -68,7 +68,7 @@
                             @if($distinct && $current?->uploaded_by === $me)
                                 <span class="self-center text-xs text-muted">Lo cargaste tú: debe validarlo otra persona.</span>
                             @else
-                                <button type="button" wire:click="validateItem({{ $item->id }})" wire:confirm="¿Confirmas que revisaste el informe v{{ $current?->version }} y lo validas?" class="btn-navy btn-sm"><x-icon name="shield-check" :size="14" /> Validar</button>
+                                <button type="button" wire:click="validateItem({{ $item->id }}, {{ $current?->id ?? 0 }})" wire:confirm="¿Confirmas que revisaste el informe v{{ $current?->version }} y lo validas?" class="btn-navy btn-sm"><x-icon name="shield-check" :size="14" /> Validar</button>
                             @endif
                             <button type="button" wire:click="ask('rejectValidation', {{ $item->id }})" class="btn-ghost btn-sm">Devolver al laboratorio</button>
                         @endif

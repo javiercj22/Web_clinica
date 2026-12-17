@@ -201,4 +201,23 @@ class LaboratoryTest extends TestCase
         $this->get('/admin/ordenes')->assertForbidden();
         $this->get(route('admin.lab.orders.show', $o))->assertForbidden();
     }
+
+    public function test_validation_is_bound_to_the_reviewed_version(): void
+    {
+        $item = $this->order()->items->first();
+        $this->toValidation($item);
+        $reviewed = $item->fresh()->currentDocument->id;
+        LabWorkflow::uploadResult($this->lab, $item->fresh(), $this->pdf('nuevo.pdf'), now()->toDateString()); // llega otra versión
+        $this->assertThrows(fn () => LabWorkflow::validate($this->validator, $item->fresh(), $reviewed), ValidationException::class);
+        LabWorkflow::validate($this->validator, $item->fresh(), $item->fresh()->currentDocument->id);
+        $this->assertSame('validated', $item->fresh()->status);
+    }
+
+    public function test_orders_registered_by_staff_do_not_create_care_relationship(): void
+    {
+        $pro = Professional::first();
+        $doctor = User::factory()->create(['role' => 'medico', 'professional_id' => $pro->id]);
+        LabWorkflow::createOrder(User::factory()->create(['role' => 'recepcion']), $this->patient, [$this->hemo->id], $pro->id, null, 'normal', null);
+        $this->assertFalse(\App\Support\ClinicalAccess::hasCareRelationship($doctor, $this->patient));
+    }
 }

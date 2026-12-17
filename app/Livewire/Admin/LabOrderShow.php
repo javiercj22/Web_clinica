@@ -94,9 +94,9 @@ class LabOrderShow extends Component
         $this->dispatch('toast', message: 'Informe v'.$doc->version.' cargado: queda pendiente de validación.');
     }
 
-    public function validateItem(int $id): void
+    public function validateItem(int $id, int $documentId): void
     {
-        LabWorkflow::validate(auth()->user(), $this->item($id));
+        LabWorkflow::validate(auth()->user(), $this->item($id), $documentId);
         $this->dispatch('toast', message: 'Resultado validado.');
     }
 

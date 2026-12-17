@@ -157,6 +157,7 @@ class LabWorkflow
         $stored = DocumentStore::store($file, 'lab-results/'.$item->order->patient_id, DocumentStore::PDF);
 
         return DB::transaction(function () use ($user, $item, $stored, $issuedAt, $correctionReason, $isCorrection) {
+            $item = LabOrderItem::lockForUpdate()->findOrFail($item->id);
             $item->documents()->where('status', 'active')->update(['status' => 'superseded']);
             $doc = LabResultDocument::create($stored + [
                 'lab_order_item_id' => $item->id, 'version' => (int) $item->documents()->max('version') + 1, 'status' => 'active',
@@ -171,13 +172,20 @@ class LabWorkflow
         });
     }
 
-    /** Validación profesional del informe vigente. Quien lo cargó no puede validarlo (si así se configura). */
-    public static function validate(User $user, LabOrderItem $item): void
+    /**
+     * Validación profesional del informe vigente. Quien lo cargó no puede validarlo (si así se configura).
+     * $documentId es la versión que el validador revisó: si entretanto se cargó otra, no se valida.
+     */
+    public static function validate(User $user, LabOrderItem $item, ?int $documentId = null): void
     {
         self::authorize($user, 'resultados', 'validate');
-        DB::transaction(function () use ($user, $item) {
+        DB::transaction(function () use ($user, $item, $documentId) {
+            $item = LabOrderItem::lockForUpdate()->findOrFail($item->id);
             $doc = $item->currentDocument()->first();
             abort_if($item->status !== 'pending_validation' || ! $doc, 422, 'No hay un informe pendiente de validación.');
+            if ($documentId !== null && $doc->id !== $documentId) {
+                throw ValidationException::withMessages(['status' => 'Se cargó una versión nueva del informe mientras lo revisabas. Revísala antes de validar.']);
+            }
             if (config('security.lab.distinct_validator', true) && $doc->uploaded_by === $user->id) {
                 throw ValidationException::withMessages(['status' => 'Quien cargó el informe no puede validarlo: debe hacerlo otro profesional autorizado.']);
             }
@@ -204,6 +212,7 @@ class LabWorkflow
     {
         self::authorize($user, 'resultados', 'publish');
         DB::transaction(function () use ($user, $item) {
+            $item = LabOrderItem::lockForUpdate()->findOrFail($item->id);
             abort_if($item->status !== 'validated' || ! $item->validated_by || ! $item->currentDocument()->exists(), 422, 'Sólo se publican resultados validados.');
             self::move($item, 'published', $user, null, ['published_by' => $user->id, 'published_at' => now()]);
             $item->order->recomputeStatus();

@@ -26,7 +26,8 @@ class ClinicalAccess
 
         return AppointmentRequest::where('patient_id', $patient->id)->where('professional_id', $pro)->exists()
             || MedicalEncounter::where('patient_id', $patient->id)->where('professional_id', $pro)->exists()
-            || (\App\Models\LabOrder::where('patient_id', $patient->id)->where('requested_by_professional_id', $pro)->exists());
+            // Sólo cuentan las órdenes que el propio médico registró (no las cargadas por terceros a su nombre).
+            || \App\Models\LabOrder::where('patient_id', $patient->id)->where('requested_by_professional_id', $pro)->where('created_by', $user->id)->exists();
     }
 
     public static function canViewClinical(User $user, Patient $patient): bool
