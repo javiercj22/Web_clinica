@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Interoperability\Contracts\HealthRecordGateway;
 use App\Models\AuditLog;
 use App\Models\User;
-use App\Interoperability\Contracts\HealthRecordGateway;
-use App\Interoperability\Mappers\EncounterMapper;
+use App\Support\ActivityReport;
 use App\Support\ClinicalDemo;
 use Illuminate\Support\Facades\View as ViewFactory;
 use Illuminate\View\View;
@@ -29,11 +29,9 @@ class ModuleController extends Controller
     private function data(string $module): array
     {
         return match ($module) {
-            'pacientes' => ['patients' => ClinicalDemo::patients(), 'timeline' => ClinicalDemo::patientTimeline()],
-            'atenciones' => ['encounters' => ClinicalDemo::encounters()],
-            'reportes' => ['report' => ClinicalDemo::reports()],
+            'reportes' => ActivityReport::build(request()),
             'pras' => ['pras' => ClinicalDemo::pras(), 'gateway' => app(HealthRecordGateway::class), 'config' => config('interoperability.pras')],
-            'arquitectura' => ['draft' => (new EncounterMapper)->toExchangeDraft(ClinicalDemo::encounters()[0])],
+            'arquitectura' => [],
             'roles' => [
                 'roles' => config('admin.roles'),
                 'modules' => config('admin.modules'),

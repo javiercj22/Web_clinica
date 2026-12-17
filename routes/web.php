@@ -96,6 +96,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
             ->whereNumber('document')->whereIn('mode', ['ver', 'descargar'])->middleware('throttle:60,1')->name('documents.lab');
         Route::get('/documentos/paciente/{document}/{mode}', [\App\Http\Controllers\Admin\DocumentController::class, 'patientDocument'])
             ->whereNumber('document')->whereIn('mode', ['ver', 'descargar'])->middleware('throttle:60,1')->name('documents.patient');
+        Route::get('/reportes/exportar/{format}', \App\Http\Controllers\Admin\ReportExportController::class)
+            ->whereIn('format', ['pdf', 'xlsx'])->middleware('throttle:10,1')->name('reports.export');
         Route::get('/{module}', ModuleController::class)
             ->whereIn('module', array_keys(config('admin.modules')))
             ->middleware('can:module,module')

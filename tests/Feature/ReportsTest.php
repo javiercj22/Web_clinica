@@ -1,0 +1,49 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Patient;
+use App\Models\User;
+use App\Support\ActivityReport;
+use Database\Seeders\DemoContentSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class ReportsTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_roles_and_types(): void
+    {
+        $this->seed(DemoContentSeeder::class);
+        foreach (['admin' => 9, 'superadmin' => 9, 'medico' => 8, 'laboratorio' => 4, 'validador' => 4] as $role => $count) {
+            $user = User::factory()->create(compact('role'));
+            $this->actingAs($user);
+            $this->assertCount($count, ActivityReport::types($user));
+            foreach (ActivityReport::types($user) as $type => $title) {
+                $this->get('/admin/reportes?tipo='.$type)->assertOk()->assertSee($title);
+            }
+            $this->get('/admin/arquitectura')->assertStatus($role === 'superadmin' ? 200 : 403);
+        }
+        foreach (['recepcion', 'editor', 'medico', 'laboratorio'] as $role) {
+            $this->actingAs(User::factory()->create(compact('role')));
+            $this->get('/admin/reportes?tipo=pacientes')->assertForbidden();
+            $this->get('/admin/reportes/exportar/pdf?tipo=pacientes')->assertForbidden();
+        }
+    }
+
+    public function test_filters_and_exports(): void
+    {
+        $this->actingAs(User::factory()->create(['role' => 'admin']));
+        Patient::create(['id_type' => 'pasaporte', 'id_number' => 'FICTICIO01', 'first_name' => 'PruebaPrivada', 'last_name' => 'Demo', 'birth_date' => '1990-02-03', 'sex' => 'femenino']);
+        $this->get('/admin/reportes')->assertOk()->assertDontSee('PruebaPrivada')->assertSee('Excel');
+        $this->get('/admin/reportes?estado=inactive')->assertSee('No hay registros');
+        $this->getJson('/admin/reportes?desde=2026-10-31&hasta=2026-01-01')->assertUnprocessable();
+        $this->getJson('/admin/reportes?estado=otro')->assertUnprocessable();
+        $pdf = $this->get('/admin/reportes/exportar/pdf')->assertOk()->assertDownload();
+        $this->assertStringStartsWith('%PDF', $pdf->getContent());
+        $excel = $this->get('/admin/reportes/exportar/xlsx')->assertOk()->assertDownload();
+        $this->assertStringStartsWith('PK', $excel->streamedContent());
+        $this->assertDatabaseHas('audit_logs', ['action' => 'report:export']);
+    }
+}

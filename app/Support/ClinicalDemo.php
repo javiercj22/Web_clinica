@@ -99,33 +99,6 @@ class ClinicalDemo
         ];
     }
 
-    public static function reports(): array
-    {
-        return [
-            'kpis' => [
-                ['label' => 'Atenciones registradas', 'value' => '312', 'hint' => 'Periodo seleccionado · ejemplo', 'icon' => 'clipboard-plus'],
-                ['label' => 'Pacientes atendidos', 'value' => '204', 'hint' => 'Únicos · ejemplo', 'icon' => 'contact-round'],
-                ['label' => 'Promedio diario', 'value' => '10,4', 'hint' => 'Atenciones / día · ejemplo', 'icon' => 'activity'],
-                ['label' => 'Reportes pendientes', 'value' => '3', 'hint' => 'Por procesar · ejemplo', 'icon' => 'hourglass'],
-            ],
-            'monthly' => ['labels' => ['Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'], 'first' => [92, 104, 98, 121, 117, 109], 'followup' => [61, 70, 75, 82, 88, 94]],
-            'by_specialty' => ['Medicina general' => 96, 'Odontología' => 64, 'Pediatría' => 48, 'Salud de la mujer' => 37, 'Traumatología' => 29, 'Salud mental' => 21, 'Laboratorio clínico' => 17],
-            'by_professional' => collect(range(1, 6))->mapWithKeys(fn ($i) => ['Profesional '.str_pad($i, 2, '0', STR_PAD_LEFT) => [72, 58, 51, 47, 44, 40][$i - 1]])->all(),
-            'by_type' => array_combine(self::ENCOUNTER_TYPES, [118, 104, 39, 51]),
-            'pending' => [
-                ['REP-DEMO-014', 'Atenciones por especialidad', 'Noviembre 2026', 'Por procesar'],
-                ['REP-DEMO-015', 'Pacientes atendidos', 'Noviembre 2026', 'Por procesar'],
-                ['REP-DEMO-016', 'Morbilidad por CIE-10', 'Noviembre 2026', 'Requiere validación'],
-            ],
-            'history' => [
-                ['REP-DEMO-011', 'Atenciones por especialidad', 'Octubre 2026', 'Generado (local)', 'Administrador'],
-                ['REP-DEMO-012', 'Atenciones por profesional', 'Octubre 2026', 'Generado (local)', 'Administrador'],
-                ['REP-DEMO-013', 'Pacientes atendidos', 'Octubre 2026', 'Generado (local)', 'Administrador'],
-                ['REP-DEMO-008', 'Atenciones por especialidad', 'Septiembre 2026', 'Generado (local)', 'Administrador'],
-            ],
-        ];
-    }
-
     /** Datos del módulo PRAS. Nunca simulan envíos exitosos. */
     public static function pras(): array
     {
