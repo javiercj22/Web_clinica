@@ -49,6 +49,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/', DashboardController::class)->name('dashboard');
         Route::get('/pacientes/{patient}', [\App\Http\Controllers\Admin\PatientController::class, 'show'])
             ->whereNumber('patient')->middleware("can:perm,'pacientes','view'")->name('patients.show');
+        Route::get('/atenciones/nueva/{patient}', fn (\App\Models\Patient $patient) => view('admin.encounters.edit', ['patientId' => $patient->id, 'encounterId' => null, 'appointmentId' => request()->integer('cita') ?: null, 'meta' => config('admin.modules.atenciones') + ['key' => 'atenciones']]))
+            ->whereNumber('patient')->middleware("can:perm,'atenciones','create'")->name('encounters.create');
+        Route::get('/atenciones/{encounter}', fn (\App\Models\MedicalEncounter $encounter) => view('admin.encounters.edit', ['patientId' => $encounter->patient_id, 'encounterId' => $encounter->id, 'appointmentId' => null, 'meta' => config('admin.modules.atenciones') + ['key' => 'atenciones']]))
+            ->whereNumber('encounter')->middleware("can:perm,'atenciones','view'")->name('encounters.show');
+        Route::get('/documentos/paciente/{document}/{mode}', [\App\Http\Controllers\Admin\DocumentController::class, 'patientDocument'])
+            ->whereNumber('document')->whereIn('mode', ['ver', 'descargar'])->middleware('throttle:60,1')->name('documents.patient');
         Route::get('/{module}', ModuleController::class)
             ->whereIn('module', array_keys(config('admin.modules')))
             ->middleware('can:module,module')

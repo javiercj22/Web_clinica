@@ -1,5 +1,6 @@
 @php($P = \App\Models\Patient::class)
-<div>
+<div x-data="{ toast: null, t: null }" @toast.window="toast = $event.detail.message; clearTimeout(t); t = setTimeout(() => toast = null, 3000)">
+    <div x-show="toast" x-cloak x-transition class="fixed bottom-6 right-6 z-[70] flex items-center gap-3 rounded-2xl bg-navy px-5 py-3.5 text-sm text-white shadow-2xl dark:bg-surface-2" role="status" aria-live="polite"><x-icon name="circle-check" :size="18" class="text-emerald-400" /><span x-text="toast"></span></div>
     {{-- Cabecera de la ficha --}}
     <div class="card mb-6 flex flex-col gap-5 p-6 sm:flex-row sm:items-center">
         <span class="grid size-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-xl font-semibold text-white" aria-hidden="true">{{ mb_strtoupper(mb_substr($p->first_name, 0, 1).mb_substr($p->last_name, 0, 1)) }}</span>

@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\AppointmentRequest;
+use App\Models\MedicalEncounter;
 use App\Models\Patient;
 use App\Models\User;
 
@@ -18,19 +19,49 @@ class ClinicalAccess
 {
     public static function hasCareRelationship(User $user, Patient $patient): bool
     {
-        if ($user->role !== 'medico' || ! $user->professional_id) {
+        if ($user->role !== 'medico' || ! $user->professional_id || ! $user->is_active) {
             return false;
         }
         $pro = $user->professional_id;
 
         return AppointmentRequest::where('patient_id', $patient->id)->where('professional_id', $pro)->exists()
-            || (class_exists(\App\Models\MedicalEncounter::class) && \App\Models\MedicalEncounter::where('patient_id', $patient->id)->where('professional_id', $pro)->exists())
+            || MedicalEncounter::where('patient_id', $patient->id)->where('professional_id', $pro)->exists()
             || (class_exists(\App\Models\LabOrder::class) && \App\Models\LabOrder::where('patient_id', $patient->id)->where('requested_by_professional_id', $pro)->exists());
     }
 
     public static function canViewClinical(User $user, Patient $patient): bool
     {
         return $user->hasPermission('historial', 'view') && self::hasCareRelationship($user, $patient);
+    }
+
+    /** El médico puede abrir una atención nueva para cualquier paciente activo: así nace la relación asistencial. */
+    public static function canStartEncounter(User $user, Patient $patient): bool
+    {
+        return $user->hasPermission('atenciones', 'create') && $user->role === 'medico' && $user->professional_id && $patient->status === 'active';
+    }
+
+    /** Los borradores sólo los ve su autor; las atenciones cerradas, los médicos con relación asistencial. */
+    public static function canViewEncounter(User $user, MedicalEncounter $e): bool
+    {
+        if (! $user->hasPermission('atenciones', 'view')) {
+            return false;
+        }
+        if (! $e->isClosed()) {
+            return $e->author_id === $user->id;
+        }
+
+        return self::canViewClinical($user, $e->patient);
+    }
+
+    public static function canEditDraft(User $user, MedicalEncounter $e): bool
+    {
+        return ! $e->isClosed() && $e->author_id === $user->id && $user->hasPermission('atenciones', 'update');
+    }
+
+    /** Corrección de una atención cerrada: sólo el profesional que la registró, con motivo obligatorio. */
+    public static function canAmend(User $user, MedicalEncounter $e): bool
+    {
+        return $e->isClosed() && $user->hasPermission('atenciones', 'update') && $user->professional_id === $e->professional_id;
     }
 
     /** Resultados de laboratorio: personal de laboratorio y validación; médicos con relación asistencial. */
