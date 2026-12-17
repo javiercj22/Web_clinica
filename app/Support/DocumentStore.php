@@ -48,6 +48,8 @@ class DocumentStore
         ];
     }
 
+    public const INFLATE_LIMIT = 20_000_000;   // bytes descomprimidos en total (protección contra «bombas» de compresión)
+
     /**
      * Busca contenido activo en el PDF: en el texto plano, en los nombres con escapes hexadecimales (#4A → J)
      * y dentro de los flujos comprimidos (FlateDecode, incluidos los object streams). Es una defensa en
@@ -55,26 +57,62 @@ class DocumentStore
      */
     public static function pdfHasActiveContent(string $bytes): bool
     {
-        $chunks = [$bytes];
-        if (preg_match_all('/stream\r?\n(.*?)\r?\nendstream/s', $bytes, $m)) {
-            foreach (array_slice($m[1], 0, 500) as $raw) {
-                $inflated = @gzuncompress($raw);
-                if ($inflated === false) {
-                    $inflated = @gzinflate($raw);
-                }
-                if ($inflated !== false) {
-                    $chunks[] = substr($inflated, 0, 5_000_000);
-                }
-            }
+        if (self::scanForActive($bytes)) {
+            return true;
         }
-        foreach ($chunks as $chunk) {
-            $decoded = preg_replace_callback('/#([0-9A-Fa-f]{2})/', fn ($h) => chr(hexdec($h[1])), $chunk);
-            if (preg_match('#/\s*(JavaScript|JS|Launch|EmbeddedFile|EmbeddedFiles|OpenAction|AA|RichMedia|XFA|SubmitForm|ImportData|GoToR|GoToE)\b#i', $decoded)) {
+        if (! preg_match_all('/stream\r?\n(.*?)\r?\nendstream/s', $bytes, $m)) {
+            return false;
+        }
+        $budget = self::INFLATE_LIMIT;
+        foreach (array_slice($m[1], 0, 500) as $raw) {
+            $inflated = self::inflateCapped($raw, $budget);
+            if ($inflated === null) {
+                return true;   // excede el límite: se rechaza por precaución
+            }
+            if ($inflated !== '' && self::scanForActive($inflated)) {
                 return true;
             }
         }
 
         return false;
+    }
+
+    /** Descompresión incremental con tope: null si supera el presupuesto; '' si no es zlib/deflate. */
+    private static function inflateCapped(string $raw, int &$budget): ?string
+    {
+        foreach ([ZLIB_ENCODING_DEFLATE, ZLIB_ENCODING_RAW] as $encoding) {
+            $ctx = @inflate_init($encoding);
+            if (! $ctx) {
+                continue;
+            }
+            $out = '';
+            $ok = true;
+            foreach (str_split($raw, 8192) as $piece) {
+                $chunk = @inflate_add($ctx, $piece, ZLIB_SYNC_FLUSH);
+                if ($chunk === false) {
+                    $ok = false;
+                    break;
+                }
+                $out .= $chunk;
+                if (strlen($out) > $budget) {
+                    return null;
+                }
+            }
+            if ($ok && $out !== '') {
+                $budget -= strlen($out);
+
+                return $out;
+            }
+        }
+
+        return '';
+    }
+
+    private static function scanForActive(string $chunk): bool
+    {
+        $decoded = preg_replace_callback('/#([0-9A-Fa-f]{2})/', fn ($h) => chr(hexdec($h[1])), $chunk);
+
+        return (bool) preg_match('#/\s*(JavaScript|JS|Launch|EmbeddedFile|EmbeddedFiles|OpenAction|AA|RichMedia|XFA|SubmitForm|ImportData|GoToR|GoToE)\b#i', (string) $decoded);
     }
 
     /** Tipo real por los primeros bytes (firma del archivo). */
