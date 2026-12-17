@@ -57,6 +57,7 @@ class DashboardController extends Controller
         $visitTrend = $visitsPrev > 0 ? (int) round(($visits30 - $visitsPrev) / $visitsPrev * 100) : null;
 
         return view('admin.dashboard', [
+            'doctor' => \App\Support\DoctorDashboard::for($user),
             'activity' => $activity,
             'canAppointments' => $canAppointments,
             'content' => [

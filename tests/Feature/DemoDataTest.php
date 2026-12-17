@@ -43,4 +43,19 @@ class DemoDataTest extends TestCase
             ->post(route('portal.login.store'), ['email' => $acc->email, 'password' => 'Clave12345ab'])
             ->assertRedirect(route('portal.dashboard'));
     }
+
+    public function test_doctor_dashboard_is_personalized_and_scoped(): void
+    {
+        $this->seed(DemoClinicalSeeder::class);
+        $doctor = User::where('email', 'demo.medico@centromedicopg.test')->first();
+        $this->actingAs($doctor)->get('/admin')->assertOk()
+            ->assertSee('Dr. Andrés Demo Salazar')->assertSee('Mi agenda de hoy')->assertSee('16:00')->assertSee('Iniciar atención');
+
+        // Otro médico no ve la agenda ajena.
+        $other = User::factory()->create(['role' => 'medico', 'name' => 'Dra. Otra Demo', 'professional_id' => \App\Models\Professional::where('id', '!=', $doctor->professional_id)->value('id')]);
+        $this->actingAs($other)->get('/admin')->assertOk()->assertSee('Dra. Otra Demo')->assertDontSee('PG-DEMOHOY')->assertSee('Hoy no tienes citas programadas');
+
+        // Otros roles no ven el bloque del médico.
+        $this->actingAs(User::factory()->create(['role' => 'recepcion']))->get('/admin')->assertOk()->assertDontSee('Mi agenda de hoy');
+    }
 }

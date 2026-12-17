@@ -10,6 +10,8 @@ Formato: versiones por etapa de desarrollo. Todos los datos usados en pruebas y 
 - Cuentas de demostración por rol (médico, laboratorio, validación, recepción); sólo pueden iniciar sesión
   si se define `DEMO_STAFF_PASSWORD` en `.env`. El seeder no se ejecuta en producción.
 - Dashboard: indicador «Profesionales activos» y período «Mes actual».
+- Inicio personalizado del médico: saludo con su nombre, agenda del día con «Iniciar atención»,
+  próxima cita, borradores, controles programados y resultados recientes de sus pacientes.
 - Corrección: al ingresar al portal ya no se redirige a una página del panel guardada en la sesión.
 - Corrección: el administrador inicial del seeder se crea como superadministrador.
 

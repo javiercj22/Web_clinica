@@ -5,6 +5,10 @@
         @if(auth()->user()->hasPermission('especialidades','create'))<a href="{{ route('admin.module','especialidades') }}" class="btn-ghost btn-sm">Nueva especialidad</a>@endif
     </x-slot:actions>
 
+    @if($doctor)
+        @include('admin.partials.doctor-home', $doctor)
+    @endif
+
     @if($activity['metrics'])
         @include('admin.partials.activity', $activity)
     @endif

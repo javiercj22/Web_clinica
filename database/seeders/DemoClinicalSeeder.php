@@ -63,7 +63,7 @@ class DemoClinicalSeeder extends Seeder
         );
 
         return [
-            'medico' => $make('medico', 'Médico de demostración', ['professional_id' => $pro->id]),
+            'medico' => $make('medico', 'Dr. Andrés Demo Salazar', ['professional_id' => $pro->id]),
             'laboratorio' => $make('laboratorio', 'Laboratorio de demostración'),
             'validador' => $make('validador', 'Validación de demostración'),
             'recepcion' => $make('recepcion', 'Recepción de demostración'),
