@@ -77,35 +77,42 @@ class DocumentStore
         return false;
     }
 
-    /** Descompresión incremental con tope: null si supera el presupuesto; '' si no es zlib/deflate. */
+    /**
+     * Descompresión incremental con tope global. Devuelve null si se supera el presupuesto (se rechaza),
+     * o lo descomprimido (también la parte obtenida antes de un error, que igualmente se analiza).
+     * El presupuesto se descuenta en cada bloque, incluidos los intentos fallidos.
+     */
     private static function inflateCapped(string $raw, int &$budget): ?string
     {
+        $best = '';
         foreach ([ZLIB_ENCODING_DEFLATE, ZLIB_ENCODING_RAW] as $encoding) {
             $ctx = @inflate_init($encoding);
             if (! $ctx) {
                 continue;
             }
             $out = '';
-            $ok = true;
+            $failed = false;
             foreach (str_split($raw, 8192) as $piece) {
                 $chunk = @inflate_add($ctx, $piece, ZLIB_SYNC_FLUSH);
                 if ($chunk === false) {
-                    $ok = false;
+                    $failed = true;
                     break;
                 }
                 $out .= $chunk;
-                if (strlen($out) > $budget) {
+                $budget -= strlen($chunk);
+                if ($budget < 0) {
                     return null;
                 }
             }
-            if ($ok && $out !== '') {
-                $budget -= strlen($out);
-
-                return $out;
+            if (strlen($out) > strlen($best)) {
+                $best = $out;
+            }
+            if (! $failed && $out !== '') {
+                break;
             }
         }
 
-        return '';
+        return $best;
     }
 
     private static function scanForActive(string $chunk): bool

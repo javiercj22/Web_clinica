@@ -202,6 +202,9 @@ class ClinicalTest extends TestCase
         // Bomba de compresión: se rechaza sin agotar la memoria.
         $bomb = gzcompress(str_repeat('A', \App\Support\DocumentStore::INFLATE_LIMIT + 1024), 9);
         $this->assertTrue(\App\Support\DocumentStore::pdfHasActiveContent("%PDF-1.7\n4 0 obj << /Filter /FlateDecode >>\nstream\n".$bomb."\nendstream"));
+        // Flujo truncado/corrupto tras el código activo: se analiza lo descomprimido antes del error.
+        $truncated = substr(gzcompress('<< /S /JavaScript /JS (x) >>'.str_repeat('B', 5000)), 0, -40).'XXXX';
+        $this->assertTrue(\App\Support\DocumentStore::pdfHasActiveContent("%PDF-1.7\nstream\n".$truncated."\nendstream"));
         $this->assertFalse(\App\Support\DocumentStore::pdfHasActiveContent("%PDF-1.7\n3 0 obj << /Type /Page /Annots [<< /A << /S /URI /URI (https://ejemplo.test) >> >>] >> endobj"));
     }
 }
