@@ -92,7 +92,7 @@ class DocumentStore
             }
             $out = '';
             $failed = false;
-            foreach (str_split($raw, 8192) as $piece) {
+            foreach (str_split($raw, 1024) as $piece) {
                 $chunk = @inflate_add($ctx, $piece, ZLIB_SYNC_FLUSH);
                 if ($chunk === false) {
                     $failed = true;
