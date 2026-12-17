@@ -1,9 +1,13 @@
 <?php
 
 use App\Models\AppointmentRequest;
-use App\Models\ContactMessage;
 use App\Models\AuditLog;
+use App\Models\ContactMessage;
+use App\Support\PatientNotifier;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Facades\Schedule;
 
 /*
@@ -38,7 +42,7 @@ Schedule::command('clinic:purge-personal-data')->dailyAt('03:15');
 */
 Artisan::command('clinic:backup {--keep=14 : Copias a conservar}', function () {
     $dir = storage_path('app/private/backups');
-    \Illuminate\Support\Facades\File::ensureDirectoryExists($dir);
+    File::ensureDirectoryExists($dir);
     $stamp = now()->format('Y-m-d_His');
     $driver = config('database.default');
     $conn = config("database.connections.$driver");
@@ -46,9 +50,9 @@ Artisan::command('clinic:backup {--keep=14 : Copias a conservar}', function () {
 
     if ($conn['driver'] === 'sqlite') {
         // VACUUM INTO crea una copia coherente aunque la base esté en uso.
-        \Illuminate\Support\Facades\DB::statement('VACUUM INTO '.\Illuminate\Support\Facades\DB::getPdo()->quote($dump));
+        DB::statement('VACUUM INTO '.DB::getPdo()->quote($dump));
     } elseif (in_array($conn['driver'], ['mysql', 'mariadb'], true)) {
-        $r = \Illuminate\Support\Facades\Process::env(['MYSQL_PWD' => (string) $conn['password']])->run([
+        $r = Process::env(['MYSQL_PWD' => (string) $conn['password']])->run([
             'mysqldump', '--single-transaction', '--no-tablespaces', '-h', $conn['host'], '-P', (string) $conn['port'], '-u', $conn['username'], $conn['database'], '--result-file='.$dump,
         ]);
         if (! $r->successful()) {
@@ -67,7 +71,7 @@ Artisan::command('clinic:backup {--keep=14 : Copias a conservar}', function () {
     $zip->open($zipPath, ZipArchive::CREATE);
     $zip->addFile($dump, basename($dump));
     $uploads = storage_path('app/public');
-    foreach (\Illuminate\Support\Facades\File::allFiles($uploads) as $file) {
+    foreach (File::allFiles($uploads) as $file) {
         $zip->addFile($file->getPathname(), 'uploads/'.str_replace('\\', '/', $file->getRelativePathname()));
     }
     $zip->close();
@@ -80,3 +84,30 @@ Artisan::command('clinic:backup {--keep=14 : Copias a conservar}', function () {
 })->purpose('Crea una copia de seguridad de la base de datos y las imágenes subidas');
 
 Schedule::command('clinic:backup')->dailyAt('02:30');
+
+Artisan::command('clinic:reminders', function () {
+    $tomorrow = today()->addDay()->toDateString();
+    $count = 0;
+    $eligible = AppointmentRequest::where('preferred_date', '>=', $tomorrow)
+        ->where('preferred_date', '<', today()->addDays(2)->toDateString())
+        ->whereIn('status', ['confirmed', 'rescheduled'])->whereNotNull('patient_id');
+    foreach ((clone $eligible)->select('id')->lazyById() as $row) {
+        $count += DB::transaction(function () use ($eligible, $row) {
+            $a = (clone $eligible)->lockForUpdate()->find($row->id);
+            if (! $a) {
+                return 0;
+            }
+            $slot = $a->patient_id.'-'.$a->preferred_date->toDateString().'-'.$a->preferred_time;
+            if ($a->reminded_slot === $slot || ! PatientNotifier::appointmentReminder($a)) {
+                return 0;
+            }
+            $a->forceFill(['reminded_slot' => $slot])->save();
+            AuditLog::record('appointment:reminder', $a, 'Recordatorio encolado');
+
+            return 1;
+        });
+    }
+    $this->info("Recordatorios encolados: {$count}");
+})->purpose('Avisa a las cuentas activas de las citas de mañana');
+
+Schedule::command('clinic:reminders')->hourly()->between('08:00', '19:00')->withoutOverlapping(30);

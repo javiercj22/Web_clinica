@@ -9,7 +9,9 @@ use App\Models\Post;
 use App\Models\Professional;
 use App\Models\Promotion;
 use App\Models\Specialty;
+use App\Support\DashboardActivity;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -20,6 +22,8 @@ class DashboardController extends Controller
         $user = auth()->user();
         $canAppointments = $user->canAccessModule('citas');
         $canMessages = $user->canAccessModule('mensajes');
+        $months = (int) (request()->validate(['meses' => 'sometimes|integer|in:3,6,12'])['meses'] ?? 6);
+        $activity = DashboardActivity::forUser($user, $months);
         $last30 = AppointmentRequest::visibleTo($user)->where('created_at', '>=', $now->subDays(30));
         $prev30 = AppointmentRequest::visibleTo($user)->whereBetween('created_at', [$now->subDays(60), $now->subDays(30)])->count();
         $current30 = (clone $last30)->count();
@@ -27,11 +31,13 @@ class DashboardController extends Controller
 
         // Últimas 8 semanas (lunes a domingo)
         $weeks = collect(range(7, 0))->map(fn ($i) => $now->startOfWeek()->subWeeks($i));
-        $rows = AppointmentRequest::visibleTo($user)->where('created_at', '>=', $weeks->first())->get(['created_at', 'status']);
+        $days = AppointmentRequest::visibleTo($user)->where('created_at', '>=', $weeks->first())
+            ->selectRaw("substr(created_at,1,10) as day, count(*) as total, sum(case when status='confirmed' then 1 else 0 end) as confirmed")
+            ->groupBy('day')->get()->groupBy(fn ($row) => CarbonImmutable::parse($row->day)->startOfWeek()->toDateString());
         $weekly = [
             'labels' => $weeks->map(fn ($w) => $w->isoFormat('D MMM'))->all(),
-            'requests' => $weeks->map(fn ($w) => $rows->filter(fn ($r) => $r->created_at->between($w, $w->endOfWeek()))->count())->all(),
-            'confirmed' => $weeks->map(fn ($w) => $rows->filter(fn ($r) => $r->status === 'confirmed' && $r->created_at->between($w, $w->endOfWeek()))->count())->all(),
+            'requests' => $weeks->map(fn ($w) => $days->get($w->toDateString(), collect())->sum('total'))->all(),
+            'confirmed' => $weeks->map(fn ($w) => $days->get($w->toDateString(), collect())->sum('confirmed'))->all(),
         ];
 
         $trend = $prev30 > 0 ? (int) round(($current30 - $prev30) / $prev30 * 100) : null;
@@ -45,16 +51,17 @@ class DashboardController extends Controller
         }
 
         // Visitas anónimas (sin cookies): últimos 30 días frente a los 30 anteriores.
-        $views = fn ($from, $to) => (int) \Illuminate\Support\Facades\DB::table('page_views')->whereBetween('day', [$from->toDateString(), $to->toDateString()])->sum('views');
+        $views = fn ($from, $to) => (int) DB::table('page_views')->whereBetween('day', [$from->toDateString(), $to->toDateString()])->sum('views');
         $visits30 = $views($now->subDays(29), $now);
         $visitsPrev = $views($now->subDays(59), $now->subDays(30));
         $visitTrend = $visitsPrev > 0 ? (int) round(($visits30 - $visitsPrev) / $visitsPrev * 100) : null;
 
         return view('admin.dashboard', [
+            'activity' => $activity,
             'canAppointments' => $canAppointments,
             'content' => [
                 'Especialidades' => Specialty::where('is_active', true)->count(),
-                'Profesionales' => Professional::where('is_active', true)->count(),
+                'Profesionales activos' => Professional::where('is_active', true)->count(),
                 'Promociones vigentes' => Promotion::current()->count(),
                 'Artículos publicados' => Post::published()->count(),
             ],

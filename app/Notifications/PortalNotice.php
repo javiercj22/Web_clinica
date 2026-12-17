@@ -28,6 +28,15 @@ class PortalNotice extends Notification implements ShouldQueue
         $this->afterCommit();
     }
 
+    public ?int $subjectPatientId = null;
+
+    public function shouldSend(object $notifiable, string $channel): bool
+    {
+        return $notifiable->isUsable()
+            && in_array($this->subjectPatientId, $notifiable->accessiblePatientIds(), true)
+            && ($channel !== 'mail' || ($notifiable->email && $notifiable->email_verified_at));
+    }
+
     public function via(object $notifiable): array
     {
         $channels = ['database'];
@@ -46,11 +55,11 @@ class PortalNotice extends Notification implements ShouldQueue
     public function toMail(object $notifiable): NoticeMail
     {
         return (new NoticeMail(
-            subjectLine: $this->title,
-            heading: $this->title,
-            lines: [$this->message, 'Por tu privacidad, los detalles sólo están disponibles dentro de tu portal del paciente.'],
+            subjectLine: 'Novedades en tu portal privado',
+            heading: 'Tienes información disponible',
+            lines: ['Ingresa a tu portal privado para consultar las novedades.'],
             actionText: 'Ingresar al portal',
-            actionUrl: $this->url ?? route('portal.dashboard'),
+            actionUrl: route('portal.dashboard'),
         ))->to($notifiable->email);
     }
 }

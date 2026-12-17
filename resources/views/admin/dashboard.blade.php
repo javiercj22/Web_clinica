@@ -1,16 +1,17 @@
 <x-layouts.admin title="Dashboard">
     <x-slot:actions>
-        <a href="{{ route('admin.module', 'citas') }}" class="btn-ghost btn-sm"><x-icon name="calendar-check" :size="15" /> Ver solicitudes</a>
-        <a href="{{ route('admin.module', 'especialidades') }}" class="btn-primary btn-sm"><x-icon name="plus" :size="15" /> Nueva especialidad</a>
+        @if($canAppointments)<a href="{{ route('admin.module','citas') }}" class="btn-ghost btn-sm">Ver solicitudes</a>@endif
+        @if(auth()->user()->hasPermission('reportes'))<a href="{{ route('admin.module','reportes') }}" class="btn-primary btn-sm">Ver reportes</a>@endif
+        @if(auth()->user()->hasPermission('especialidades','create'))<a href="{{ route('admin.module','especialidades') }}" class="btn-ghost btn-sm">Nueva especialidad</a>@endif
     </x-slot:actions>
 
-    <div class="mb-6 flex items-start gap-3 rounded-2xl border border-line bg-surface-2/60 px-5 py-4 text-sm">
-        <x-icon name="database" :size="18" class="mt-0.5 text-accent" />
-        <p><strong>Indicadores reales.</strong> Citas y mensajes provienen de los formularios del sitio. Las visitas se cuentan de forma anónima, sin cookies ni direcciones IP, y excluyen robots y personal del centro.</p>
-    </div>
+    @if($activity['metrics'])
+        @include('admin.partials.activity', $activity)
+    @endif
 
     <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         @foreach($stats['kpis'] as $k)
+            @continue($k['value']==='—')
             <a @isset($k['href']) href="{{ $k['href'] }}" @endisset @class(['card block p-5', 'transition hover:-translate-y-0.5 hover:shadow-lg' => isset($k['href'])])>
                 <div class="flex items-start justify-between">
                     <span class="grid size-11 place-items-center rounded-2xl bg-surface-2 text-accent"><x-icon :name="$k['icon']" :size="20" /></span>
@@ -23,6 +24,7 @@
         @endforeach
     </div>
 
+    @if($canAppointments)
     <div class="mt-6 grid gap-6 xl:grid-cols-3">
         <div class="card p-6 xl:col-span-2">
             <div class="flex items-center justify-between"><div><h2 class="font-display font-semibold">Solicitudes de cita</h2><p class="text-xs text-muted">Últimas 8 semanas · por fecha de recepción</p></div></div>
@@ -40,7 +42,9 @@
         </div>
     </div>
 
+    @endif
     <div class="mt-6 grid gap-6 xl:grid-cols-3">
+        @if($canAppointments)
         <div class="card overflow-hidden xl:col-span-2">
             <div class="flex items-center justify-between p-6 pb-4"><h2 class="font-display font-semibold">Solicitudes recientes</h2>@if($canAppointments)<a href="{{ route('admin.module', 'citas') }}" class="text-sm font-medium text-accent">Ver todas</a>@endif</div>
             <div class="overflow-x-auto">
@@ -56,6 +60,7 @@
                 </table>
             </div>
         </div>
+        @endif
         <div class="space-y-6">
             <div class="card p-6">
                 <h2 class="font-display font-semibold">Contenido publicado</h2><p class="text-xs text-muted">Datos reales de la base de datos</p>
@@ -63,6 +68,7 @@
                     @foreach($content as $label => $v)<li class="rounded-2xl bg-page p-4"><p class="font-display text-2xl font-semibold">{{ $v }}</p><p class="text-xs text-muted">{{ $label }}</p></li>@endforeach
                 </ul>
             </div>
+            @if($canAppointments)
             <div class="card p-6">
                 <h2 class="font-display font-semibold">Especialidades más solicitadas</h2><p class="text-xs text-muted">Últimos 90 días</p>
                 <ul class="mt-4 space-y-3">
@@ -74,9 +80,11 @@
                     @endforelse
                 </ul>
             </div>
+            @endif
         </div>
     </div>
 
+    @if($canAppointments)
     @push('scripts')
     <script type="module">
         const Chart = await window.loadCharts();
@@ -103,4 +111,5 @@
         window.addEventListener('theme-changed', draw);
     </script>
     @endpush
+    @endif
 </x-layouts.admin>

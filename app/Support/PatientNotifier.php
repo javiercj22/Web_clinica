@@ -22,18 +22,26 @@ class PatientNotifier
     {
         $ids = PatientGuardian::where('ward_patient_id', $patient->id)->whereNotNull('verified_at')->whereNull('revoked_at')->pluck('guardian_patient_id')->push($patient->id);
 
-        return PatientAccount::whereIn('patient_id', $ids)->where('is_active', true)->whereNotNull('activated_at')->get();
+        return PatientAccount::whereIn('patient_id', $ids)->where('is_active', true)->whereNotNull('activated_at')->whereHas('patient', fn ($q) => $q->where('status', 'active'))->get();
     }
 
-    private static function send(Patient $patient, PortalNotice $notice): void
+    private static function send(Patient $patient, PortalNotice $notice): bool
     {
-        try {
-            foreach (self::recipients($patient) as $account) {
-                $account->notify($notice);
-            }
-        } catch (Throwable $e) {
-            Log::warning('Aviso al portal no enviado: '.$e->getMessage());
+        if ($patient->status !== 'active') {
+            return false;
         }
+        $notice->subjectPatientId = $patient->id;
+        $sent = false;
+        foreach (self::recipients($patient) as $account) {
+            try {
+                $account->notify($notice);
+                $sent = true;
+            } catch (Throwable $e) {
+                Log::warning('Aviso al portal no encolado.', ['error' => $e::class]);
+            }
+        }
+
+        return $sent;
     }
 
     public static function resultsAvailable(Patient $patient, string $orderCode): void
@@ -53,16 +61,17 @@ class PatientNotifier
             'cancelled' => 'Tu solicitud de cita '.$a->reference.' fue cancelada.',
         ][$status] ?? null;
         if ($text) {
-            // El correo de la cita ya lo envía Notifier; aquí sólo la notificación interna del portal.
-            self::send($a->patient, new PortalNotice('appointment', 'Novedad en tus citas', $text, route('portal.appointments'), email: false));
+            self::send($a->patient, new PortalNotice('appointment', 'Novedad en tus citas', $text, route('portal.appointments')));
         }
     }
 
-    public static function appointmentReminder(AppointmentRequest $a): void
+    public static function appointmentReminder(AppointmentRequest $a): bool
     {
         if ($a->patient) {
-            self::send($a->patient, new PortalNotice('reminder', 'Recordatorio de tu cita', 'Tienes una cita programada para mañana ('.$a->preferred_date->format('d/m/Y').' a las '.$a->preferred_time.'). Código '.$a->reference.'.', route('portal.appointments')));
+            return self::send($a->patient, new PortalNotice('reminder', 'Recordatorio de tu cita', 'Tienes una cita programada para mañana ('.$a->preferred_date->format('d/m/Y').' a las '.$a->preferred_time.'). Código '.$a->reference.'.', route('portal.appointments')));
         }
+
+        return false;
     }
 
     public static function documentShared(Patient $patient): void
@@ -70,8 +79,8 @@ class PatientNotifier
         self::send($patient, new PortalNotice('document', 'Tienes un documento nuevo', 'El centro habilitó un documento para tu consulta.', route('portal.documents')));
     }
 
-    public static function administrative(Patient $patient, string $title, string $message): void
+    public static function administrative(Patient $patient, string $title, string $message): bool
     {
-        self::send($patient, new PortalNotice('admin', $title, $message, route('portal.notifications')));
+        return self::send($patient, new PortalNotice('admin', $title, $message, route('portal.notifications')));
     }
 }

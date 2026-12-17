@@ -4,10 +4,10 @@ namespace Tests\Feature;
 
 use App\Livewire\Admin\PatientShow;
 use App\Mail\NoticeMail;
+use App\Models\AppointmentRequest;
 use App\Models\AuditLog;
 use App\Models\DocumentAccessLog;
 use App\Models\LabExam;
-use App\Models\LabOrderItem;
 use App\Models\Patient;
 use App\Models\PatientAccount;
 use App\Models\PatientDocument;
@@ -184,6 +184,44 @@ class PortalTest extends TestCase
         auth()->logout();
         $this->loginAs($this->ana);
         $this->get('/admin')->assertRedirect(route('admin.login'));
+    }
+
+    public function test_reminders_are_private_and_once_per_slot(): void
+    {
+        Notification::fake();
+        $acc = $this->account($this->ana);
+        $a = AppointmentRequest::create(['patient_id' => $this->ana->id, 'reference' => 'PG-TEST01', 'preferred_date' => today()->addDay(), 'preferred_time' => '09:00', 'patient_name' => 'Demo', 'patient_phone' => '0990000000', 'status' => 'cancelled']);
+        $this->artisan('clinic:reminders')->assertSuccessful();
+        Notification::assertNothingSent();
+        $a->update(['status' => 'confirmed']);
+        $this->artisan('clinic:reminders')->assertSuccessful();
+        $this->artisan('clinic:reminders')->assertSuccessful();
+        Notification::assertSentToTimes($acc, PortalNotice::class, 1);
+        Notification::assertSentTo($acc, PortalNotice::class, function ($notice) use ($acc) {
+            $html = $notice->toMail($acc)->render();
+
+            return $notice->kind === 'reminder' && ! str_contains($html, '09:00') && ! str_contains($html, 'PG-TEST01');
+        });
+        $a->update(['status' => 'rescheduled', 'preferred_time' => '11:00']);
+        $this->artisan('clinic:reminders')->assertSuccessful();
+        Notification::assertSentToTimes($acc, PortalNotice::class, 2);
+    }
+
+    public function test_staff_notices_require_permission_and_do_not_email_private_text(): void
+    {
+        Notification::fake();
+        $acc = $this->account($this->ana);
+        $this->actingAs(User::factory()->create(['role' => 'medico']));
+        Livewire::test(PatientShow::class, ['patientId' => $this->ana->id])->call('sendNotice')->assertForbidden();
+        $this->actingAs(User::factory()->create(['role' => 'recepcion']));
+        Livewire::test(PatientShow::class, ['patientId' => $this->ana->id])->set('tab', 'portal')->assertSee('Aviso administrativo')
+            ->set('noticeText', 'Actualizar teléfono')->call('sendNotice')->assertHasNoErrors();
+        Notification::assertSentTo($acc, PortalNotice::class, function ($notice) use ($acc) {
+            $allowed = $notice->shouldSend($acc->refresh(), 'mail');
+            $acc->update(['is_active' => false]);
+
+            return $allowed && ! $notice->shouldSend($acc, 'mail') && ! str_contains($notice->toMail($acc)->render(), 'Actualizar teléfono');
+        });
     }
 
     public function test_publication_notifies_without_clinical_details(): void

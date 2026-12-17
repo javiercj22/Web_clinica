@@ -65,9 +65,9 @@ class NotificationsTest extends TestCase
             }
             $html = $m->render();
 
-            return str_contains($html, $ref) && ! str_contains($html, 'María') && ! str_contains($html, '0991234567') && ! str_contains($html, 'maria@correo.test');
+            return ! str_contains($html, $ref) && ! str_contains($html, 'María') && ! str_contains($html, '0991234567') && ! str_contains($html, 'maria@correo.test');
         });
-        Mail::assertQueued(NoticeMail::class, fn (NoticeMail $m) => $m->hasTo('maria@correo.test') && str_contains($m->render(), 'no es una cita confirmada'));
+        Mail::assertQueued(NoticeMail::class, fn (NoticeMail $m) => $m->hasTo('maria@correo.test') && str_contains($m->render(), 'portal privado') && ! str_contains($m->render(), $ref));
     }
 
     public function test_patient_name_cannot_inject_markdown(): void
@@ -84,7 +84,7 @@ class NotificationsTest extends TestCase
         $this->actingAs(User::factory()->create(['role' => 'recepcion']));
         Livewire::test(AppointmentManager::class)->call('open', $a->id)->call('confirm');
 
-        Mail::assertQueued(NoticeMail::class, fn (NoticeMail $m) => $m->hasTo('maria@correo.test') && str_contains($m->subjectLine, 'confirmada'));
+        Mail::assertQueued(NoticeMail::class, fn (NoticeMail $m) => $m->hasTo('maria@correo.test') && str_contains($m->render(), 'portal privado') && ! str_contains($m->render(), $a->reference));
         Mail::assertQueuedCount(1);
     }
 

@@ -2,7 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Models\AppointmentRequest;
 use App\Models\Patient;
+use App\Models\Professional;
 use App\Models\User;
 use App\Support\ActivityReport;
 use Database\Seeders\DemoContentSeeder;
@@ -19,6 +21,7 @@ class ReportsTest extends TestCase
         foreach (['admin' => 9, 'superadmin' => 9, 'medico' => 8, 'laboratorio' => 4, 'validador' => 4] as $role => $count) {
             $user = User::factory()->create(compact('role'));
             $this->actingAs($user);
+            $this->get('/admin?meses=3')->assertOk()->assertSee('Evolución mensual');
             $this->assertCount($count, ActivityReport::types($user));
             foreach (ActivityReport::types($user) as $type => $title) {
                 $this->get('/admin/reportes?tipo='.$type)->assertOk()->assertSee($title);
@@ -30,6 +33,20 @@ class ReportsTest extends TestCase
             $this->get('/admin/reportes?tipo=pacientes')->assertForbidden();
             $this->get('/admin/reportes/exportar/pdf?tipo=pacientes')->assertForbidden();
         }
+    }
+
+    public function test_doctor_sees_only_own_figures(): void
+    {
+        $this->seed(DemoContentSeeder::class);
+        $pros = Professional::take(2)->get();
+        foreach ($pros as $pro) {
+            AppointmentRequest::create(['professional_id' => $pro->id, 'reference' => 'PG-TEST'.$pro->id, 'preferred_date' => today(), 'preferred_time' => '10:00', 'patient_name' => 'Demo', 'patient_phone' => '0990000000', 'status' => 'confirmed']);
+        }
+        $this->actingAs(User::factory()->create(['role' => 'medico', 'professional_id' => $pros[0]->id]));
+        $this->get('/admin')->assertOk()->assertViewHas('activity', fn ($a) => $a['metrics']['Citas programadas'] === 1);
+        $this->get('/admin/reportes?tipo=citas')->assertOk()->assertViewHas('rows', fn ($r) => $r->sum(3) === 1);
+        $this->get('/admin/reportes?tipo=citas&profesional='.$pros[1]->id)->assertForbidden();
+        $this->get('/admin/reportes/exportar/pdf?tipo=citas')->assertForbidden();
     }
 
     public function test_filters_and_exports(): void

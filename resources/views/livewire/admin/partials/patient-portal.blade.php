@@ -20,6 +20,15 @@
             @endif
         </div>
         @if(! $p->identity_verified_at || ! $p->email)<p class="mt-3 text-xs text-amber-700 dark:text-amber-300">Verifica la identidad con el documento original y registra el correo en «Editar paciente».</p>@endif
+        @if($portalAccount?->isUsable())
+            <form wire:submit="sendNotice" wire:confirm="¿Enviar al paciente y a sus representantes verificados?" class="mt-6 border-t border-line pt-5">
+                <label for="noticeText" class="field-label">Aviso administrativo</label>
+                <p class="mb-3 text-xs text-muted">Lo verán el paciente y sus representantes verificados en el portal. Evita incluir información clínica. El correo solo anuncia la novedad.</p>
+                <textarea id="noticeText" required minlength="5" maxlength="500" wire:model="noticeText" class="field" rows="3"></textarea>
+                @error('noticeText')<p role="alert" class="field-error">{{ $message }}</p>@enderror
+                <button class="btn-primary btn-sm mt-3" wire:loading.attr="disabled">Enviar aviso</button>
+            </form>
+        @endif
     </section>
 
     <section class="card p-6" aria-labelledby="h-guard">
